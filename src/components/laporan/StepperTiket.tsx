@@ -11,7 +11,7 @@ const LANGKAH = [
 
 export type Langkah = Record<(typeof LANGKAH)[number][0], string | null>;
 
-/** Stepper tiket: empat langkah status laporan (RULE-04) dengan tanggal tiap langkah. */
+/** Stepper tiket: empat langkah status laporan (RULE-04): lewat = hijau bercentang, aktif = oranye bernomor. */
 export function StepperTiket({ langkah }: { langkah: Langkah }) {
   return (
     <ol className="grid grid-cols-4">
@@ -24,12 +24,12 @@ export function StepperTiket({ langkah }: { langkah: Langkah }) {
               <span
                 className={cx(
                   "tnum flex size-6 shrink-0 items-center justify-center rounded-full text-label-sm",
-                  tgl ? "bg-secondary text-on-secondary" : "border border-border-strong text-text-secondary",
+                  tgl && lanjut ? "bg-success text-on-success" : tgl ? "bg-secondary text-on-secondary" : "border border-border-strong text-text-secondary",
                 )}
               >
                 {tgl && lanjut ? <Check className="size-3.5" strokeWidth={2} aria-hidden /> : i + 1}
               </span>
-              {i < 3 && <span className={cx("h-0.5 flex-1", lanjut ? "bg-secondary" : "bg-border")} aria-hidden />}
+              {i < 3 && <span className={cx("h-0.5 flex-1", lanjut ? "bg-success" : "bg-border")} aria-hidden />}
             </div>
             <div className="pr-2">
               <p className="text-body-md font-semibold">{label}</p>

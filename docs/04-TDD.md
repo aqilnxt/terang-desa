@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.3 |
+| Version | 1.4 |
 | Updated | 2026-12-10 |
 | Derived from | SRS 1.0, PROMPT-AWAL 1.0 |
 
@@ -23,6 +23,7 @@
 | 1.1 | 2026-12-10 | Q-TDD-1 Closed: npm; §9.3 perintah diisi |
 | 1.2 | 2026-12-10 | §4 disesuaikan dengan migrasi: tabel serapan_bulanan, kolom snapshot nama (jejak, progres, laporan), lokasi desa, sumber dana; §9 akun seed lewat script + `SEED_PASSWORD`, port lokal 553xx, `npm run db:reset` |
 | 1.3 | 2026-12-10 | §4 view `v_laporan_publik` untuk laporan di detail proyek publik (API-04), disetujui user |
+| 1.4 | 2026-12-10 | ADR-02 dan env var: service role juga untuk lacak tiket (baca kolom publik satu laporan + signed URL foto), keputusan user |
 
 ---
 
@@ -213,7 +214,7 @@ erDiagram
 | ID | Decision | Reason | Alternatives |
 |---|---|---|---|
 | ADR-01 | Monolit Next.js: Server Component membaca lewat service; semua tulis lewat route handler `/api/v1` | Satu kontrak (API-SPEC) untuk tulis, render server cepat untuk baca | Server actions saja; backend terpisah |
-| ADR-02 | Supabase dengan RLS: baca publik lewat view tanpa data pribadi; tulis internal memakai sesi pengguna; service role hanya untuk insert laporan publik, nomor tiket, batas laporan | Least privilege, aturan desa/wilayah ditegakkan di database juga (NFR-06) | Semua lewat service role |
+| ADR-02 | Supabase dengan RLS: baca publik lewat view tanpa data pribadi; tulis internal memakai sesi pengguna; service role hanya untuk insert laporan publik, nomor tiket, batas laporan, serta lacak tiket (baca satu laporan per tiket tanpa nama, WhatsApp, ringkasan AI, dan membuat signed URL foto laporan) | Least privilege, aturan desa/wilayah ditegakkan di database juga (NFR-06) | Semua lewat service role |
 | ADR-03 | Alarm dan skor dihitung di view saat dibaca, tidak disimpan | Selalu cocok dengan data dan tanggal hari ini (RULE-01, RULE-02) | Kolom tersimpan + cron |
 | ADR-04 | Jejak ditulis trigger Postgres pada `pos_anggaran`, `proyek`, `progres`, `laporan` (kolom status) | Tidak ada perubahan yang lolos dari jejak (RULE-08, RULE-09) | Tulis jejak di service |
 | ADR-05 | Komponen UI dibuat sendiri dengan Tailwind; tanpa UI kit atau template dasbor. Library fungsional boleh: Leaflet, Recharts, QR, zod | Aturan dilarang template (99-LOMBA §3, Q-LOMBA-4) | shadcn/ui, template admin |
@@ -267,7 +268,7 @@ erDiagram
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | No | URL project Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | No | Anon key untuk client (dibatasi RLS) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server saja: insert laporan publik, nomor tiket, batas laporan, seed |
+| `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server saja: insert laporan publik, nomor tiket, batas laporan, lacak tiket (kolom publik + signed URL foto), seed |
 | `NEXT_PUBLIC_SITE_URL` | No | URL dasar untuk isi QR papan proyek |
 | `IP_HASH_SALT` | Yes | Garam hash IP batas laporan (ADR-08) |
 | `ANTHROPIC_API_KEY` | Yes | Claude API untuk ringkasan AI (F-18) |

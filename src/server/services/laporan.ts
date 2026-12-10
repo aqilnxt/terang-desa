@@ -1,8 +1,9 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { rapikanWa, validasiLaporan, type Kategori } from "@/lib/laporan";
-import { ambilDesaRingkas, ambilProyek } from "@/server/repositories/publik";
+import { ambilDesaRingkas, ambilFotoTerbaru, ambilProyek, type BarisProyek } from "@/server/repositories/publik";
 import {
+  ambilLaporanTiket,
   ambilNomorTiket,
   catatKirim,
   hapusFotoLaporan,
@@ -10,6 +11,7 @@ import {
   hitungKirim,
   simpanFotoLaporan,
   simpanLaporan,
+  type BarisLacak,
 } from "@/server/repositories/laporan";
 
 const BATAS_KIRIM = 5; // RULE-06
@@ -124,4 +126,26 @@ export async function kirimLaporan(form: FormData, desaSlug: string | null, ip: 
   }
   await catatKirim(ipHash);
   return { ok: true, tiket, diterimaPada: laporan.diterimaPada };
+}
+
+export const POLA_TIKET = /^TD-\d{4}-\d{4}$/;
+
+export type HasilLacak =
+  | { ok: true; laporan: Omit<BarisLacak, "proyekId">; proyek: (BarisProyek & { desaNama: string; desaSlug: string; foto: string | null }) | null }
+  | { ok: false; code: "VALIDATION_ERROR" | "NOT_FOUND"; tiket: string };
+
+/** Lacak tiket (FR-08): format RULE-03, huruf besar/kecil diterima. */
+export async function lacakTiket(masukan: string): Promise<HasilLacak> {
+  const tiket = masukan.trim().toUpperCase();
+  if (!POLA_TIKET.test(tiket)) {
+    return { ok: false, code: "VALIDATION_ERROR", tiket };
+  }
+  const l = await ambilLaporanTiket(tiket);
+  if (!l) {
+    return { ok: false, code: "NOT_FOUND", tiket };
+  }
+  const { proyekId, ...laporan } = l;
+  const p = proyekId ? await ambilProyek(proyekId) : null;
+  const foto = p ? (await ambilFotoTerbaru([p.id]))[p.id] ?? null : null;
+  return { ok: true, laporan, proyek: p ? { ...p, foto } : null };
 }

@@ -42,7 +42,7 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Laporan proyek | — | 52887 | `src/components/proyek/LaporanProyek.tsx` |
 | Proyek terpilih | — | 53049 | `src/components/laporan/FormLapor.tsx (inline)` |
 | Setelah kirim | — | 53064 | `src/components/laporan/SetelahKirim.tsx` |
-| Isi laporan | — | 53669 | — |
+| Isi laporan | — | 53669 | `src/app/lacak/page.tsx (inline)` |
 | Timeline item | Position: Default, Last | 1234 | `src/components/proyek/TimelineItem.tsx` |
 | Slider sebelum-sesudah | — | 1237 | `src/components/proyek/SliderSebelumSesudah.tsx` |
 | Stepper tiket | Current: Diterima, Ditinjau, Ditanggapi, Selesai; Layout: Horizontal, Vertical | 1424 | `src/components/laporan/StepperTiket.tsx (Horizontal)` |
@@ -67,7 +67,7 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Kartu daftar | — | 20573 | — |
 | Bottom bar internal | Mode: Tertutup, Terbuka; Aktif: Dasbor, Anggaran, Proyek, Laporan, Wilayah (= bar pengawas, 56940) | 21663 | `src/components/internal/ShellInternal.tsx` |
 | Judul halaman | Size: Desktop, Mobile | 22083 | `src/components/ui/JudulHalaman.tsx` |
-| Avatar | Size: SM, MD, LG; Isi: Inisial, Anonim, Foto | 22220 | — |
+| Avatar | Size: SM, MD, LG; Isi: Inisial, Anonim, Foto | 22220 | `src/components/ui/Avatar.tsx (MD; Inisial, Anonim)` |
 | Grup avatar | — | 22221 | — |
 | Header kolom | Icon: Pengguna, Proyek, Status, Lokasi, Desa, Belanja, Serapan | 24623 | — |
 | Sel header | Urut: Tidak, Turun, Naik, Bisa | 24778 | — |

@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 10 SCR-05 Lapor selesai (branch feat/beranda); berikutnya langkah 11 SCR-06 lacak tiket
+- **Active task**: Langkah 11 SCR-06 Lacak tiket selesai (branch feat/beranda); layar publik SCR-01–06 lengkap. Berikutnya langkah 12 SCR-08 masuk + kunci akun + proteksi peran
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -22,14 +22,13 @@
 | 01-BRD | Approved | 1.0 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.2 | PRD 1.0, DESIGN 3.3 | 0 |
-| 04-TDD | Approved | 1.3 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
+| 04-TDD | Approved | 1.4 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.0 | SRS 1.0, TDD 1.0 | 0 |
 | 05-UI-UX | Approved | 1.0 | PRD 1.0, SRS 1.0, API-SPEC 1.0, DESIGN 3.3 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
 
-- Langkah 11 layar publik SCR-06
 - Q-SRS-1 bagian update progres (jumlah foto, panjang catatan) masih Open; dibutuhkan di langkah 15
 - TDD belum mencatat kompres foto di browser untuk batas body Vercel ~4,5 MB (usulan ADR, perlu persetujuan)
 - 06-API-SPEC dan 05-UI-UX: Derived from TDD 1.0 / SRS 1.0, sekarang TDD 1.3 dan SRS 1.1 (stale, belum dicek isinya)
@@ -59,10 +58,12 @@
 | DEC-13 | 2026-12-09 | Design FIXED: V1 Hangat; DESIGN.md 1.0 dari variables kanvas; 26 frame terpilih di MAP.md | Perintah user "fix v1" | docs/design/MAP.md, docs/DESIGN.md 1.0 |
 | DEC-14 | 2026-12-10 | Supabase lokal selama pengembangan; project cloud dibuat menjelang submit (16–17 Des) | Project cloud gratis bisa di-pause kalau lama tidak dipakai | TDD 0.2 ADR-11 |
 | DEC-15 | 2026-12-10 | Format pendek miliar dibulatkan biasa (Rp1.318.000.000 → Rp1,32 M) | Keputusan user, sesuai UI-UX §3 | KI-1 |
+| KI-2 | 2026-12-10 | Nomor tiket berurutan (RULE-03) mudah ditebak: siapa pun bisa melihat keterangan dan foto laporan orang lain lewat lacak (nama dan WhatsApp tetap tersembunyi). Diterima user untuk lomba, mitigasi diputuskan nanti | Open | RULE-03, FR-08 |
 | DEC-16 | 2026-12-10 | Strip skor SCR-02: Tindak lanjut laporan tanpa keterangan "x dari y" | Keputusan user; jumlah laporan tidak terbaca publik (RLS), tanpa ubah skema | FR-23 |
 | DEC-17 | 2026-12-10 | View `v_laporan_publik` (tanpa data pribadi) untuk laporan di halaman publik | Persetujuan user; API-04 butuh laporan publik, ADR-02 minta lewat view | TDD 1.3 §4 |
 | DEC-18 | 2026-12-10 | Laporan warga: maks 3 foto, keterangan maks 1000 karakter | Keputusan user (Q-SRS-1 bagian laporan) | SRS 1.2 FR-06 |
 | DEC-19 | 2026-12-10 | Teks SCR-05 mengikuti RULE-10: WhatsApp tidak dipakai mengirim pesan; janji "paling lambat 3 hari kerja" dibuang | Keputusan user; kanvas menjanjikan hal yang tidak dilakukan sistem | RULE-10, S-05 |
+| DEC-20 | 2026-12-10 | Lacak tiket memakai service role di server: baca satu laporan per tiket (tanpa nama, WhatsApp, ringkasan AI) + signed URL foto 60 menit | Keputusan user; foto laporan di bucket privat butuh kunci untuk ditandatangani | TDD 1.4 ADR-02 |
 
 ---
 
@@ -988,3 +989,13 @@
 - **Verification**: curl API-05: anonim valid → TD-2612-0418 (FR-06 AC1); keterangan 12 + foto 7,2 MB → 2 error isian (FR-06 AC2); GIF bernama .jpg → UNSUPPORTED_FILE; tanpa proyek & desa → 404; IP sama 6× → 201×5 lalu 429 (FR-07 AC1); catatan IP dimundurkan 61 menit → 201 (FR-07 AC2). Firefox: banner + fokus, AC2 di form, ubah titik tersimpan, layar terkirim + fokus judul, `/lapor` tanpa parameter → 3 kartu desa, `?desa` → pilihan proyek, proyek salah → tidak ditemukan, 360 tanpa scroll horizontal, tanpa console error. `npm run db:reset` lulus dari nol (view punya `bernama`), data uji terhapus, skor Sukamaju kembali 72. typecheck, lint, build lulus
 - Security (baris yang disentuh): SEC-10 verified (validasi server `validasiLaporan` + magic bytes); SEC-11 verified (tanpa HTML mentah dari data warga; satu-satunya `dangerouslySetInnerHTML` = SVG QR buatan server di CaraKerja); SEC-12 verified (hanya query builder + rpc); SEC-19 verified untuk API-05 (RULE-06), GET publik lain tanpa rate limit (belum dicek, di luar langkah ini); SEC-20 verified (multipart rusak → 500 pesan umum); SEC-21 verified (laporan tetap tanpa policy anon, insert lewat service role di server); SEC-03 verified (kunci server tidak ada di `.next/static`, klien hanya impor tipe)
 - Belum terverifikasi: x-forwarded-for di Vercel tidak bisa dipalsukan klien (perlu dicek saat deploy, langkah 23)
+
+### 2026-12-10 — Langkah 11: SCR-06 Lacak tiket (ref: FR-08, API-06, RULE-03, RULE-04, RULE-10, DEC-20, KI-2)
+- Keputusan user dulu ke docs: TDD 1.4 ADR-02 + env var, service role juga untuk lacak (DEC-20); risiko nomor tiket mudah ditebak dicatat (KI-2, diterima untuk lomba)
+- Repository `ambilLaporanTiket` (service role: kolom publik + `bernama` dari v_laporan_publik, keterangan/lokasi/balasan dari tabel; nama & WhatsApp tidak pernah dibaca; signed URL foto 60 menit), service `lacakTiket` (format RULE-03, huruf kecil diterima), route `GET /api/v1/laporan/[tiket]` (API-06: 400 format, 404 tidak ada, `pelapor` anonim/bernama)
+- UI: halaman `/lacak` server-rendered dengan form GET (jalan tanpa JavaScript, tautan `?tiket=` langsung tampil): kepala tiket, proyek yang dilaporkan, StepperTiket (lewat hijau bercentang, aktif oranye, sesuai kanvas), catatan Berikutnya per status, balasan + Avatar inisial, Laporanmu + foto, state tidak ditemukan S-06a; komponen Avatar baru
+- Penyimpangan: teks "Berikutnya" per status ditulis sendiri (dokumen hanya memberi contoh satu status); foto laporan `unoptimized` supaya foto privat tidak masuk cache optimasi gambar
+- MAP.md: Code path Avatar, Isi laporan
+- **Commit**: `feat: add ticket tracking page`
+- **Verification**: API-06 td-2611-0389 (huruf kecil) → Ditanggapi, balasan Sudarto, pelapor "bernama" tanpa nama; TD-2612-9999 → 404 (FR-08 AC2); TD-26 → 400; signed URL foto → 200 image/jpeg, path publik tanpa token → 400. Firefox: 0417 Ditinjau + "Belum ada balasan" + 2 foto termuat; 0389 balasan "Sudarto, Sekretaris Desa · 3 Des 2026" + avatar SD; 9999 → state tidak ditemukan + isian aria-invalid; format salah → pesan UI-UX §5.1; 360 tanpa scroll horizontal; tanpa console error; typecheck, lint, build lulus. FR-08 AC1 (0417 Ditanggapi) baru terpenuhi setelah admin membalas saat demo (00-INVENTORY: Ditinjau → Ditanggapi 3 Des lewat S-12a), bukan dari seed
+- Security: SEC-10 verified (format tiket dicek server); SEC-20 verified (404/400 tanpa detail internal); SEC-03 verified (service role hanya di repository server)
