@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | Status | Draft |
-| Version | 0.1 |
+| Version | 0.2 |
 | Updated | 2026-12-10 |
 | Derived from | SRS 0.1, PROMPT-AWAL 1.0 |
 
@@ -18,6 +18,7 @@
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft |
+| 0.2 | 2026-12-10 | ADR-11: Supabase lokal selama pengembangan, project cloud dibuat saat menjelang submit; §9.1, §9.3, §9.4 disesuaikan |
 
 ---
 
@@ -216,6 +217,7 @@ erDiagram
 | ADR-08 | Batas laporan memakai hash SHA-256 dari IP + `IP_HASH_SALT`, data > 24 jam dihapus saat insert | Tidak menyimpan IP mentah (NFR-08) | Simpan IP |
 | ADR-09 | Foto progres di bucket publik; foto laporan di bucket privat, dikirim sebagai signed URL 60 menit di lacak tiket dan area admin | Foto laporan bisa memuat hal pribadi | Semua publik |
 | ADR-10 | Ringkasan AI lewat Claude API, model dari `ANTHROPIC_MODEL` (default `claude-opus-5-5`); hasil disimpan di `laporan.ringkasan_ai`; gagal → pakai yang tersimpan atau pesan tidak tersedia. Dikerjakan setelah Must dan Should | F-18 Could, ditunda (PRD Q-PRD-1) | Teks tetap (mock) |
+| ADR-11 | Pengembangan memakai Supabase lokal (Supabase CLI + Docker); project Supabase cloud baru dibuat menjelang submit (target 16–17 Des) lalu diisi dari migrations dan seed yang sama | Project cloud gratis bisa di-pause bila lama tidak dipakai; lokal tidak berbatas dan semua skema tetap di `supabase/` | Pakai cloud sejak awal |
 
 ## 6. Security
 
@@ -251,8 +253,8 @@ erDiagram
 
 | Env | URL / Location | Hosting |
 |---|---|---|
-| Local | `localhost:3000` | — |
-| Demo | — (dibuat saat deploy, lihat Q-TDD-2) | Vercel + Supabase |
+| Local | `localhost:3000` + Supabase lokal (`supabase start`) | Docker di laptop (ADR-11) |
+| Demo | — (dibuat saat deploy, lihat Q-TDD-2) | Vercel + Supabase cloud, dibuat menjelang submit (ADR-11) |
 
 ### 9.2 Environment Variables
 
@@ -272,7 +274,7 @@ Perintah persis ditetapkan saat scaffold (package manager belum dipilih, Q-TDD-1
 
 ```bash
 # 1. install dependency
-# 2. supabase db reset  (menjalankan migrations + seed)
+# 2. supabase start, lalu supabase db reset  (Supabase lokal: migrations + seed)
 # 3. jalankan dev server
 ```
 
@@ -280,11 +282,15 @@ Perintah persis ditetapkan saat scaffold (package manager belum dipilih, Q-TDD-1
 
 ### 9.4 Pre-Demo Checklist
 
+- [ ] Project Supabase cloud dibuat, `supabase link`, lalu `supabase db push --remote --include-seed` (coba `--dry-run` dulu)
+- [ ] Akun admin dan pengawas dibuat di project cloud; foto seed diunggah ke Storage cloud
+- [ ] Env Vercel diisi nilai project cloud (bukan nilai lokal); `NEXT_PUBLIC_SITE_URL` = URL demo
 - [ ] Demo env deployed and reachable
 - [ ] Seed data loaded (tanggal relatif sesuai hari demo)
 - [ ] Full Demo Script (PRD §6) run end-to-end without errors
 - [ ] Tested on target device/browser (SRS NFR-01, NFR-02): Chrome desktop 1440 + HP 360
 - [ ] QR papan proyek dipindai dari HP membuka detail proyek di URL demo
+- [ ] Web demo dibuka rutin sampai pengumuman finalis dan final agar project cloud tidak di-pause
 - [ ] `.agent/rules/security.md` §3 dan `.agent/rules/launch.md` §3 dijalankan
 
 ### 9.5 Fallback

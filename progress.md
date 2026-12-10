@@ -22,7 +22,7 @@
 | 01-BRD | Draft | 0.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 0.4 | 0 |
 | 02-PRD | Draft | 0.1 | BRD 0.1, PROMPT-AWAL 1.0, DESIGN 3.3, MAP | 0 |
 | 03-SRS | Draft | 0.1 | PRD 0.1, DESIGN 3.3 | 0 |
-| 04-TDD | Draft | 0.1 | SRS 0.1, PROMPT-AWAL 1.0 | 0 |
+| 04-TDD | Draft | 0.2 | SRS 0.1, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Draft | 0.1 | SRS 0.1, TDD 0.1 | 0 |
 | 05-UI-UX | Draft | 0.1 | PRD 0.1, SRS 0.1, API-SPEC 0.1, DESIGN 3.3 | 0 |
 | 99-LOMBA | Draft | 0.5 | PROMPT-AWAL 1.0, PRD 0.1, TDD 0.1 | 0 |
@@ -55,6 +55,7 @@
 | DEC-11 | 2026-12-09 | Foto sementara dari Unsplash, diganti foto sendiri sebelum submit | Pilihan user; Rulebook §G.4 aset harus milik peserta | canvas |
 | DEC-12 | 2026-12-09 | Label Header kolom charcoal (text-primary), ikon tetap oranye. Menggantikan bagian label di DEC-8 | User memilih dari saran C #25 (oranye di putih 2,62:1 gagal AA) | versions/V1-hangat.md 0.15 |
 | DEC-13 | 2026-12-09 | Design FIXED: V1 Hangat; DESIGN.md 1.0 dari variables kanvas; 26 frame terpilih di MAP.md | Perintah user "fix v1" | docs/design/MAP.md, docs/DESIGN.md 1.0 |
+| DEC-14 | 2026-12-10 | Supabase lokal selama pengembangan; project cloud dibuat menjelang submit (16–17 Des) | Project cloud gratis bisa di-pause kalau lama tidak dipakai | TDD 0.2 ADR-11 |
 
 ---
 
@@ -886,3 +887,8 @@
 - 99-LOMBA 0.4 → 0.5 (pass 2: Proof §2, §5–§8); AGENTS.md §1 Structure; code.md Decision Guide; MAP.md Docs: WRITTEN + Doc ref + Route; 00-INVENTORY Doc ref + F-19 (S-14)
 - **Commit**: `docs: add design package`
 - **Verification**: self-check ID antar-doc, placeholder, komentar AI
+
+### 2026-12-10 — Keputusan: Supabase lokal dulu (ref: DEC-14)
+- TDD 0.1 → 0.2: ADR-11, §9.1 Local/Demo, §9.3 `supabase start`, §9.4 checklist pindah ke cloud (link, db push dengan seed, akun, foto, env Vercel, jaga project tetap aktif)
+- **Commit**: `docs: use local supabase until submission`
+- **Verification**: perintah CLI dicek ke dokumentasi Supabase CLI (db push --remote, --include-seed, --dry-run)
