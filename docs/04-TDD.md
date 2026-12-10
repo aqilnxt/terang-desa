@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.5 |
+| Version | 1.6 |
 | Updated | 2026-12-10 |
 | Derived from | SRS 1.0, PROMPT-AWAL 1.0 |
 
@@ -25,6 +25,7 @@
 | 1.3 | 2026-12-10 | §4 view `v_laporan_publik` untuk laporan di detail proyek publik (API-04), disetujui user |
 | 1.4 | 2026-12-10 | ADR-02 dan env var: service role juga untuk lacak tiket (baca kolom publik satu laporan + signed URL foto), keputusan user |
 | 1.5 | 2026-12-10 | ADR-07 dan §4: fungsi kunci akun security definer (tanpa service role), keputusan user |
+| 1.6 | 2026-12-10 | ADR-12 pengecilan foto di browser untuk batas body Vercel, keputusan user |
 
 ---
 
@@ -226,6 +227,7 @@ erDiagram
 | ADR-09 | Foto progres di bucket publik; foto laporan di bucket privat, dikirim sebagai signed URL 60 menit di lacak tiket dan area admin | Foto laporan bisa memuat hal pribadi | Semua publik |
 | ADR-10 | Ringkasan AI lewat Claude API, model dari `ANTHROPIC_MODEL` (default `claude-opus-5-5`); hasil disimpan di `laporan.ringkasan_ai`; gagal → pakai yang tersimpan atau pesan tidak tersedia. Dikerjakan setelah Must dan Should | F-18 Could, ditunda (PRD Q-PRD-1) | Teks tetap (mock) |
 | ADR-11 | Pengembangan memakai Supabase lokal (Supabase CLI + Docker); project Supabase cloud baru dibuat menjelang submit (target 16–17 Des) lalu diisi dari migrations dan seed yang sama | Project cloud gratis bisa di-pause bila lama tidak dipakai; lokal tidak berbatas dan semua skema tetap di `supabase/` | Pakai cloud sejak awal |
+| ADR-12 | Foto yang lolos batas 5 MB diperkecil di browser (sisi terpanjang 1600 px, JPEG 0,85) sebelum dikirim, di form lapor dan update progres; server tetap memeriksa tipe dari isi berkas dan menolak > 5 MB | Batas body fungsi Vercel ~4,5 MB, sedangkan form mengizinkan beberapa foto 5 MB; EXIF/GPS kamera ikut terbuang | Unggah langsung ke Storage dengan signed upload URL (lebih banyak kode) |
 
 ## 6. Security
 

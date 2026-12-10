@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.2 |
+| Version | 1.3 |
 | Updated | 2026-12-10 |
 | Derived from | PRD 1.0, DESIGN 3.3 |
 
@@ -21,6 +21,7 @@
 | 1.0 | 2026-12-10 | Approved by user |
 | 1.1 | 2026-12-10 | RULE-02 diperjelas: kelengkapan dihitung dari proyek + pos non-proyek; isian wajib ditambah pelaksana (proyek) dan keterangan (pos) |
 | 1.2 | 2026-12-10 | FR-06: keterangan maks 1000 karakter, maks 3 foto per laporan (keputusan user, Q-SRS-1 bagian laporan) |
+| 1.3 | 2026-12-10 | FR-14 pilihan bidang (Q-SRS-2 Closed); FR-15 foto 1–5 + catatan wajib 20–1000 (Q-SRS-1 Closed), keputusan user |
 
 ---
 
@@ -258,7 +259,7 @@
 - **Description:** The system shall menampilkan tabel proyek (status, dana, fisik, update terakhir) dan mengizinkan tambah/ubah proyek.
 - **Input & Validation:**
   - `nama`: wajib, 3–120 karakter
-  - `bidang_id`: wajib (pos anggaran proyek dibuat di bidang ini, lihat Q-SRS-2)
+  - `bidang_id`: wajib, salah satu dari 5 bidang APBDes, bawaan Bidang 2 Pelaksanaan Pembangunan Desa (pos anggaran proyek dibuat di bidang ini)
   - `lokasi`: wajib, 3–160 karakter
   - `titik`: opsional, lat/lng
   - `anggaran`: wajib, rupiah bulat > 0
@@ -281,8 +282,8 @@
 - **Description:** The system shall mencatat progres fisik baru, foto bukti, dan catatan untuk satu proyek; dana terpakai hanya ditampilkan, tidak bisa diubah di sini.
 - **Input & Validation:**
   - `progres`: wajib, bilangan bulat 0–100
-  - `foto`: wajib minimal 1, JPG/PNG, maksimal 5 MB per foto, jumlah maksimal lihat Q-SRS-1
-  - `catatan`: opsional, maksimal lihat Q-SRS-1
+  - `foto`: wajib 1–5 foto, JPG/PNG, maksimal 5 MB per foto
+  - `catatan`: wajib, 20–1000 karakter (bukti tertulis untuk warga)
 - **Behavior:**
   1. Simpan entri riwayat progres bertanggal; update terakhir proyek = waktu simpan.
   2. Perubahan progres dicatat di jejak (RULE-08); alarm dihitung ulang.
@@ -458,5 +459,5 @@
 
 | ID | Question | Blocking | Status | Answer |
 |---|---|---|---|---|
-| Q-SRS-1 | Batas maksimal: jumlah foto per laporan dan per update progres, panjang keterangan laporan dan catatan progres? | No | Open | Bagian laporan diputuskan user 2026-12-10 (FR-06: 3 foto, 1000 karakter); bagian update progres masih terbuka |
-| Q-SRS-2 | Apakah form Tambah proyek (S-11a) punya pilihan bidang, atau pos proyek selalu di Bidang 2 Pelaksanaan Pembangunan? | No | Open | — |
+| Q-SRS-1 | Batas maksimal: jumlah foto per laporan dan per update progres, panjang keterangan laporan dan catatan progres? | No | Closed | Keputusan user 2026-12-10: laporan 3 foto + keterangan maks 1000 (FR-06); update progres 1–5 foto + catatan wajib 20–1000 mengikuti kanvas S-11b (FR-15) |
+| Q-SRS-2 | Apakah form Tambah proyek (S-11a) punya pilihan bidang, atau pos proyek selalu di Bidang 2 Pelaksanaan Pembangunan? | No | Closed | Keputusan user 2026-12-10: ada pilihan bidang, bawaan Bidang 2, mengikuti kanvas S-11a (FR-14) |

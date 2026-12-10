@@ -21,17 +21,16 @@
 | DESIGN | Approved | 3.3 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.0 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
-| 03-SRS | Approved | 1.2 | PRD 1.0, DESIGN 3.3 | 0 |
-| 04-TDD | Approved | 1.5 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
+| 03-SRS | Approved | 1.3 | PRD 1.0, DESIGN 3.3 | 0 |
+| 04-TDD | Approved | 1.6 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.0 | SRS 1.0, TDD 1.0 | 0 |
 | 05-UI-UX | Approved | 1.0 | PRD 1.0, SRS 1.0, API-SPEC 1.0, DESIGN 3.3 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
 
-- Q-SRS-1 bagian update progres (jumlah foto, panjang catatan) masih Open; dibutuhkan di langkah 15
-- TDD belum mencatat kompres foto di browser untuk batas body Vercel ~4,5 MB (usulan ADR, perlu persetujuan)
-- 06-API-SPEC dan 05-UI-UX: Derived from TDD 1.0 / SRS 1.0, sekarang TDD 1.3 dan SRS 1.1 (stale, belum dicek isinya)
+- 06-API-SPEC dan 05-UI-UX: Derived from TDD 1.0 / SRS 1.0, sekarang TDD 1.6 dan SRS 1.3 (stale, belum dicek isinya)
+- Merge `feat/beranda` dan `feat/internal-auth` ke main ditunda (belum di-push)
 
 ### Blockers
 
@@ -65,6 +64,10 @@
 | DEC-19 | 2026-12-10 | Teks SCR-05 mengikuti RULE-10: WhatsApp tidak dipakai mengirim pesan; janji "paling lambat 3 hari kerja" dibuang | Keputusan user; kanvas menjanjikan hal yang tidak dilakukan sistem | RULE-10, S-05 |
 | DEC-20 | 2026-12-10 | Lacak tiket memakai service role di server: baca satu laporan per tiket (tanpa nama, WhatsApp, ringkasan AI) + signed URL foto 60 menit | Keputusan user; foto laporan di bucket privat butuh kunci untuk ditandatangani | TDD 1.4 ADR-02 |
 | DEC-21 | 2026-12-10 | Kunci akun lewat fungsi SQL security definer (`cek_kunci`, `catat_gagal_masuk`, `reset_gagal_masuk`), bukan service role | Keputusan user; RULE-05 dicek sebelum ada sesi | TDD 1.5 ADR-07 |
+| DEC-22 | 2026-12-10 | Update progres: foto wajib 1–5, catatan wajib 20–1000 karakter (ikut kanvas S-11b) | Keputusan user, Q-SRS-1 Closed | SRS 1.3 FR-15 |
+| DEC-23 | 2026-12-10 | Form Tambah proyek punya pilihan bidang, bawaan Bidang 2 | Keputusan user, Q-SRS-2 Closed | SRS 1.3 FR-14 |
+| DEC-24 | 2026-12-10 | Nama proyek tetap 3–120 karakter (SRS + DB); petunjuk "Maksimal 80 karakter" di kanvas S-11a tidak dipakai | Keputusan user | SRS FR-14 |
+| DEC-25 | 2026-12-10 | Foto diperkecil di browser sebelum dikirim (lapor + progres), server tetap batas 5 MB | Keputusan user; batas body Vercel ~4,5 MB | TDD 1.6 ADR-12 |
 
 ---
 
@@ -1012,3 +1015,8 @@
 - Security: SEC-13 verified (hash kata sandi oleh Supabase Auth, aplikasi tidak menyimpan kata sandi); SEC-14 verified (cookie httpOnly/Secure/SameSite di build produksi, keluar memanggil signOut); SEC-15 verified (RULE-05 lewat fungsi DB); SEC-16/SEC-18 verified untuk /admin, /pengawas, /api/v1/admin|pengawas (proxy + `wajibPeran` di halaman); SEC-21 verified (fungsi security definer hanya mengembalikan jam terkunci)
 - Belum terverifikasi: FR-11 AC2 (admin Sukamaju mengubah data Mekarjaya → FORBIDDEN) karena endpoint ubah data baru dibuat di langkah 14–16
 - Catatan: dev server port 3000 milik user belum memuat ulang perubahan cookie (masih tanpa HttpOnly di sana); restart dev server
+
+### 2026-12-10 — Keputusan untuk langkah 15 (ref: Q-SRS-1, Q-SRS-2, DEC-22–25)
+- SRS 1.3: FR-14 pilihan bidang (Q-SRS-2 Closed), FR-15 foto 1–5 + catatan wajib 20–1000 (Q-SRS-1 Closed); TDD 1.6: ADR-12 pengecilan foto di browser
+- Nama proyek tetap 3–120 (DEC-24), berbeda dengan petunjuk kanvas
+- **Commit**: `docs: close Q-SRS-1 and Q-SRS-2`
