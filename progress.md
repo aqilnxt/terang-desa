@@ -830,3 +830,11 @@
 - Skrip: ~/.cache/terang-desa-builder/tidy02.py (bisa dijalankan ulang setelah frame berubah tinggi)
 - **Commit**: belum di-commit
 - **Verification**: cek otomatis tanpa tumpang tindih per kolom; export ringkas baris S-01–S-04 dan S-08–S-13
+
+### 2026-12-10 — Audit desain FigCraft (design.audit)
+- 02 Screens: preset accessibility skor 95 (satu temuan: Filter status 360 terpotong = sengaja bisa digeser). Preset recommended: gradien = scrim foto (sesuai aturan), 9 ukuran font semua ada di skala DESIGN.md
+- Diperbaiki: Grafik serapan bulanan S-09/360 padding/gap 14,58 (sisa skala) → 16 terikat space/lg; 56 nilai jarak 2/6/10/14/20 yang belum terikat diikat ke token space/*. Padding 3 Avatar dibiarkan (bentuk komponen)
+- 01 Components: kontras rendah hanya di state Disabled (dikecualikan WCAG) dan watermark footer (dekoratif); kontras Persen di donut KPI salah deteksi (teks di lubang putih, dicek export); clip di track Progress ganda dan watermark = sengaja
+- Belum diputuskan: ukuran font di luar skala di komponen Isi desa (13 di kartu ringkas, 64/48/36 angka uang terpakai) dan Hero beranda (Sub 17)
+- **Commit**: lihat git log (chore: bind spacing tokens after audit)
+- **Verification**: audit ulang + export donut
