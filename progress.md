@@ -846,3 +846,11 @@
 - DESIGN.md 3.1 → 3.2
 - **Commit**: lihat git log (style: snap off-scale font sizes)
 - **Verification**: export Isi desa 1440 dan S-02/360; audit type.sizes
+
+### 2026-12-10 — Cek sisa export + perbaikan kecil
+- Dicek penuh: S-01 768/1024/1920, S-10a/360, S-12a 360/1440, Hero beranda 1440 (subjudul 16 px) — rapi
+- S-01/1024 Peringkat: dicoba 3 kolom (angka Belanja terpotong) dan kartu ketiga selebar baris (kosong); dikembalikan ke 2 + 1 seperti 768
+- S-12a 1440/360: balasan disamakan dengan yang tampil di S-06 ("Terima kasih laporannya. TPK sudah cek lokasi hari ini: …"); kolom balasan tinggi tetap 112 (isi panjang bergulir di dalam kolom); 360: jarak antarbagian sheet 16 → 12 (space/md) agar "Minimal 20 karakter" tidak tertutup footer
+- Page 02 Screens dirapikan ulang (tidy02.py)
+- **Commit**: lihat git log (fix: align S-12a reply and sheet fit)
+- **Verification**: export setiap frame di atas
