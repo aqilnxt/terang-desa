@@ -8,10 +8,10 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
-| Version | 0.2 |
+| Status | Approved |
+| Version | 1.0 |
 | Updated | 2026-12-10 |
-| Derived from | SRS 0.1, PROMPT-AWAL 1.0 |
+| Derived from | SRS 1.0, PROMPT-AWAL 1.0 |
 
 ### Change Log
 
@@ -19,6 +19,7 @@
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft |
 | 0.2 | 2026-12-10 | ADR-11: Supabase lokal selama pengembangan, project cloud dibuat saat menjelang submit; §9.1, §9.3, §9.4 disesuaikan |
+| 1.0 | 2026-12-10 | Approved by user |
 
 ---
 

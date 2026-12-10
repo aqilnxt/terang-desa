@@ -8,16 +8,17 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
-| Version | 0.1 |
+| Status | Approved |
+| Version | 1.0 |
 | Updated | 2026-12-10 |
-| Derived from | PRD 0.1, DESIGN 3.3 |
+| Derived from | PRD 1.0, DESIGN 3.3 |
 
 ### Change Log
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft |
+| 1.0 | 2026-12-10 | Approved by user |
 
 ---
 

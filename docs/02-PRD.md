@@ -7,16 +7,17 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
-| Version | 0.1 |
+| Status | Approved |
+| Version | 1.0 |
 | Updated | 2026-12-10 |
-| Derived from | BRD 0.1, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) |
+| Derived from | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) |
 
 ### Change Log
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft dari desain yang sudah fix |
+| 1.0 | 2026-12-10 | Approved by user |
 
 ---
 

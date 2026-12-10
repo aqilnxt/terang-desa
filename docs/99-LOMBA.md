@@ -8,10 +8,10 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
-| Version | 0.5 |
+| Status | Approved |
+| Version | 1.0 |
 | Updated | 2026-12-10 |
-| Derived from | PROMPT-AWAL 1.0, PRD 0.1, TDD 0.1, guidebook lomba (Rulebook Web App Techcomfest 2027, General Rulebook Techcomfest 2027) |
+| Derived from | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0, guidebook lomba (Rulebook Web App Techcomfest 2027, General Rulebook Techcomfest 2027) |
 
 ### Change Log
 
@@ -22,6 +22,7 @@
 | 0.3 | 2026-12-09 | §3 Assets: kutipan §G.4 dibetulkan sesuai rulebook (tanpa "sendiri"); Q-LOMBA-6 ditulis ulang, Blocking → No karena teks aturan tidak mewajibkan aset buatan sendiri |
 | 0.4 | 2026-12-10 | Q-LOMBA-6 Closed atas keputusan user: aset berlisensi bebas boleh, kredit foto dicantumkan |
 | 0.5 | 2026-12-10 | Pass 2: kolom Proof §2, §5–§8 dari PRD 0.1 dan TDD 0.1; Q-LOMBA-4 Closed (tanpa UI kit, ADR-05) |
+| 1.0 | 2026-12-10 | Approved by user |
 
 ---
 

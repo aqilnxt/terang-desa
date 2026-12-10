@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Docs 01–06 Draft 0.1 ditulis dari desain FIXED; berikutnya review/approve docs lalu scaffold
+- **Active task**: Semua docs Approved 1.0; berikutnya scaffold Next.js + Supabase lokal
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -19,17 +19,16 @@
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
 | DESIGN | Approved | 3.3 | versions/V1-hangat.md 1.0 | 0 |
-| 01-BRD | Draft | 0.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 0.4 | 0 |
-| 02-PRD | Draft | 0.1 | BRD 0.1, PROMPT-AWAL 1.0, DESIGN 3.3, MAP | 0 |
-| 03-SRS | Draft | 0.1 | PRD 0.1, DESIGN 3.3 | 0 |
-| 04-TDD | Draft | 0.2 | SRS 0.1, PROMPT-AWAL 1.0 | 0 |
-| 06-API-SPEC | Draft | 0.1 | SRS 0.1, TDD 0.1 | 0 |
-| 05-UI-UX | Draft | 0.1 | PRD 0.1, SRS 0.1, API-SPEC 0.1, DESIGN 3.3 | 0 |
-| 99-LOMBA | Draft | 0.5 | PROMPT-AWAL 1.0, PRD 0.1, TDD 0.1 | 0 |
+| 01-BRD | Approved | 1.0 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
+| 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
+| 03-SRS | Approved | 1.0 | PRD 1.0, DESIGN 3.3 | 0 |
+| 04-TDD | Approved | 1.0 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
+| 06-API-SPEC | Approved | 1.0 | SRS 1.0, TDD 1.0 | 0 |
+| 05-UI-UX | Approved | 1.0 | PRD 1.0, SRS 1.0, API-SPEC 1.0, DESIGN 3.3 | 0 |
+| 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
 
-- Approve docs 01–06 (target BRD §7: 2026-12-11)
 - Scaffold Next.js + Supabase, isi AGENTS.md §1 Commands (Q-TDD-1 package manager)
 
 ### Blockers
@@ -892,3 +891,8 @@
 - TDD 0.1 → 0.2: ADR-11, §9.1 Local/Demo, §9.3 `supabase start`, §9.4 checklist pindah ke cloud (link, db push dengan seed, akun, foto, env Vercel, jaga project tetap aktif)
 - **Commit**: `docs: use local supabase until submission`
 - **Verification**: perintah CLI dicek ke dokumentasi Supabase CLI (db push --remote, --include-seed, --dry-run)
+
+### 2026-12-10 — Docs disetujui
+- 01-BRD, 02-PRD, 03-SRS, 04-TDD, 06-API-SPEC, 05-UI-UX, 99-LOMBA → Approved 1.0 (tanpa Blocking Q terbuka); Derived from diselaraskan ke versi 1.0
+- **Commit**: `docs: approve all docs`
+- **Verification**: cek Blocking Q = 0 di semua doc

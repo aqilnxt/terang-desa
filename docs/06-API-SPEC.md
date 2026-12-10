@@ -9,16 +9,17 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
-| Version | 0.1 |
+| Status | Approved |
+| Version | 1.0 |
 | Updated | 2026-12-10 |
-| Derived from | SRS 0.1, TDD 0.1 |
+| Derived from | SRS 1.0, TDD 1.0 |
 
 ### Change Log
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft |
+| 1.0 | 2026-12-10 | Approved by user |
 
 ---
 

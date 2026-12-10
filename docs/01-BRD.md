@@ -8,16 +8,17 @@
 
 | Field | Value |
 |---|---|
-| Status | Draft |
-| Version | 0.1 |
+| Status | Approved |
+| Version | 1.0 |
 | Updated | 2026-12-10 |
-| Derived from | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 0.4 |
+| Derived from | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 |
 
 ### Change Log
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft |
+| 1.0 | 2026-12-10 | Approved by user |
 
 ---
 
