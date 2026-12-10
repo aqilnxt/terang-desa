@@ -1,7 +1,7 @@
 # Design Map
 
 **Design status:** FIXED (V1 Hangat, 2026-12-09)
-**Docs:** PENDING
+**Docs:** WRITTEN
 **Platform:** web (responsive: publik 360, 768, 1024, 1440, 1920 · internal 360, 1024, 1440)
 **Tool:** FigCraft
 **Canvas file:** docs/design/terang-desa.figcraft
@@ -81,38 +81,38 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Sumber data | — | 41038 | — |
 
 ## Screens
-Frame per ukuran: `<Chosen frame>/<size>` di page 02 Screens. Layer yang disembunyikan (visible off) di frame bukan bagian desain. Route & Doc ref (SCR-xx) diisi saat docs ditulis. Components = instance komponen yang tampil langsung di frame.
+Frame per ukuran: `<Chosen frame>/<size>` di page 02 Screens. Layer yang disembunyikan (visible off) di frame bukan bagian desain. Doc ref = layar di docs/05-UI-UX.md §7; Route = path App Router. Components = instance komponen yang tampil langsung di frame.
 
 | S-xx | Chosen frame | Canvas page | Sizes | Doc ref | Route | States | Components |
 |---|---|---|---|---|---|---|---|
-| S-01 | S-01-beranda | 02 Screens | 360, 768, 1024, 1440, 1920 | 00-INVENTORY S-01 | — | S-01s | Button, Footer publik, Hero beranda, Kartu desa, Kartu proyek, Kartu proyek lebar, Langkah alur, Papan proyek |
-| S-01s | S-01-beranda/scroll | 02 Screens | 360, 1440 | 00-INVENTORY S-01 | — | — | Navbar melayang, Kartu desa, Langkah alur, Papan proyek |
-| S-02 | S-02-desa | 02 Screens | 360, 768, 1024, 1440, 1920 | 00-INVENTORY S-02 | — | — | Chip status, Footer publik, Header publik, Isi desa, Judul desa, Progress ganda, Skor ring, Sumber data |
-| S-03 | S-03-proyek | 02 Screens | 360, 768, 1024, 1440, 1920 | 00-INVENTORY S-03 | — | S-03b | Filter status, Footer publik, Header publik, Input, Judul halaman, Kartu proyek, Legenda peta, Pin peta, Segmented |
-| S-03b | S-03-proyek/memuat | 02 Screens | 1440 | 00-INVENTORY S-03b | — | — | Feedback, Filter status, Footer publik, Header publik, Input, Judul halaman, Legenda peta |
-| S-04 | S-04-detail-proyek | 02 Screens | 360, 768, 1024, 1440, 1920 | 00-INVENTORY S-04 | — | — | Button, Chip status, Footer publik, Header publik, Jadwal proyek, Judul proyek, Laporan proyek, Panel alarm, Slider sebelum-sesudah, Sumber data, Timeline item |
-| S-05 | S-05-lapor | 02 Screens | 360, 768, 1024, 1440, 1920 | 00-INVENTORY S-05 | — | S-05a, S-05b | Button, Footer publik, Header publik, Input, Langkah alur, Pilih lokasi, Proyek terpilih, Select, Setelah kirim, Upload foto |
-| S-05a | S-05-lapor/error | 02 Screens | 360, 1440 | 00-INVENTORY S-05a | — | — | Button, Footer publik, Header publik, Input, Langkah alur, Pilih lokasi, Proyek terpilih, Select, Setelah kirim, Upload foto |
-| S-05b | S-05-lapor/terkirim | 02 Screens | 360, 1440 | 00-INVENTORY S-05b | — | — | Button, Chip status, Footer publik, Header publik, Stepper tiket |
-| S-06 | S-06-lacak | 02 Screens | 360, 768, 1024, 1440, 1920 | 00-INVENTORY S-06 | — | S-06a | Avatar, Button, Chip status, Footer publik, Header publik, Input, Isi laporan, Proyek terpilih, Stepper tiket |
-| S-06a | S-06-lacak/tidak-ditemukan | 02 Screens | 360, 1440 | 00-INVENTORY S-06a | — | — | Button, Feedback, Footer publik, Header publik, Input |
-| S-07 | S-07-jejak | 02 Screens | 360, 768, 1024, 1440, 1920 | 00-INVENTORY S-07 | — | — | Baris jejak, Button, Footer publik, Header publik, Input, Judul halaman, Segmented |
-| S-08 | S-08-masuk | 02 Screens | 360, 1024, 1440 | 00-INVENTORY S-08 | — | S-08a | Button, Input, Logo |
-| S-08a | S-08-masuk/error | 02 Screens | 360, 1440 | 00-INVENTORY S-08a | — | — | Button, Input, Logo |
-| S-09 | S-09-admin | 02 Screens | 360, 1024, 1440 | 00-INVENTORY S-09 | — | — | Alarm banner, Bottom bar internal, Grafik serapan bulanan, Icon button, Jadwal proyek, Judul halaman, KPI card, Kartu daftar, Sidebar internal, Tabel, Top bar internal |
-| S-10 | S-10-anggaran | 02 Screens | 360, 1024, 1440 | 00-INVENTORY S-10 | — | S-10a, S-10b | Bottom bar internal, Button, Segmented, Sidebar internal, Tabel, Top bar internal |
-| S-10a | S-10-anggaran/form | 02 Screens | 360, 1440 | 00-INVENTORY S-10a | — | — | Bottom bar internal, Button, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal |
-| S-10b | S-10-anggaran/hapus | 02 Screens | 1440 | 00-INVENTORY S-10b | — | — | Button, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal |
-| S-11 | S-11-proyek | 02 Screens | 360, 1024, 1440 | 00-INVENTORY S-11 | — | S-11a, S-11b, S-11c, S-11d | Bottom bar internal, Button, Chip status, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
-| S-11a | S-11-proyek/form | 02 Screens | 360, 1440 | 00-INVENTORY S-11a | — | — | Bottom bar internal, Button, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal |
-| S-11b | S-11-proyek/progres | 02 Screens | 360, 1440 | 00-INVENTORY S-11b | — | — | Bottom bar internal, Button, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal |
-| S-11c | S-11-proyek/qr | 02 Screens | 360, 1440 | 00-INVENTORY S-11c | — | — | Bottom bar internal, Button, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal, Kartu QR |
-| S-11d | S-11-proyek/sukses | 02 Screens | 1440 | 00-INVENTORY S-11d | — | — | Button, Input, Segmented, Sidebar internal, Tabel, Toast, Top bar internal |
-| S-12 | S-12-laporan | 02 Screens | 360, 1024, 1440 | 00-INVENTORY S-12 | — | S-12a, S-12b | Bottom bar internal, Button, Chip status, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
-| S-12a | S-12-laporan/detail | 02 Screens | 360, 1440 | 00-INVENTORY S-12a | — | — | Bottom bar internal, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal, Kartu ringkasan AI, Select |
-| S-12b | S-12-laporan/kosong | 02 Screens | 1440 | 00-INVENTORY S-12b | — | — | Button, Feedback, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
-| S-13 | S-13-pengawas | 02 Screens | 360, 1024, 1440 | 00-INVENTORY S-13 | — | — | Alarm banner, Bottom bar internal, Kartu daftar, Perbandingan desa, Peta kecamatan, Sidebar internal, Top bar internal |
-| S-14 | S-14-tentang | 02 Screens | 360, 768, 1024, 1440, 1920 | 00-INVENTORY S-14 | — | — | Footer publik, Header publik, Judul halaman |
+| S-01 | S-01-beranda | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-01 | / | S-01s | Button, Footer publik, Hero beranda, Kartu desa, Kartu proyek, Kartu proyek lebar, Langkah alur, Papan proyek |
+| S-01s | S-01-beranda/scroll | 02 Screens | 360, 1440 | SCR-01 | / | — | Navbar melayang, Kartu desa, Langkah alur, Papan proyek |
+| S-02 | S-02-desa | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-02 | /desa/[slug] | — | Chip status, Footer publik, Header publik, Isi desa, Judul desa, Progress ganda, Skor ring, Sumber data |
+| S-03 | S-03-proyek | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-03 | /desa/[slug]/proyek | S-03b | Filter status, Footer publik, Header publik, Input, Judul halaman, Kartu proyek, Legenda peta, Pin peta, Segmented |
+| S-03b | S-03-proyek/memuat | 02 Screens | 1440 | SCR-03 | /desa/[slug]/proyek | — | Feedback, Filter status, Footer publik, Header publik, Input, Judul halaman, Legenda peta |
+| S-04 | S-04-detail-proyek | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-04 | /proyek/[id] | — | Button, Chip status, Footer publik, Header publik, Jadwal proyek, Judul proyek, Laporan proyek, Panel alarm, Slider sebelum-sesudah, Sumber data, Timeline item |
+| S-05 | S-05-lapor | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-05 | /lapor | S-05a, S-05b | Button, Footer publik, Header publik, Input, Langkah alur, Pilih lokasi, Proyek terpilih, Select, Setelah kirim, Upload foto |
+| S-05a | S-05-lapor/error | 02 Screens | 360, 1440 | SCR-05 | /lapor | — | Button, Footer publik, Header publik, Input, Langkah alur, Pilih lokasi, Proyek terpilih, Select, Setelah kirim, Upload foto |
+| S-05b | S-05-lapor/terkirim | 02 Screens | 360, 1440 | SCR-05 | /lapor | — | Button, Chip status, Footer publik, Header publik, Stepper tiket |
+| S-06 | S-06-lacak | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-06 | /lacak | S-06a | Avatar, Button, Chip status, Footer publik, Header publik, Input, Isi laporan, Proyek terpilih, Stepper tiket |
+| S-06a | S-06-lacak/tidak-ditemukan | 02 Screens | 360, 1440 | SCR-06 | /lacak | — | Button, Feedback, Footer publik, Header publik, Input |
+| S-07 | S-07-jejak | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-07 | /desa/[slug]/jejak | — | Baris jejak, Button, Footer publik, Header publik, Input, Judul halaman, Segmented |
+| S-08 | S-08-masuk | 02 Screens | 360, 1024, 1440 | SCR-08 | /masuk | S-08a | Button, Input, Logo |
+| S-08a | S-08-masuk/error | 02 Screens | 360, 1440 | SCR-08 | /masuk | — | Button, Input, Logo |
+| S-09 | S-09-admin | 02 Screens | 360, 1024, 1440 | SCR-09 | /admin | — | Alarm banner, Bottom bar internal, Grafik serapan bulanan, Icon button, Jadwal proyek, Judul halaman, KPI card, Kartu daftar, Sidebar internal, Tabel, Top bar internal |
+| S-10 | S-10-anggaran | 02 Screens | 360, 1024, 1440 | SCR-10 | /admin/anggaran | S-10a, S-10b | Bottom bar internal, Button, Segmented, Sidebar internal, Tabel, Top bar internal |
+| S-10a | S-10-anggaran/form | 02 Screens | 360, 1440 | SCR-10 | /admin/anggaran | — | Bottom bar internal, Button, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal |
+| S-10b | S-10-anggaran/hapus | 02 Screens | 1440 | SCR-10 | /admin/anggaran | — | Button, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal |
+| S-11 | S-11-proyek | 02 Screens | 360, 1024, 1440 | SCR-11 | /admin/proyek | S-11a, S-11b, S-11c, S-11d | Bottom bar internal, Button, Chip status, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
+| S-11a | S-11-proyek/form | 02 Screens | 360, 1440 | SCR-11 | /admin/proyek | — | Bottom bar internal, Button, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal |
+| S-11b | S-11-proyek/progres | 02 Screens | 360, 1440 | SCR-11 | /admin/proyek | — | Bottom bar internal, Button, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal |
+| S-11c | S-11-proyek/qr | 02 Screens | 360, 1440 | SCR-11 | /admin/proyek | — | Bottom bar internal, Button, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal, Kartu QR |
+| S-11d | S-11-proyek/sukses | 02 Screens | 1440 | SCR-11 | /admin/proyek | — | Button, Input, Segmented, Sidebar internal, Tabel, Toast, Top bar internal |
+| S-12 | S-12-laporan | 02 Screens | 360, 1024, 1440 | SCR-12 | /admin/laporan | S-12a, S-12b | Bottom bar internal, Button, Chip status, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
+| S-12a | S-12-laporan/detail | 02 Screens | 360, 1440 | SCR-12 | /admin/laporan | — | Bottom bar internal, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal, Kartu ringkasan AI, Select |
+| S-12b | S-12-laporan/kosong | 02 Screens | 1440 | SCR-12 | /admin/laporan | — | Button, Feedback, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
+| S-13 | S-13-pengawas | 02 Screens | 360, 1024, 1440 | SCR-13 | /pengawas | — | Alarm banner, Bottom bar internal, Kartu daftar, Perbandingan desa, Peta kecamatan, Sidebar internal, Top bar internal |
+| S-14 | S-14-tentang | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-14 | /tentang | — | Footer publik, Header publik, Judul halaman |
 
 ## Catatan desain untuk kode
 - Motion & sticky: catatan di 01 Components (Label Motion): count-up 600 ms, grafik bertahap, hover kartu naik 2 px, reduced-motion, bar Lapor sticky S-04/360.

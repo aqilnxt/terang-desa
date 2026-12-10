@@ -28,7 +28,12 @@ The codebase is the source of truth for current implementation.
 
 **Structure**
 - `README.md` — project overview for humans
-- `src/` — source code
+- `src/app/` — pages (publik, `admin`, `pengawas`) and route handlers `src/app/api/v1/`; may import `src/components/` and `src/server/services/`, never repositories directly
+- `src/components/` — UI components built from `docs/DESIGN.md`, one per canvas component (same name); no data access
+- `src/server/services/` — business logic, RULE-xx from SRS; may import repositories only
+- `src/server/repositories/` — Supabase, Storage, Claude API access; no business rules
+- `src/lib/` — pure helpers (format rupiah/tanggal, zod schemas); no imports from app or server
+- `supabase/` — migrations and seed; schema owner is TDD §4
 - `docs/` — engineering docs (§2), incl. `docs/DESIGN.md` (visual design system)
 - `docs/design/MAP.md` — design map: design status, docs status, canvas file, chosen frames (`S-xx`) → docs screens → routes, components → code paths. Entry point for UI work
 - `docs/design/00-INVENTORY.md` — screen inventory, coverage, sample data

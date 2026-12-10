@@ -9,9 +9,9 @@
 | Field | Value |
 |---|---|
 | Status | Draft |
-| Version | 0.4 |
+| Version | 0.5 |
 | Updated | 2026-12-10 |
-| Derived from | PROMPT-AWAL 1.0, guidebook lomba (Rulebook Web App Techcomfest 2027, General Rulebook Techcomfest 2027) |
+| Derived from | PROMPT-AWAL 1.0, PRD 0.1, TDD 0.1, guidebook lomba (Rulebook Web App Techcomfest 2027, General Rulebook Techcomfest 2027) |
 
 ### Change Log
 
@@ -21,8 +21,7 @@
 | 0.2 | 2026-12-09 | Tambah Q-LOMBA-6 (aset pihak ketiga: foto, ikon, font) atas persetujuan user |
 | 0.3 | 2026-12-09 | §3 Assets: kutipan §G.4 dibetulkan sesuai rulebook (tanpa "sendiri"); Q-LOMBA-6 ditulis ulang, Blocking → No karena teks aturan tidak mewajibkan aset buatan sendiri |
 | 0.4 | 2026-12-10 | Q-LOMBA-6 Closed atas keputusan user: aset berlisensi bebas boleh, kredit foto dicantumkan |
-
-<!-- AI: Pass 2 (Step 4B): isi kolom Proof §2 dan §5–§8 dari PRD/TDD. Hapus komentar ini setelahnya. -->
+| 0.5 | 2026-12-10 | Pass 2: kolom Proof §2, §5–§8 dari PRD 0.1 dan TDD 0.1; Q-LOMBA-4 Closed (tanpa UI kit, ADR-05) |
 
 ---
 
@@ -54,10 +53,10 @@ Penyisihan, oleh dewan juri (Rulebook Web App §H):
 
 | ID | Criterion | Weight | How we score it | Proof (F-xx / artifact) |
 |---|---|---|---|---|
-| JC-01 | Kesesuaian Tema & Solusi | 25% | Relevansi jelas dengan salah satu sub-tema; kejelasan masalah yang diselesaikan dan dampak solusi | — (pass 2) |
-| JC-02 | Fungsionalitas & Kinerja Web | 30% | Bisa diakses lancar lewat tautan hosting; fitur utama berfungsi tanpa bug/error fatal; kecepatan pemuatan dan responsivitas | — (pass 2) |
-| JC-03 | Desain UI/UX & Estetika Visual | 25% | Kemudahan navigasi dan kenyamanan antarmuka; konsistensi tata letak, skema warna, tipografi, estetika visual | — (pass 2) |
-| JC-04 | Kelengkapan & Kualitas Demo Video | 20% | Video penjelasan dan alur kerja aplikasi jelas, runtut, informatif; konsep produk mudah dipahami | — (pass 2) |
+| JC-01 | Kesesuaian Tema & Solusi | 25% | Relevansi jelas dengan salah satu sub-tema; kejelasan masalah yang diselesaikan dan dampak solusi | BRD §1–§4; F-13 alarm, F-15 jejak, F-05/F-06 lapor + lacak |
+| JC-02 | Fungsionalitas & Kinerja Web | 30% | Bisa diakses lancar lewat tautan hosting; fitur utama berfungsi tanpa bug/error fatal; kecepatan pemuatan dan responsivitas | F-01–F-13 (Must); SRS NFR-01–NFR-04; TDD §9.4 checklist |
+| JC-03 | Desain UI/UX & Estetika Visual | 25% | Kemudahan navigasi dan kenyamanan antarmuka; konsistensi tata letak, skema warna, tipografi, estetika visual | docs/DESIGN.md (V1 Hangat), UI-UX SCR-01–SCR-14, 5 ukuran responsif |
+| JC-04 | Kelengkapan & Kualitas Demo Video | 20% | Video penjelasan dan alur kerja aplikasi jelas, runtut, informatif; konsep produk mudah dipahami | PRD §6 Demo Script (12 langkah, 6 menit) |
 
 Final: juara 1–3 dari akumulasi nilai juri plus penilaian Best Presentation, Best Visual Aesthetics, dan Best Spirit (Rulebook Web App I.3.h, J.1).
 
@@ -88,8 +87,8 @@ Final: juara 1–3 dari akumulasi nilai juri plus penilaian Best Presentation, B
 
 ## 5. Differentiators
 
-- **Existing alternatives:** …
-- **Why ours is better (for the judges):** …
+- **Existing alternatives:** Baliho/papan informasi APBDes, situs profil desa berisi berita, kanal pengaduan umum (BRD §4).
+- **Why ours is better (for the judges):** Alarm kejanggalan otomatis dari data (F-13), QR di papan proyek yang langsung ke detail + tombol lapor (F-14), jejak perubahan publik yang tidak bisa dihapus (F-15), skor transparansi antar desa (F-17), laporan anonim yang bisa dilacak sampai selesai (F-05, F-06).
 
 ## 6. Demo
 
@@ -99,19 +98,21 @@ Rujuk PRD §6 (Demo Script) dan TDD §8–§9 (Mocked, Demo Readiness).
 
 | Part | Duration | Content |
 |---|---|---|
-| Problem | … | … |
-| Solution | … | … |
-| Live demo | … | §6 |
-| Differentiators & impact | … | §5, JC-01 |
-| Closing / ask | … | … |
+| Problem | 1 min | Warga sulit tahu ke mana dana desa dipakai; kejanggalan telat ketahuan (BRD §1) |
+| Solution | 1 min | Terang Desa: portal multi-desa, alarm, lapor + lacak, jejak publik (BRD §4) |
+| Live demo | 5 min | §6 (PRD §6 Demo Script) |
+| Differentiators & impact | 1 min | §5, JC-01; dampak ke SDG 16 |
+| Closing / ask | 1 min | Rencana lanjutan: data resmi, notifikasi WhatsApp, ringkasan AI |
 
 ## 8. Judge Q&A Prep
 
 | Likely question | Answer | Who answers |
 |---|---|---|
-| Why this tech stack? | … | … |
-| How does it scale / make money? | … | … |
-| What is mocked vs real? | §6 | … |
+| Why this tech stack? | Next.js render server cepat untuk halaman publik, Supabase memberi auth + RLS + storage tanpa server sendiri, Vercel deploy instan (TDD §3, ADR-01, ADR-02) | — (Q-BRD-1) |
+| How does it scale / make money? | Satu instans melayani banyak desa per kecamatan/kabupaten; model layanan untuk pemerintah daerah | — (Q-BRD-1) |
+| What is mocked vs real? | TDD §8: data desa fiktif, WhatsApp tidak terkirim, akun dari seed, foto contoh | — (Q-BRD-1) |
+| Bagaimana alarm dihitung? | SRS RULE-01: selisih dana vs fisik > 30 poin, lewat target, atau > 30 hari tanpa update | — (Q-BRD-1) |
+| Bagaimana privasi pelapor dijaga? | SRS RULE-10, TDD ADR-08, ADR-09 | — (Q-BRD-1) |
 
 ---
 
@@ -122,6 +123,6 @@ Rujuk PRD §6 (Demo Script) dan TDD §8–§9 (Mocked, Demo Readiness).
 | Q-LOMBA-1 | Apakah data dummy/fiktif (desa, anggaran, proyek) diperbolehkan? Guidebook tidak mengatur. | No | Open | — |
 | Q-LOMBA-2 | Berapa durasi dan format maksimal video demo? Guidebook tidak menyebut. | No | Open | — |
 | Q-LOMBA-3 | Durasi dan format presentasi final? Menunggu Rulebook Tahap Final / technical meeting. | No | Open | — |
-| Q-LOMBA-4 | Apakah library UI/komponen open-source (bukan template halaman) dihitung "template"? Guidebook tidak mendefinisikan. | Yes | Open | — |
+| Q-LOMBA-4 | Apakah library UI/komponen open-source (bukan template halaman) dihitung "template"? Guidebook tidak mendefinisikan. | No | Closed | Keputusan user 2026-12-10: tidak memakai UI kit atau template dasbor; komponen dibuat sendiri dengan Tailwind, library hanya yang fungsional (Leaflet, Recharts, QR, zod). TDD ADR-05 |
 | Q-LOMBA-5 | Jadwal finalis tidak konsisten: konfirmasi 2–9 Jan (Rulebook Web App) vs registrasi ulang 9–16 Jan (General Rulebook). | No | Open | — |
 | Q-LOMBA-6 | Rulebook §G.4: "Icon, logo, font, dan aset lainnya disediakan oleh masing-masing peserta." Apakah artinya panitia tidak menyediakan aset (peserta boleh memakai aset berlisensi bebas: foto Unsplash, ikon Lucide ISC, font Inter OFL), atau semua aset wajib buatan sendiri? Rulebook tidak mengatur hak cipta/lisensi; General Rulebook tidak menyebut aset. Logo Terang Desa dibuat sendiri. Jalur konfirmasi: narahubung Rulebook §K. | No | Closed | Rulebook dibaca ulang 2026-12-10: tidak ada larangan aset pihak ketiga. §G.4 hanya menyatakan aset disediakan peserta (bukan panitia); §G.1 orisinalitas berlaku untuk web app, bukan tiap aset; §G.5 melarang template, SARA/pornografi/promosi, dan pelanggaran hukum; General Rulebook tidak mengatur aset. Keputusan user: pakai aset berlisensi bebas (Unsplash, Lucide ISC, Inter OFL) dan cantumkan kredit foto di halaman Tentang atau README. |

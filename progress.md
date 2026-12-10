@@ -7,11 +7,11 @@
 
 ## Current Status
 
-- **Phase**: Design
-- **Active task**: Design FIXED (V1 Hangat); berikutnya tulis docs lewat /vibe
-- **Deadline**: 2026-12-18 (9 days left) — mirror of BRD §7
+- **Phase**: Build (docs ditulis, siap scaffold)
+- **Active task**: Docs 01–06 Draft 0.1 ditulis dari desain FIXED; berikutnya review/approve docs lalu scaffold
+- **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
-- **Last updated**: 2026-12-09
+- **Last updated**: 2026-12-10
 
 ### Documentation Status
 
@@ -19,15 +19,22 @@
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
 | DESIGN | Approved | 3.3 | versions/V1-hangat.md 1.0 | 0 |
-| 99-LOMBA | Draft | 0.4 | PROMPT-AWAL 1.0 | 1 |
+| 01-BRD | Draft | 0.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 0.4 | 0 |
+| 02-PRD | Draft | 0.1 | BRD 0.1, PROMPT-AWAL 1.0, DESIGN 3.3, MAP | 0 |
+| 03-SRS | Draft | 0.1 | PRD 0.1, DESIGN 3.3 | 0 |
+| 04-TDD | Draft | 0.1 | SRS 0.1, PROMPT-AWAL 1.0 | 0 |
+| 06-API-SPEC | Draft | 0.1 | SRS 0.1, TDD 0.1 | 0 |
+| 05-UI-UX | Draft | 0.1 | PRD 0.1, SRS 0.1, API-SPEC 0.1, DESIGN 3.3 | 0 |
+| 99-LOMBA | Draft | 0.5 | PROMPT-AWAL 1.0, PRD 0.1, TDD 0.1 | 0 |
 
 ### Unfinished
 
-- (none)
+- Approve docs 01–06 (target BRD §7: 2026-12-11)
+- Scaffold Next.js + Supabase, isi AGENTS.md §1 Commands (Q-TDD-1 package manager)
 
 ### Blockers
 
-- Docs 01–06 belum ditulis (Docs: PENDING) → belum boleh ngoding (AGENTS.md §5.2d)
+- (none)
 
 ---
 
@@ -872,3 +879,10 @@
 - **Commit**: lihat git log
 - **Verification**: export S-14 360, 768, 1024, 1440, 1920 dan footer 360
 - Susulan: nama tim dari user = freelabs.id; baris Pengembang S-14 (5 size) dan 00-INVENTORY diisi "Tim freelabs.id · Web App Techcomfest 2027"
+
+### 2026-12-10 — Docs ditulis dari desain FIXED (/vibe Step 3 second pass + 4B)
+- Jawaban Step 3 second pass: rekomendasi Claude dipakai untuk ambang alarm (RULE-01), rumus skor (RULE-02), tanpa UI kit (ADR-05, Q-LOMBA-4 Closed), WhatsApp hanya disimpan, akun dari seed, batas 5 laporan/jam/IP, isi jejak (RULE-08), milestone; Ringkasan AI ditunda tapi tetap dibuat (F-18 Could); tim freelabs.id: Laode Aqila Rafif Alkhumaini, Alan Mifza Ibrahim, Arfa Ghazi Amr Arumi (peran: Q-BRD-1)
+- Ditulis: docs/01-BRD.md, 02-PRD.md (F-01–F-19, US-01–US-20, Demo Script 12 langkah), 03-SRS.md (FR-01–FR-25, RULE-01–RULE-12, NFR-01–NFR-11), 04-TDD.md (ADR-01–ADR-10, skema 13 tabel), 06-API-SPEC.md (API-01–API-25, tanpa API-08), 05-UI-UX.md (SCR-01–SCR-14), README.md, .env.example
+- 99-LOMBA 0.4 → 0.5 (pass 2: Proof §2, §5–§8); AGENTS.md §1 Structure; code.md Decision Guide; MAP.md Docs: WRITTEN + Doc ref + Route; 00-INVENTORY Doc ref + F-19 (S-14)
+- **Commit**: `docs: add design package`
+- **Verification**: self-check ID antar-doc, placeholder, komentar AI

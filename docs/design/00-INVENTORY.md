@@ -1,4 +1,4 @@
-Built from: 00-PROMPT-AWAL 1.0, Step 3 first pass (2026-12-06), 99-LOMBA 0.1
+Built from: 00-PROMPT-AWAL 1.0, Step 3 first pass (2026-12-06), 99-LOMBA 0.1; Doc ref diisi dari UI-UX 0.1 (2026-12-10)
 Canvas: docs/design/terang-desa.figcraft (FigCraft)
 Sizes: web responsif — publik (S-01–S-07): 360, 768, 1024, 1440, 1920 · internal (S-08–S-13): 360, 1024, 1440 (keputusan user 2026-12-06)
 Frames: per versi ≈ 7 PAGE × 5 + 6 PAGE × 3 = 53 + 11 STATE/OVERLAY × ±2 size = 22 → ±75 frame
@@ -12,33 +12,33 @@ Shell publik: header (logo, nama desa aktif, Proyek, Jejak, Lapor, Lacak tiket) 
 
 | ID | Surface | Tipe | Induk | Fitur | Role | Prioritas | Canvas page | Frame | Doc ref | Catatan |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S-01 | Beranda portal: cara kerja, proyek perlu diperhatikan (alarm), peringkat skor transparansi | PAGE | — | F-01, F-13, F-17 | Warga | P0 | Publik · Portal | S-01-beranda | — | Entry utama juri |
-| S-02 | Beranda desa: ringkasan APBDes, grafik per bidang, skor, alarm aktif | PAGE | — | F-02, F-13, F-17 | Warga | P0 | Publik · Desa | S-02-desa | — | |
-| S-03 | Proyek desa: daftar + peta (split di desktop, toggle di 360/768) | PAGE | — | F-03, F-04, F-13 | Warga | P0 | Publik · Desa | S-03-proyek | — | `[ASUMSI]` peta digabung ke daftar proyek |
-| S-03b | Proyek — memuat (skeleton) | STATE | S-03 | F-03 | Warga | P2 | Publik · Desa | S-03-proyek/memuat | — | Pola skeleton, 1440 saja |
-| S-04 | Detail proyek: anggaran vs realisasi vs progres, alarm, timeline foto, slider sebelum-sesudah, tombol lapor | PAGE | — | F-03, F-13, F-16, F-05 | Warga | P0 | Publik · Proyek | S-04-detail-proyek | — | Halaman tujuan scan QR |
-| S-05 | Lapor: form laporan (kategori, foto, lokasi, keterangan, kontak opsional) | PAGE | — | F-05 | Warga | P0 | Publik · Laporan | S-05-lapor | — | Bisa dibuka dengan proyek terisi dari S-04 |
-| S-05a | Lapor — validasi error | STATE | S-05 | F-05 | Warga | P1 | Publik · Laporan | S-05-lapor/error | — | |
-| S-05b | Lapor — terkirim + nomor tiket | STATE | S-05 | F-05 | Warga | P0 | Publik · Laporan | S-05-lapor/terkirim | — | |
-| S-06 | Lacak tiket: input nomor → status + riwayat + balasan | PAGE | — | F-06 | Warga | P0 | Publik · Laporan | S-06-lacak | — | |
-| S-06a | Lacak — tiket tidak ditemukan | STATE | S-06 | F-06 | Warga | P1 | Publik · Laporan | S-06-lacak/tidak-ditemukan | — | |
-| S-07 | Jejak perubahan: audit log publik per desa | PAGE | — | F-15 | Warga | P1 | Publik · Desa | S-07-jejak | — | `[ASUMSI]` halaman sendiri, bukan tab |
-| S-08 | Masuk (admin / pengawas) | PAGE | — | F-07 | Admin, Pengawas | P0 | Internal · Masuk | S-08-masuk | — | |
-| S-08a | Masuk — gagal | STATE | S-08 | F-07 | Admin, Pengawas | P1 | Internal · Masuk | S-08-masuk/error | — | |
-| S-09 | Dasbor admin desa: ringkasan serapan, alarm, laporan baru | PAGE | — | F-08, F-13 | Admin | P0 | Internal · Admin | S-09-admin | — | |
-| S-10 | Kelola anggaran: tabel pos per bidang | PAGE | — | F-09 | Admin | P1 | Internal · Admin | S-10-anggaran | — | |
-| S-10a | Form pos anggaran (tambah/ubah realisasi) | OVERLAY | S-10 | F-09, F-15 | Admin | P1 | Internal · Admin | S-10-anggaran/form | — | Perubahan masuk jejak |
-| S-10b | Konfirmasi hapus pos anggaran | OVERLAY | S-10 | F-09, F-15 | Admin | P2 | Internal · Admin | S-10-anggaran/hapus | — | Pola dialog konfirmasi, 1440 saja |
-| S-11 | Kelola proyek: tabel proyek + status | PAGE | — | F-10 | Admin | P0 | Internal · Admin | S-11-proyek | — | |
-| S-11a | Form proyek (tambah/ubah) | OVERLAY | S-11 | F-10 | Admin | P1 | Internal · Admin | S-11-proyek/form | — | Drawer |
-| S-11b | Update progres + foto bukti | OVERLAY | S-11 | F-10, F-15 | Admin | P0 | Internal · Admin | S-11-proyek/progres | — | Foto wajib |
-| S-11c | QR papan proyek (lihat, unduh, cetak) | OVERLAY | S-11 | F-14 | Admin | P0 | Internal · Admin | S-11-proyek/qr | — | |
-| S-11d | Progres tersimpan (toast sukses) | STATE | S-11 | F-10 | Admin | P2 | Internal · Admin | S-11-proyek/sukses | — | Pola toast, 1440 saja |
-| S-12 | Kelola laporan: daftar laporan masuk + filter status | PAGE | — | F-11 | Admin | P0 | Internal · Admin | S-12-laporan | — | |
-| S-12a | Detail laporan + ubah status + balas (+ ringkasan AI) | OVERLAY | S-12 | F-11, F-18 | Admin | P0 | Internal · Admin | S-12-laporan/detail | — | Ringkasan AI = Could |
-| S-12b | Laporan — kosong (empty state) | STATE | S-12 | F-11 | Admin | P2 | Internal · Admin | S-12-laporan/kosong | — | Pola empty state, 1440 saja |
-| S-13 | Dasbor pengawas: semua desa, alarm, laporan, baca-saja | PAGE | — | F-12, F-13, F-17 | Pengawas | P0 | Internal · Pengawas | S-13-pengawas | — | |
-| S-14 | Tentang Terang Desa: tentang aplikasi, pengelola & kontak, kebijakan privasi, kredit & sumber data | PAGE | — | — | Warga | P1 | Publik | S-14-tentang | — | Dibuka dari footer (Tentang Terang Desa, Kebijakan privasi); kredit foto memenuhi keputusan Q-LOMBA-6 |
+| S-01 | Beranda portal: cara kerja, proyek perlu diperhatikan (alarm), peringkat skor transparansi | PAGE | — | F-01, F-13, F-17 | Warga | P0 | Publik · Portal | S-01-beranda | SCR-01 | Entry utama juri |
+| S-02 | Beranda desa: ringkasan APBDes, grafik per bidang, skor, alarm aktif | PAGE | — | F-02, F-13, F-17 | Warga | P0 | Publik · Desa | S-02-desa | SCR-02 | |
+| S-03 | Proyek desa: daftar + peta (split di desktop, toggle di 360/768) | PAGE | — | F-03, F-04, F-13 | Warga | P0 | Publik · Desa | S-03-proyek | SCR-03 | `[ASUMSI]` peta digabung ke daftar proyek |
+| S-03b | Proyek — memuat (skeleton) | STATE | S-03 | F-03 | Warga | P2 | Publik · Desa | S-03-proyek/memuat | SCR-03 | Pola skeleton, 1440 saja |
+| S-04 | Detail proyek: anggaran vs realisasi vs progres, alarm, timeline foto, slider sebelum-sesudah, tombol lapor | PAGE | — | F-03, F-13, F-16, F-05 | Warga | P0 | Publik · Proyek | S-04-detail-proyek | SCR-04 | Halaman tujuan scan QR |
+| S-05 | Lapor: form laporan (kategori, foto, lokasi, keterangan, kontak opsional) | PAGE | — | F-05 | Warga | P0 | Publik · Laporan | S-05-lapor | SCR-05 | Bisa dibuka dengan proyek terisi dari S-04 |
+| S-05a | Lapor — validasi error | STATE | S-05 | F-05 | Warga | P1 | Publik · Laporan | S-05-lapor/error | SCR-05 | |
+| S-05b | Lapor — terkirim + nomor tiket | STATE | S-05 | F-05 | Warga | P0 | Publik · Laporan | S-05-lapor/terkirim | SCR-05 | |
+| S-06 | Lacak tiket: input nomor → status + riwayat + balasan | PAGE | — | F-06 | Warga | P0 | Publik · Laporan | S-06-lacak | SCR-06 | |
+| S-06a | Lacak — tiket tidak ditemukan | STATE | S-06 | F-06 | Warga | P1 | Publik · Laporan | S-06-lacak/tidak-ditemukan | SCR-06 | |
+| S-07 | Jejak perubahan: audit log publik per desa | PAGE | — | F-15 | Warga | P1 | Publik · Desa | S-07-jejak | SCR-07 | `[ASUMSI]` halaman sendiri, bukan tab |
+| S-08 | Masuk (admin / pengawas) | PAGE | — | F-07 | Admin, Pengawas | P0 | Internal · Masuk | S-08-masuk | SCR-08 | |
+| S-08a | Masuk — gagal | STATE | S-08 | F-07 | Admin, Pengawas | P1 | Internal · Masuk | S-08-masuk/error | SCR-08 | |
+| S-09 | Dasbor admin desa: ringkasan serapan, alarm, laporan baru | PAGE | — | F-08, F-13 | Admin | P0 | Internal · Admin | S-09-admin | SCR-09 | |
+| S-10 | Kelola anggaran: tabel pos per bidang | PAGE | — | F-09 | Admin | P1 | Internal · Admin | S-10-anggaran | SCR-10 | |
+| S-10a | Form pos anggaran (tambah/ubah realisasi) | OVERLAY | S-10 | F-09, F-15 | Admin | P1 | Internal · Admin | S-10-anggaran/form | SCR-10 | Perubahan masuk jejak |
+| S-10b | Konfirmasi hapus pos anggaran | OVERLAY | S-10 | F-09, F-15 | Admin | P2 | Internal · Admin | S-10-anggaran/hapus | SCR-10 | Pola dialog konfirmasi, 1440 saja |
+| S-11 | Kelola proyek: tabel proyek + status | PAGE | — | F-10 | Admin | P0 | Internal · Admin | S-11-proyek | SCR-11 | |
+| S-11a | Form proyek (tambah/ubah) | OVERLAY | S-11 | F-10 | Admin | P1 | Internal · Admin | S-11-proyek/form | SCR-11 | Drawer |
+| S-11b | Update progres + foto bukti | OVERLAY | S-11 | F-10, F-15 | Admin | P0 | Internal · Admin | S-11-proyek/progres | SCR-11 | Foto wajib |
+| S-11c | QR papan proyek (lihat, unduh, cetak) | OVERLAY | S-11 | F-14 | Admin | P0 | Internal · Admin | S-11-proyek/qr | SCR-11 | |
+| S-11d | Progres tersimpan (toast sukses) | STATE | S-11 | F-10 | Admin | P2 | Internal · Admin | S-11-proyek/sukses | SCR-11 | Pola toast, 1440 saja |
+| S-12 | Kelola laporan: daftar laporan masuk + filter status | PAGE | — | F-11 | Admin | P0 | Internal · Admin | S-12-laporan | SCR-12 | |
+| S-12a | Detail laporan + ubah status + balas (+ ringkasan AI) | OVERLAY | S-12 | F-11, F-18 | Admin | P0 | Internal · Admin | S-12-laporan/detail | SCR-12 | Ringkasan AI = Could |
+| S-12b | Laporan — kosong (empty state) | STATE | S-12 | F-11 | Admin | P2 | Internal · Admin | S-12-laporan/kosong | SCR-12 | Pola empty state, 1440 saja |
+| S-13 | Dasbor pengawas: semua desa, alarm, laporan, baca-saja | PAGE | — | F-12, F-13, F-17 | Pengawas | P0 | Internal · Pengawas | S-13-pengawas | SCR-13 | |
+| S-14 | Tentang Terang Desa: tentang aplikasi, pengelola & kontak, kebijakan privasi, kredit & sumber data | PAGE | — | F-19 | Warga | P1 | Publik | S-14-tentang | SCR-14 | Dibuka dari footer (Tentang Terang Desa, Kebijakan privasi); kredit foto memenuhi keputusan Q-LOMBA-6 |
 
 Pola reuse (komponen, bukan surface): toast sukses/gagal, skeleton loading, empty state, dialog konfirmasi hapus, badge alarm, badge status tiket.
 
@@ -64,6 +64,7 @@ Pola reuse (komponen, bukan surface): toast sukses/gagal, skeleton loading, empt
 | F-16 | Slider foto sebelum-sesudah | S-04 (komponen) |
 | F-17 | Skor transparansi desa | S-01, S-02, S-13 |
 | F-18 | Ringkasan AI laporan (opsional) | S-12a (komponen) |
+| F-19 | Halaman tentang & kebijakan privasi | S-14 |
 
 ## C. Sample data sheet
 

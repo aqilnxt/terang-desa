@@ -53,10 +53,14 @@ If not, state the manual reproduction steps before and after the fix.
 
 ## 6. Decision Guide
 
-<!-- ISI: keputusan "X atau Y" yang sering ditebak agent di stack ini (mis. server vs client component, server action vs route handler, query biasa vs RPC). Satu baris per pilihan. Source = ADR-xx (TDD) / PRD-LITE §7, atau `stack default`. Tidak ada keputusan → hapus section ini. -->
-
 | Decision | Choose | When | Source |
 |---|---|---|---|
-| … | … | … | … |
+| Server Component vs Client Component | Server Component | Halaman dan bagian yang hanya menampilkan data; Client Component hanya untuk interaksi (peta, slider, form, filter) | ADR-01 |
+| Route handler vs server action | Route handler `/api/v1/*` | Semua tulis dan endpoint di API-SPEC | ADR-01 |
+| Hitung alarm/skor di kode vs di database | View Postgres (`v_proyek_status`, `v_desa_skor`) | Setiap kali butuh alarm atau skor | ADR-03 |
+| Tulis jejak di service vs trigger | Trigger Postgres | Setiap perubahan RULE-08 | ADR-04 |
+| UI kit vs komponen sendiri | Komponen sendiri dengan Tailwind | Selalu; library hanya yang fungsional | ADR-05 |
+| Supabase client sesi pengguna vs service role | Sesi pengguna | Semua akses internal; service role hanya insert laporan publik, nomor tiket, batas laporan, seed | ADR-02 |
+| Validasi | Satu skema zod di `src/lib/`, dipakai client dan server | Setiap form dan route handler | stack default |
 
 A case not covered here → follow the existing code; no precedent → ask.
