@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 7 SCR-02 Halaman desa selesai (branch feat/beranda); berikutnya langkah 8 SCR-03 proyek + peta
+- **Active task**: Langkah 8 SCR-03 Proyek desa + peta selesai (branch feat/beranda); berikutnya langkah 9 SCR-04 detail + slider
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -29,8 +29,7 @@
 
 ### Unfinished
 
-- Langkah 8–11 layar publik (SCR-03 s.d. SCR-06)
-- Navbar melayang SCR-01 belum terverifikasi di browser yang terlihat
+- Langkah 9–11 layar publik (SCR-04 s.d. SCR-06)
 
 ### Blockers
 
@@ -943,4 +942,20 @@
 - `rupiahPendek` miliar dibulatkan biasa (DEC-15, KI-1)
 - **Commit**: `feat: add desa page`
 - **Verification**: API-02 Sukamaju belanja 1.318.000.000, serapan 64, skor 72 (FR-02 AC); slug salah → API 404 dan halaman "Halaman tidak ditemukan" (+noindex, HTTP 200 karena streaming); screenshot Firefox headless 360, 768, 1024, 1440, 1920 dibandingkan dengan frame S-02; typecheck, lint, build lulus
-- Belum terverifikasi: navbar melayang SCR-01 (Playwright MCP tidak punya Chrome, Firefox headless tidak bisa scroll); fokus keyboard SCR-02
+- Belum terverifikasi: fokus keyboard SCR-02
+
+### 2026-12-10 — Browser cek pakai Firefox
+- Playwright MCP (user scope) diarahkan ke Firefox (`--browser firefox`), build Playwright Firefox v1553 diunduh ke cache user; tanpa Chrome, tanpa sudo
+- Navbar melayang SCR-01 terverifikasi di 1440: opacity 0 di atas, 1 setelah scroll melewati hero, kapsul tampil
+- **Commit**: tidak ada (konfigurasi di luar repo)
+
+### 2026-12-10 — Langkah 8: SCR-03 Proyek desa + peta (ref: FR-03, FR-05, API-03)
+- `src/lib/proyek.ts`: saring (cari nama/lokasi tidak peka huruf besar + status), urut (alarm → berjalan → selesai), hitung per status; "Berjalan" di filter = berjalan tanpa alarm (sesuai angka kanvas 5/2/2/1). Self-check assert lulus (di scratchpad, project belum punya setup test)
+- Service `dataProyekDesa`; route `GET /api/v1/desa/[slug]/proyek` (API-03: `q` maks 100, `status` enum → VALIDATION_ERROR 400 + `fields`; NOT_FOUND 404)
+- Komponen: JudulHalaman, Segmented, FilterStatus (ui); DaftarProyek (client: cari, filter, tab Daftar/Peta di 360/768), PetaProyek (Leaflet + OSM, pin Alarm 36 berikon / titik 18 Berjalan & Selesai, legenda, popup dibangun lewat textContent, pesan "Peta belum bisa dimuat…" saat ubin gagal); halaman `/desa/[slug]/proyek` + skeleton S-03b; override CSS popup Leaflet di globals.css
+- Dependency: leaflet 1.9.4 + @types/leaflet (peta OSM, FR-05; stack AGENTS.md, Q-LOMBA-4 library fungsional). Tanpa react-leaflet
+- Penyimpangan kecil: kolom cari radius md 12 (DESIGN.md input) bukan lg 16 di kanvas; tombol zoom peta di kanan atas (kanvas tanpa zoom, kiri atas dipakai legenda); tinggi peta tab 360/768 = 480 (tidak digambar); peta sticky setinggi viewport di 1024+
+- MAP.md: Code path Segmented, Segmented item, Pin peta, Filter status, Legenda peta, Judul halaman
+- **Commit**: `feat: add desa project list and map`
+- **Verification**: API-03 jumlah 5/2/2/1, filter alarm = Rabat beton + Lampu jalan (FR-03 AC), cari "KRAJAN" = 2, status salah 400, slug salah 404; Firefox (Playwright): 5 pin di 1024/1440/1920, filter Alarm → 2 pin + 2 kartu (FR-05 AC), cari tanpa hasil → state kosong, "Hapus filter" memulihkan 5, popup dibuka lewat klik dan keyboard (Enter), tab Peta di 360/768 → peta 328×480 / 720×480 dengan 5 pin, tanpa scroll horizontal, tanpa console error; typecheck, lint, build lulus
+- Ubin OSM diblokir → pesan "Peta belum bisa dimuat…" tampil dan filter daftar tetap jalan (FR-05 AC 2)

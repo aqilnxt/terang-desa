@@ -24,8 +24,8 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Upload foto | State: Kosong, Terisi, Error | 657 | — |
 | Pilih lokasi | State: Kosong, Terpilih | 690 | — |
 | Chip status | Status: Diterima, Ditinjau, Ditanggapi, Selesai, Berjalan, Terlambat, Alarm | 729 | `src/components/ui/ChipStatus.tsx` |
-| Segmented item | State: Selected, Unselected, Focus | 744 | — |
-| Segmented | — | 747 | — |
+| Segmented item | State: Selected, Unselected, Focus | 744 | `src/components/ui/Segmented.tsx` |
+| Segmented | — | 747 | `src/components/ui/Segmented.tsx` |
 | Toast | Type: Sukses, Gagal | 778 | — |
 | Overlay | Type: Modal, Drawer, Konfirmasi | 836 | — |
 | Feedback | Type: Empty, Skeleton kartu, Skeleton baris | 862 | `src/components/ui/Feedback.tsx` |
@@ -36,9 +36,9 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Grafik bidang | Size: Desktop, Mobile | 31783 | — |
 | Kartu proyek | State: Default, Hover, Alarm | 1165 | `src/components/proyek/KartuProyek.tsx` |
 | Kartu proyek lebar | — | 54391 | `src/components/proyek/KartuProyek.tsx (lebar)` |
-| Pin peta | Status: Berjalan, Selesai, Alarm, Popup | 1190 | — |
-| Filter status | — | 52733 | — |
-| Legenda peta | — | 52723 | — |
+| Pin peta | Status: Berjalan, Selesai, Alarm, Popup | 1190 | `src/components/proyek/PetaProyek.tsx` |
+| Filter status | — | 52733 | `src/components/ui/FilterStatus.tsx` |
+| Legenda peta | — | 52723 | `src/components/proyek/PetaProyek.tsx` |
 | Laporan proyek | — | 52887 | — |
 | Proyek terpilih | — | 53049 | — |
 | Setelah kirim | — | 53064 | — |
@@ -66,7 +66,7 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Logo | Size: 24, 36 | 5354 | `src/components/ui/Logo.tsx` |
 | Kartu daftar | — | 20573 | — |
 | Bottom bar internal | Mode: Tertutup, Terbuka; Aktif: Dasbor, Anggaran, Proyek, Laporan, Wilayah (= bar pengawas, 56940) | 21663 | `src/components/internal/ShellInternal.tsx` |
-| Judul halaman | Size: Desktop, Mobile | 22083 | — |
+| Judul halaman | Size: Desktop, Mobile | 22083 | `src/components/ui/JudulHalaman.tsx` |
 | Avatar | Size: SM, MD, LG; Isi: Inisial, Anonim, Foto | 22220 | — |
 | Grup avatar | — | 22221 | — |
 | Header kolom | Icon: Pengguna, Proyek, Status, Lokasi, Desa, Belanja, Serapan | 24623 | — |

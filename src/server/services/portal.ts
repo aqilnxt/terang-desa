@@ -14,6 +14,7 @@ import {
   type BarisDesaDetail,
   type BarisProyek,
 } from "@/server/repositories/publik";
+import { hitungStatus, urutProyek, type FilterStatus } from "@/lib/proyek";
 
 export type ProyekKartu = BarisProyek & { foto: string | null };
 
@@ -92,5 +93,28 @@ export async function dataDesa(slug: string): Promise<HalamanDesa | null> {
     jumlahBerjalan: proyek.filter((p) => p.status === "berjalan").length,
     updateTerakhir: proyek.reduce<string | null>((t, p) => (!t || p.updateTerakhir > t ? p.updateTerakhir : t), null),
     proyekDiam: { jumlah: diam.length, hariTerlama: Math.max(0, ...diam.map((p) => p.hariTanpaUpdate)) },
+  };
+}
+
+export type HalamanProyekDesa = {
+  desa: { nama: string; slug: string; tahun: number };
+  proyek: ProyekKartu[];
+  jumlah: Record<FilterStatus, number>;
+  updateTerakhir: string | null;
+};
+
+/** Daftar proyek satu desa + jumlah per status + titik peta (FR-03, FR-05, API-03). Null bila desa tidak ada. */
+export async function dataProyekDesa(slug: string): Promise<HalamanProyekDesa | null> {
+  const desa = await ambilDesa(slug);
+  if (!desa) {
+    return null;
+  }
+  const proyek = await ambilProyekDesa(desa.id);
+  const foto = await ambilFotoTerbaru(proyek.map((p) => p.id));
+  return {
+    desa: { nama: desa.nama, slug: desa.slug, tahun: desa.tahun },
+    proyek: urutProyek(proyek.sort(urutAlarm)).map((p) => ({ ...p, foto: foto[p.id] ?? null })),
+    jumlah: hitungStatus(proyek),
+    updateTerakhir: proyek.reduce<string | null>((t, p) => (!t || p.updateTerakhir > t ? p.updateTerakhir : t), null),
   };
 }
