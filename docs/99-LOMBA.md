@@ -9,8 +9,8 @@
 | Field | Value |
 |---|---|
 | Status | Draft |
-| Version | 0.3 |
-| Updated | 2026-12-09 |
+| Version | 0.4 |
+| Updated | 2026-12-10 |
 | Derived from | PROMPT-AWAL 1.0, guidebook lomba (Rulebook Web App Techcomfest 2027, General Rulebook Techcomfest 2027) |
 
 ### Change Log
@@ -20,6 +20,7 @@
 | 0.1 | 2026-12-06 | Initial draft (pass 1: §1–§4 dari guidebook; §5–§8 menunggu PRD/TDD) |
 | 0.2 | 2026-12-09 | Tambah Q-LOMBA-6 (aset pihak ketiga: foto, ikon, font) atas persetujuan user |
 | 0.3 | 2026-12-09 | §3 Assets: kutipan §G.4 dibetulkan sesuai rulebook (tanpa "sendiri"); Q-LOMBA-6 ditulis ulang, Blocking → No karena teks aturan tidak mewajibkan aset buatan sendiri |
+| 0.4 | 2026-12-10 | Q-LOMBA-6 Closed atas keputusan user: aset berlisensi bebas boleh, kredit foto dicantumkan |
 
 <!-- AI: Pass 2 (Step 4B): isi kolom Proof §2 dan §5–§8 dari PRD/TDD. Hapus komentar ini setelahnya. -->
 
@@ -123,4 +124,4 @@ Rujuk PRD §6 (Demo Script) dan TDD §8–§9 (Mocked, Demo Readiness).
 | Q-LOMBA-3 | Durasi dan format presentasi final? Menunggu Rulebook Tahap Final / technical meeting. | No | Open | — |
 | Q-LOMBA-4 | Apakah library UI/komponen open-source (bukan template halaman) dihitung "template"? Guidebook tidak mendefinisikan. | Yes | Open | — |
 | Q-LOMBA-5 | Jadwal finalis tidak konsisten: konfirmasi 2–9 Jan (Rulebook Web App) vs registrasi ulang 9–16 Jan (General Rulebook). | No | Open | — |
-| Q-LOMBA-6 | Rulebook §G.4: "Icon, logo, font, dan aset lainnya disediakan oleh masing-masing peserta." Apakah artinya panitia tidak menyediakan aset (peserta boleh memakai aset berlisensi bebas: foto Unsplash, ikon Lucide ISC, font Inter OFL), atau semua aset wajib buatan sendiri? Rulebook tidak mengatur hak cipta/lisensi; General Rulebook tidak menyebut aset. Logo Terang Desa dibuat sendiri. Jalur konfirmasi: narahubung Rulebook §K. | No | Open | — |
+| Q-LOMBA-6 | Rulebook §G.4: "Icon, logo, font, dan aset lainnya disediakan oleh masing-masing peserta." Apakah artinya panitia tidak menyediakan aset (peserta boleh memakai aset berlisensi bebas: foto Unsplash, ikon Lucide ISC, font Inter OFL), atau semua aset wajib buatan sendiri? Rulebook tidak mengatur hak cipta/lisensi; General Rulebook tidak menyebut aset. Logo Terang Desa dibuat sendiri. Jalur konfirmasi: narahubung Rulebook §K. | No | Closed | Rulebook dibaca ulang 2026-12-10: tidak ada larangan aset pihak ketiga. §G.4 hanya menyatakan aset disediakan peserta (bukan panitia); §G.1 orisinalitas berlaku untuk web app, bukan tiap aset; §G.5 melarang template, SARA/pornografi/promosi, dan pelanggaran hukum; General Rulebook tidak mengatur aset. Keputusan user: pakai aset berlisensi bebas (Unsplash, Lucide ISC, Inter OFL) dan cantumkan kredit foto di halaman Tentang atau README. |

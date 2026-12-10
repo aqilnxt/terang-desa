@@ -19,7 +19,7 @@
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
 | DESIGN | Approved | 3.2 | versions/V1-hangat.md 1.0 | 0 |
-| 99-LOMBA | Draft | 0.3 | PROMPT-AWAL 1.0 | 1 |
+| 99-LOMBA | Draft | 0.4 | PROMPT-AWAL 1.0 | 1 |
 
 ### Unfinished
 
@@ -854,3 +854,10 @@
 - Page 02 Screens dirapikan ulang (tidy02.py)
 - **Commit**: lihat git log (fix: align S-12a reply and sheet fit)
 - **Verification**: export setiap frame di atas
+
+### 2026-12-10 — Variasi foto Rabat beton + Q-LOMBA-6 ditutup
+- S-04 (5 size): slider "Sesudah" dan foto pertama timeline November tidak lagi memakai foto banner; diganti foto Unsplash jalan beton jadi (OlcJJUMy1gw) dan truk molen semen (ITqFnikK1VU, cocok dengan catatan "Semen tahap 2 sudah datang"); file di ~/.cache/terang-desa-builder/photos/beton-jadi.jpg, molen-semen.jpg
+- Rulebook Web App + General Rulebook dibaca ulang: tidak ada larangan aset pihak ketiga (§G.1 orisinalitas untuk web app, §G.4 aset disediakan peserta, §G.5 larangan template/SARA/hukum)
+- 99-LOMBA 0.3 → 0.4: Q-LOMBA-6 Closed (keputusan user): aset berlisensi bebas boleh, kredit foto dicantumkan di halaman Tentang atau README
+- **Commit**: lihat git log
+- **Verification**: export S-04 1440 dan foto slider/timeline
