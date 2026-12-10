@@ -133,7 +133,7 @@ Pos anggaran Bidang 4 (dibuka di S-10b, dialog hapus pos Pelatihan UMKM):
 
 **Ringkasan AI TD-2612-0417 (S-12a):** "Pelapor menyebut pengerjaan berhenti sejak pertengahan November dan besi cor dibiarkan. Data proyek cocok: dana 85% terpakai, progres fisik baru 25%, sudah lewat target 30 Nov." Sumber: TD-2612-0417 dan data proyek.
 
-**Pengelola & kontak (S-14, contoh):** Pemerintah Desa Sukamaju, Kec. Mekarsari · pemdes@sukamaju.desa.id · Balai Desa Sukamaju, Dusun Krajan · Senin–Jumat 08.00–15.00 WIB · Pengembang: [Nama tim] (belum diisi).
+**Pengelola & kontak (S-14, contoh):** Pemerintah Desa Sukamaju, Kec. Mekarsari · pemdes@sukamaju.desa.id · Balai Desa Sukamaju, Dusun Krajan · Senin–Jumat 08.00–15.00 WIB · Pengembang: Tim freelabs.id · Web App Techcomfest 2027.
 
 **Jejak perubahan (contoh, S-07, urut terbaru per bulan):** 2026-11-28 14:12 · Sudarto · Rabat beton jalan RT 03 · realisasi Rp120.000.000 → Rp157.250.000.
 
