@@ -170,3 +170,103 @@ export async function ambilTahunApbdes(): Promise<number | null> {
   const { data } = await supabasePublik().from("apbdes").select("tahun").order("tahun", { ascending: false }).limit(1).maybeSingle();
   return data?.tahun ?? null;
 }
+
+export type BarisDesaDetail = {
+  id: string;
+  slug: string;
+  nama: string;
+  wilayah: string;
+  tahun: number;
+  pendapatan: number;
+  belanja: number;
+  realisasi: number;
+  serapan: number;
+  sisa: number;
+  rataProgres: number;
+  alarmAktif: number;
+  skor: { nilai: number; tingkat: "tinggi" | "sedang" | "rendah"; kelengkapan: number; kebaruan: number; tindakLanjut: number; peringkat: number; dari: number };
+};
+
+/** Satu desa + ringkasan APBDes tahun berjalan + skor dan komponennya (FR-02, FR-23). Null bila slug atau APBDes tahun ini tidak ada. */
+export async function ambilDesa(slug: string): Promise<BarisDesaDetail | null> {
+  const db = supabasePublik();
+  const { data: d, error } = await db.from("desa").select("id, slug, nama, wilayah_id, wilayah:wilayah_id(nama)").eq("slug", slug).maybeSingle();
+  if (error) {
+    throw error;
+  }
+  if (!d) {
+    return null;
+  }
+  const [ringkasan, skor, dari] = await Promise.all([
+    db.from("v_desa_ringkasan").select("tahun, pendapatan, belanja, realisasi, serapan, sisa, rata_progres, alarm_aktif").eq("desa_id", d.id).maybeSingle(),
+    db.from("v_desa_skor").select("skor, tingkat, kelengkapan, kebaruan, tindak_lanjut, peringkat").eq("desa_id", d.id).maybeSingle(),
+    db.from("desa").select("id", { count: "exact", head: true }).eq("wilayah_id", d.wilayah_id),
+  ]);
+  for (const r of [ringkasan, skor, dari]) {
+    if (r.error) {
+      throw r.error;
+    }
+  }
+  const g = ringkasan.data;
+  const s = skor.data;
+  if (!g || !s) {
+    return null;
+  }
+  return {
+    id: d.id,
+    slug: d.slug,
+    nama: d.nama,
+    wilayah: (d.wilayah as unknown as { nama: string } | null)?.nama ?? "",
+    tahun: g.tahun,
+    pendapatan: Number(g.pendapatan),
+    belanja: Number(g.belanja),
+    realisasi: Number(g.realisasi),
+    serapan: g.serapan,
+    sisa: Number(g.sisa),
+    rataProgres: g.rata_progres,
+    alarmAktif: g.alarm_aktif,
+    skor: {
+      nilai: s.skor,
+      tingkat: s.tingkat,
+      kelengkapan: s.kelengkapan,
+      kebaruan: s.kebaruan,
+      tindakLanjut: s.tindak_lanjut,
+      peringkat: s.peringkat,
+      dari: dari.count ?? 0,
+    },
+  };
+}
+
+/** Semua proyek satu desa. */
+export async function ambilProyekDesa(desaId: string): Promise<BarisProyek[]> {
+  const { data, error } = await supabasePublik().from("v_proyek_status").select(KOLOM_PROYEK).eq("desa_id", desaId);
+  if (error) {
+    throw error;
+  }
+  return (data ?? []).map(keProyek);
+}
+
+export type BarisBidang = { id: number; nama: string; anggaran: number; realisasi: number };
+
+/** Anggaran dan realisasi per bidang APBDes satu desa pada satu tahun. */
+export async function ambilBidang(desaId: string, tahun: number): Promise<BarisBidang[]> {
+  const db = supabasePublik();
+  const [bidang, pos] = await Promise.all([
+    db.from("bidang").select("id, nama").order("id"),
+    db.from("pos_anggaran").select("bidang_id, anggaran, realisasi, apbdes!inner(desa_id, tahun)").eq("apbdes.desa_id", desaId).eq("apbdes.tahun", tahun),
+  ]);
+  for (const r of [bidang, pos]) {
+    if (r.error) {
+      throw r.error;
+    }
+  }
+  return (bidang.data ?? []).map((b) => {
+    const milik = pos.data!.filter((p) => p.bidang_id === b.id);
+    return {
+      id: b.id,
+      nama: b.nama,
+      anggaran: milik.reduce((n, p) => n + Number(p.anggaran), 0),
+      realisasi: milik.reduce((n, p) => n + Number(p.realisasi), 0),
+    };
+  });
+}

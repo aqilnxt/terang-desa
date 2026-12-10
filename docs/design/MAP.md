@@ -53,9 +53,9 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Header publik | Size: Desktop, Tablet, Mobile, Mobile menu | 1670 | `src/components/publik/HeaderPublik.tsx` |
 | Hero beranda | Size: 1920, 1440, 1024, 768, 360 (navbar transparan di dalamnya) | 44923 | `src/components/beranda/HeroBeranda.tsx` |
 | Navbar melayang | Size: Desktop, 1024, Tablet, Mobile | 46473 | `src/components/beranda/NavBeranda.tsx` |
-| Judul desa | Size: 1920, 1440, 1024, 768, 360 | 47761 | — |
+| Judul desa | Size: 1920, 1440, 1024, 768, 360 | 47761 | `src/components/desa/JudulDesa.tsx` |
 | Judul proyek | Size: 1920, 1440, 1024, 768, 360 | 48562 | — |
-| Isi desa | Size: 1920, 1440, 1024, 768, 360 | 51740 | — |
+| Isi desa | Size: 1920, 1440, 1024, 768, 360 | 51740 | `src/components/desa/IsiDesa.tsx` |
 | Footer publik | Size: Desktop, Mobile | 1701 | `src/components/publik/FooterPublik.tsx` |
 | Titik grafik | Type: Solid, Hatched, Highlight; Size: 24, 20 | 2665 | — |
 | Grafik serapan bulanan | Size: Desktop, Mobile, 1024; Tooltip: Off, On | 3744 | — |
@@ -78,7 +78,7 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Langkah alur | — | 38596 | `src/components/beranda/CaraKerja.tsx (LangkahAlur)` |
 | Rincian skor | — | 38973 | — |
 | Perbandingan desa | — | 39144 | — |
-| Sumber data | — | 41038 | — |
+| Sumber data | — | 41038 | `src/components/ui/SumberData.tsx` |
 
 ## Screens
 Frame per ukuran: `<Chosen frame>/<size>` di page 02 Screens. Layer yang disembunyikan (visible off) di frame bukan bagian desain. Doc ref = layar di docs/05-UI-UX.md §7; Route = path App Router. Components = instance komponen yang tampil langsung di frame.

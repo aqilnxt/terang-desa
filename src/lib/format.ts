@@ -14,7 +14,7 @@ export function rupiahPenuh(nilai: number): string {
 /** Rp185 jt, Rp157,25 jt, Rp1,32 M — layar publik dan kartu 360. */
 export function rupiahPendek(nilai: number): string {
   if (Math.abs(nilai) >= 1_000_000_000) {
-    return `Rp${miliar.format(Math.floor(nilai / 10_000_000) / 100)} M`;
+    return `Rp${miliar.format(Math.round(nilai / 10_000_000) / 100)} M`;
   }
   if (Math.abs(nilai) >= 1_000_000) {
     return `Rp${desimal.format(nilai / 1_000_000)} jt`;

@@ -1,12 +1,17 @@
 import "server-only";
 import {
+  ambilBidang,
   ambilDaftarDesa,
+  ambilDesa,
   ambilFotoTerbaru,
   ambilProyekAlarm,
+  ambilProyekDesa,
   ambilProyekPapan,
   ambilTahunApbdes,
   ambilUpdateTerakhir,
+  type BarisBidang,
   type BarisDesa,
+  type BarisDesaDetail,
   type BarisProyek,
 } from "@/server/repositories/publik";
 
@@ -47,5 +52,45 @@ export async function dataBeranda(): Promise<Beranda> {
     desa,
     perluDiperhatikan: pilihan.map((p) => ({ ...p, foto: foto[p.id] ?? null })),
     papan,
+  };
+}
+
+export type HalamanDesa = {
+  desa: BarisDesaDetail;
+  bidang: BarisBidang[];
+  proyekAlarm: ProyekKartu[];
+  proyekLain: ProyekKartu[];
+  jumlahProyek: number;
+  jumlahBerjalan: number;
+  updateTerakhir: string | null;
+  /** Proyek tanpa update > 30 hari (RULE-02 kebaruan), untuk keterangan skor. */
+  proyekDiam: { jumlah: number; hariTerlama: number };
+};
+
+const BATAS_DIAM_HARI = 30;
+
+/** Halaman desa (FR-02, FR-23, API-02). Null bila desa tidak ada. */
+export async function dataDesa(slug: string): Promise<HalamanDesa | null> {
+  const desa = await ambilDesa(slug);
+  if (!desa) {
+    return null;
+  }
+  const [proyek, bidang] = await Promise.all([ambilProyekDesa(desa.id), ambilBidang(desa.id, desa.tahun)]);
+  const foto = await ambilFotoTerbaru(proyek.map((p) => p.id));
+  const kartu = (p: BarisProyek): ProyekKartu => ({ ...p, foto: foto[p.id] ?? null });
+  const diam = proyek.filter((p) => p.hariTanpaUpdate > BATAS_DIAM_HARI);
+  return {
+    desa,
+    bidang,
+    proyekAlarm: proyek.filter((p) => p.alarm).sort(urutAlarm).map(kartu),
+    // FR-03: berjalan dulu, lalu selesai
+    proyekLain: proyek
+      .filter((p) => !p.alarm)
+      .sort((a, b) => Number(a.status === "selesai") - Number(b.status === "selesai"))
+      .map(kartu),
+    jumlahProyek: proyek.length,
+    jumlahBerjalan: proyek.filter((p) => p.status === "berjalan").length,
+    updateTerakhir: proyek.reduce<string | null>((t, p) => (!t || p.updateTerakhir > t ? p.updateTerakhir : t), null),
+    proyekDiam: { jumlah: diam.length, hariTerlama: Math.max(0, ...diam.map((p) => p.hariTanpaUpdate)) },
   };
 }

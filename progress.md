@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 6 SCR-01 Beranda selesai (branch feat/beranda); berikutnya langkah 7 SCR-02 Halaman desa
+- **Active task**: Langkah 7 SCR-02 Halaman desa selesai (branch feat/beranda); berikutnya langkah 8 SCR-03 proyek + peta
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -29,7 +29,7 @@
 
 ### Unfinished
 
-- Langkah 7–11 layar publik (SCR-02 s.d. SCR-06)
+- Langkah 8–11 layar publik (SCR-03 s.d. SCR-06)
 - Navbar melayang SCR-01 belum terverifikasi di browser yang terlihat
 
 ### Blockers
@@ -56,6 +56,8 @@
 | DEC-12 | 2026-12-09 | Label Header kolom charcoal (text-primary), ikon tetap oranye. Menggantikan bagian label di DEC-8 | User memilih dari saran C #25 (oranye di putih 2,62:1 gagal AA) | versions/V1-hangat.md 0.15 |
 | DEC-13 | 2026-12-09 | Design FIXED: V1 Hangat; DESIGN.md 1.0 dari variables kanvas; 26 frame terpilih di MAP.md | Perintah user "fix v1" | docs/design/MAP.md, docs/DESIGN.md 1.0 |
 | DEC-14 | 2026-12-10 | Supabase lokal selama pengembangan; project cloud dibuat menjelang submit (16–17 Des) | Project cloud gratis bisa di-pause kalau lama tidak dipakai | TDD 0.2 ADR-11 |
+| DEC-15 | 2026-12-10 | Format pendek miliar dibulatkan biasa (Rp1.318.000.000 → Rp1,32 M) | Keputusan user, sesuai UI-UX §3 | KI-1 |
+| DEC-16 | 2026-12-10 | Strip skor SCR-02: Tindak lanjut laporan tanpa keterangan "x dari y" | Keputusan user; jumlah laporan tidak terbaca publik (RLS), tanpa ubah skema | FR-23 |
 
 ---
 
@@ -63,6 +65,7 @@
 
 | ID | Date | Issue | Status | Ref |
 |---|---|---|---|---|
+| KI-1 | 2026-12-10 | `rupiahPendek` membulatkan miliar ke bawah (Rp1.318.000.000 → "Rp1,31 M"), UI-UX §3 dan kanvas menulis "Rp1,32 M". Diperbaiki: dibulatkan biasa (DEC-15) | Fixed | UI-UX §3, FR-02 |
 
 ---
 
@@ -929,3 +932,15 @@
 - **Commit**: belum
 - **Verification**: data tampil sesuai seed (skor 88/72/54, Perlu diperhatikan = Rabat beton + Lampu jalan); tanpa scroll horizontal di 360, 768, 1024, 1440, 1920; tinggi kartu hero 640 di 1920; foto Storage termuat; tombol kaca teks putih
 - Belum terverifikasi: Navbar melayang (panel browser tersembunyi sehingga IntersectionObserver tidak berjalan)
+
+### 2026-12-10 — Langkah 7: SCR-02 Halaman desa (ref: FR-02, FR-23, API-02)
+- Langkah 6 di-commit dulu: `feat: add beranda public home` (e3472f0, branch `feat/beranda`)
+- Data: repository `ambilDesa` (desa + v_desa_ringkasan + v_desa_skor + jumlah desa sewilayah), `ambilProyekDesa`, `ambilBidang` (realisasi per bidang); service `dataDesa` (alarm diurut seperti beranda, proyek lain berjalan dulu lalu selesai, proyek diam > 30 hari); route `GET /api/v1/desa/[slug]` (API-02, NOT_FOUND 404)
+- Komponen dari kanvas S-02: JudulDesa (banner + kartu angka menumpang), IsiDesa (uang terpakai, proyek alarm, proyek lain, ke mana uangnya, strip skor), SumberData; halaman `/desa/[slug]` dengan Suspense + skeleton, judul tab per desa; `app/not-found.tsx` (UI-UX §5.1 NOT_FOUND desa/proyek)
+- Teks dari data, bukan salinan kanvas: meta "4 proyek berjalan" (kanvas 5, padahal Talud selesai), "2 proyek diam, terlama 84 hari" (kanvas 1/43), alasan alarm per kartu (lewat target / update terakhir). Keterangan Kelengkapan hanya tampil bila 100; Tindak lanjut tanpa keterangan (DEC-16). Persen bidang dibulatkan ke bawah (sama dengan serapan FR-02), jadi 63% di tempat kanvas 64%
+- Rounding token: angka 24/20 px kanvas → `text-h1` bold (22/20); angka besar 64/48/36 → `text-hero` (68/52/38, sesuai DESIGN.md Isi desa)
+- MAP.md: Code path Judul desa, Isi desa, Sumber data
+- `rupiahPendek` miliar dibulatkan biasa (DEC-15, KI-1)
+- **Commit**: `feat: add desa page`
+- **Verification**: API-02 Sukamaju belanja 1.318.000.000, serapan 64, skor 72 (FR-02 AC); slug salah → API 404 dan halaman "Halaman tidak ditemukan" (+noindex, HTTP 200 karena streaming); screenshot Firefox headless 360, 768, 1024, 1440, 1920 dibandingkan dengan frame S-02; typecheck, lint, build lulus
+- Belum terverifikasi: navbar melayang SCR-01 (Playwright MCP tidak punya Chrome, Firefox headless tidak bisa scroll); fokus keyboard SCR-02
