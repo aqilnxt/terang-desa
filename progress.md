@@ -8,17 +8,18 @@
 ## Current Status
 
 - **Phase**: Design
-- **Active task**: Design di canvas FigCraft (inventory → referensi → versi → komponen → halaman → fix)
-- **Deadline**: 2026-12-18 (12 days left) — mirror of BRD §7
+- **Active task**: Design FIXED (V1 Hangat); berikutnya tulis docs lewat /vibe
+- **Deadline**: 2026-12-18 (9 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
-- **Last updated**: 2026-12-06
+- **Last updated**: 2026-12-09
 
 ### Documentation Status
 
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| 99-LOMBA | Draft | 0.1 | PROMPT-AWAL 1.0 | 1 |
+| DESIGN | Approved | 3.1 | versions/V1-hangat.md 1.0 | 0 |
+| 99-LOMBA | Draft | 0.3 | PROMPT-AWAL 1.0 | 1 |
 
 ### Unfinished
 
@@ -26,7 +27,7 @@
 
 ### Blockers
 
-- Design belum FIXED; docs 01–06 belum ditulis (AGENTS.md §5.2d)
+- Docs 01–06 belum ditulis (Docs: PENDING) → belum boleh ngoding (AGENTS.md §5.2d)
 
 ---
 
@@ -34,6 +35,19 @@
 
 | ID | Date | Decision | Reason | Ref |
 |---|---|---|---|---|
+| DEC-1 | 2026-12-08 | Hijau & merah hanya versi terang (success #34D27B, error #FF5C5C); teks di atasnya dan teks status/validasi charcoal | Permintaan user | versions/V1-hangat.md 0.6 |
+| DEC-2 | 2026-12-08 | orange-500 = #F36823 (secondary, accent-strong); teks di atasnya tetap charcoal | Permintaan user | versions/V1-hangat.md 0.7 |
+| DEC-3 | 2026-12-08 | Tipografi skala ringkas: h1 22, h2 18, h3 16, kpi 28, display 32; label & nav Medium; caption tetap #5E636D | Spec user; display/h2/ukuran mobile/warna caption dipilih user dari opsi | versions/V1-hangat.md 0.8 |
+| DEC-4 | 2026-12-09 | orange-500 = #FF7F2A (menggantikan DEC-2); teks di atasnya tetap charcoal (6.77:1) | Permintaan user | versions/V1-hangat.md 0.9 |
+| DEC-5 | 2026-12-09 | orange-700 #B8500E (color/text-accent) hanya untuk teks aksen di atas putih; pengecualian dari 0.4 | Label Header kolom oranye seperti referensi tanpa gagal kontras; user menyerahkan pilihan ke Claude dan menyetujui | versions/V1-hangat.md 0.10 |
+| DEC-6 | 2026-12-09 | Nav aktif/hover: accent-strong = orange-600 #C95000 dengan teks & ikon putih (4.53:1); pengecualian kedua dari 0.4 | Permintaan user (teks terang seperti R-01); user memilih opsi oranye lebih tua agar lolos AA, bukan putih di #FF7F2A (2.52:1) | versions/V1-hangat.md 0.11 |
+| DEC-7 | 2026-12-09 | Nav aktif/hover: accent-strong kembali ke orange-500 #FF7F2A dengan teks putih (2.52:1, gagal AA); menggantikan DEC-6, orange-600 dihapus | Permintaan user: pakai oranye yang sudah ada, #C95000 terlalu gelap; risiko kontras sudah dijelaskan sebelumnya | versions/V1-hangat.md 0.12 |
+| DEC-8 | 2026-12-09 | orange-500 = #F97D37 (menggantikan DEC-4); orange-700 & text-accent dihapus (menggantikan DEC-5), label Header kolom pakai color/secondary | Permintaan user | versions/V1-hangat.md 0.13 |
+| DEC-9 | 2026-12-09 | Nav aktif/hover lembut: accent-strong = orange-50 #FFF5EE, teks & ikon charcoal (15.89:1), batang aksen oranye; Lapor jadi satu-satunya pill oranye solid. Menggantikan DEC-7 | User memilih "Nav aktif lembut" dari opsi saran A #7 | versions/V1-hangat.md 0.14 |
+| DEC-10 | 2026-12-09 | Tanggal "hari ini" di semua sampel data = Selasa, 8 Des 2026 | Pilihan user (saran A #4) | canvas |
+| DEC-11 | 2026-12-09 | Foto sementara dari Unsplash, diganti foto sendiri sebelum submit | Pilihan user; Rulebook §G.4 aset harus milik peserta | canvas |
+| DEC-12 | 2026-12-09 | Label Header kolom charcoal (text-primary), ikon tetap oranye. Menggantikan bagian label di DEC-8 | User memilih dari saran C #25 (oranye di putih 2,62:1 gagal AA) | versions/V1-hangat.md 0.15 |
+| DEC-13 | 2026-12-09 | Design FIXED: V1 Hangat; DESIGN.md 1.0 dari variables kanvas; 26 frame terpilih di MAP.md | Perintah user "fix v1" | docs/design/MAP.md, docs/DESIGN.md 1.0 |
 
 ---
 
@@ -58,3 +72,761 @@
 - AGENTS.md, CLAUDE.md, .agent/rules/*, .agent/skills/log-skill-lomba, .agent/skills/icon-search, docs/00-PROMPT-AWAL.md, docs/99-LOMBA.md (pass 1), docs/design/MAP.md, progress.md, .gitignore added
 - **Commit**: `chore: initialize project`
 - **Verification**: n/a
+
+### 2026-12-08
+
+#### `design` — Design system: hijau & merah terang (ref: DEC-1)
+- Canvas FigCraft: primitive green-700, red-600, red-700 diganti green-400, red-300/400/500; success/error terang, on-success/on-error/error-text → charcoal, token baru success-text, error-hover, error-active; swatch halaman 00 disinkron
+- Komponen: teks chip Selesai & tren KPI → success-text; ikon/garis error di input, alarm, chip → error; tombol Danger hover/pressed → error-hover/error-active
+- docs/design/versions/V1-hangat.md → 0.6
+- **Commit**: belum di-commit
+- **Verification**: manual — nilai variabel 3 mode dicek dari file tersimpan, tidak ada layer berwarna hijau/merah tua; screenshot belum (jendela FigCraft tidak terlihat)
+
+#### `design` — Logo A "Matahari desa" dipasang
+- Draft logo SVG di docs/design/logo-drafts/ (A–E dibuat, user pilih A; B, C, D dihapus; E disimpan sebagai cadangan)
+- Canvas: halaman "03 Logo draft"; komponen Logo (Size=24/36, warna di-bind ke color/secondary + color/primary) di halaman 01 Components
+- Placeholder logo diganti instance Logo di Header publik (4 varian), Footer publik (2), Kartu QR, Sidebar internal (3); S-09 ikut lewat instance sidebar
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot header desktop, footer, sidebar, Kartu QR; file tersimpan
+
+#### `design` — Semua screen S-01–S-13 responsif di canvas
+- Halaman "02 Screens": 71 frame. Publik S-01–S-07 di 360/768/1024/1440/1920; internal S-08–S-13 di 360/1024/1440; state & overlay (S-05a/b, S-06a, S-08a, S-10a, S-11a/b/c, S-12a) di 360 + 1440
+- S-01 diperluas jadi landing: hero + "Cara kerja" (3 langkah) + peringkat desa; tidak ada halaman landing terpisah
+- Dibangun dari script figcraft-cli (komponen + token V1); S-09/1440 buatan tangan diganti versi script
+- Didetach dari komponen (lebar bar tidak bisa di-override): Kartu proyek, Progress ganda di S-04, Jadwal mobile S-04, Baris jejak 360, Grafik serapan 360, Kartu QR 360, semua overlay (isi slot)
+- **Commit**: belum di-commit
+- **Verification**: manual — render headless tiap screen dicek visual, tidak ada id/command gagal; canvas dibuka ulang di app
+
+#### `design` — Halaman logo dirapikan
+- Logo E dihapus (canvas + SVG), halaman jadi "03 Logo"
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot halaman logo
+
+#### `design` — orange-500 diganti ke #F36823 (ref: DEC-2)
+- Canvas: primitive/orange-500 → #F36823 (3 mode); secondary & accent-strong ikut lewat alias; label swatch & catatan komponen disinkron; SVG logo + lembar halaman 03 Logo ikut
+- docs/design/versions/V1-hangat.md → 0.7
+- **Commit**: belum di-commit
+- **Verification**: manual — nilai 3 mode dicek dari file tersimpan; render S-01 & S-09 1440 dicek; kontras charcoal di atas #F36823 5.54:1
+
+#### `design` — Tipografi baru ke semua komponen & screen (ref: DEC-3)
+- Token font display/h1/h2/h3/kpi diganti (3 mode); weight & letter-spacing diubah di layer teks: h1 SemiBold -1.5%, display -2%, kpi -2% + tnum, label-sm SemiBold → Medium, label nav → Medium; instance ikut dari komponen
+- Spesimen tipografi di halaman 00 disinkron
+- docs/design/versions/V1-hangat.md → 0.8
+- **Commit**: belum di-commit
+- **Verification**: manual — hitung gaya teks per token dari file tersimpan; render S-01 & S-09 1440 dicek
+
+#### `design` — Item nav sidebar jadi pill
+- Semua Nav di Sidebar internal (Admin, Pengawas, Rail) + Nav item sidebar (4 state): cornerRadius → radius/full; screen internal ikut lewat instance
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot grup Menu utama sidebar
+
+#### `design` — Item nav sidebar disamakan dengan referensi (radius + indikator)
+- Revisi dari pill: item nav jadi radius/md (12px); padding kiri-kanan sidebar 24; indikator aktif jadi garis 5×28 menempel di tepi kiri sidebar, sudut kanan bulat (Admin, Pengawas, Rail, Nav item sidebar); indikator tersembunyi di item tidak aktif, tampil di item aktif tiap screen; clip item nav dimatikan
+- **Commit**: belum di-commit
+- **Verification**: manual — render headless S-11 1440, S-13 1440, S-12 1024 (rail), komponen State=Active; percobaan pertama ketimpa versi lama oleh app saat dibuka ulang, dipasang ulang dan dicek md5 + screenshot app
+
+#### `design` — Tombol ikon top bar disamakan dengan referensi
+- Komponen Top bar internal (Desktop, 1024, Mobile): Tombol external-link & Tombol bell dari lingkaran → radius/lg (16) + corner smoothing 0.6; ikon 18 → 16; titik notifikasi 9 → 8, digeser ke bahu kanan atas lonceng (x21 y9); screen ikut lewat instance
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot komponen + instance di screen; nilai dicek dari file tersimpan
+
+#### `design` — Menu mobile Header publik disamakan dengan nav sidebar
+- Komponen Header publik Size=Mobile menu: 4 item nav dari pill → radius/md (12); indikator Aksen 5×28 di tepi kiri (tampil di item aktif Proyek, tersembunyi di lainnya); clip dimatikan. Varian ini belum dipakai di screen mana pun
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot komponen; nilai dicek dari file tersimpan
+
+#### `design` — Tombol "Update progres" top bar bukan pill lagi
+- Komponen Top bar internal (Desktop, 1024): Update progres dari radius/full → radius/lg (16) + corner smoothing 0.6, senada dengan tombol ikon di sebelahnya; screen ikut lewat instance
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot komponen + instance S-09/1024; nilai dicek dari file tersimpan
+
+#### `design` — Kolom pencarian top bar bukan pill lagi
+- Komponen Top bar internal Size=Desktop: Search radius/full → radius/lg (16) + smoothing 0.6, padding kanan 6 → 8; ikon 18 → 16; chip Ctrl K padding 4/8 (tinggi 24) + smoothing 0.6; screen ikut lewat instance
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot komponen + instance S-09/1440; nilai dicek dari file tersimpan
+
+#### `design` — Semua kontrol jadi kotak membulat halus + nav lebih mirip referensi
+- Halaman 01 + salinan lepas di 02: Button (semua varian), Icon button, Field input/select/search, tombol ikon (calendar, ellipsis, jam, detail, menu, search, Close), tab nav Header publik (Desktop/Tablet), Pilih desa, Periode, container Segmented → radius/lg (16); item Segmented → radius/md (12); semua + corner smoothing 0.6. Chip status, progress, avatar, badge, titik, tag foto tetap pill
+- Nav (sidebar Admin/Pengawas, menu mobile Header publik, Nav item sidebar): padding kiri 16, gap 12, ikon 20/18 → 16, label body-md → body-lg (16px); padding sidebar 24 → 20 (indikator x -20)
+- Warna ikon nav: aktif → on-accent-strong, tidak aktif → text-secondary (sebelumnya tertukar di sebagian screen)
+- **Commit**: belum di-commit
+- **Verification**: manual — render headless S-11 1440, S-01 1440, S-10 360, S-12 1024, menu mobile; file dipasang via cp (md5 sama); app FigCraft tidak merespons saat buka ulang
+
+### 2026-12-09
+
+#### `design` — Sudut frame semua screen membulat
+- 71 frame di halaman 02 Screens: cornerRadius → radius/xl (20) + corner smoothing 0.6 (clip sudah aktif); cuma tampilan presentasi di canvas, bukan bagian UI aplikasi
+- **Commit**: belum di-commit
+- **Verification**: manual — 71/71 frame dicek dari file tersimpan; render S-09 1440 & S-02 360, piksel pojok transparan; versi terbaru (kontrol membulat) terkonfirmasi kebuka di app
+
+#### `design` — Titik grafik serapan lebih besar dan rapat
+- Komponen Grafik serapan bulanan (Desktop Tooltip Off/On, Mobile) + salinan lepas di S-09/360: titik diperbesar sampai menempel (24 → 27,5; mobile 20 → 24; S-09/360 18,2 → 21,9), jarak baris disamakan dengan jarak kolom; grid, tick, label bulan, garis bulan, tooltip, dan tinggi Plot ikut disesuaikan (+24 desktop, +32 mobile). Skala tetap 1 titik = Rp5 jt
+- **Commit**: belum di-commit
+- **Verification**: manual — render headless komponen Desktop Off/On, Mobile, S-09/360; md5 file sama setelah dibuka ulang; screenshot app
+
+#### `design` — Button: varian Subtle + ikon kanan, dipasang di S-10
+- Komponen Button: properti baru Icon (Left/Right, default Left); Type baru Subtle (dari Outline: teks & ikon text-secondary, label Medium, ikon +; Hover/Pressed teks gelap) 7 varian; Icon=Right (ikon chevron-down, setelah label) untuk Primary, Outline, Subtle × MD/SM, state Default saja; catatan komponen Button diperbarui
+- S-10 Kelola anggaran 1440 & 1024: Toolbar kanan → Primary Icon=Right "Semua bidang ▾" (saring tabel per bidang) + Subtle "+ Catat realisasi" (buka S-10a)
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot varian baru + toolbar S-10 1440/1024; struktur dicek dari file tersimpan
+
+#### `design` — Semua tombol disamakan dengan referensi "New Project / Add Widget"
+- 84 tombol (48 varian komponen Button + 36 salinan lepas di 01/02): label Regular (Accent tetap SemiBold), gap ikon-teks 8 → 12, tombol tinggi ≥44 radius/xl (20), SM radius/lg (16); Outline & Subtle latar transparan kecuali state Focus (cincin fokus berupa efek, butuh latar)
+- **Commit**: belum di-commit
+- **Verification**: manual — render headless set Button, toolbar S-10, overlay S-10 form 1440; md5 file sama setelah dibuka ulang; screenshot app
+
+#### `design` — Halaman 01 Components dirapikan (tumpang tindih)
+- 35 bagian disusun ulang dari atas: isi tiap bagian (label, catatan, set) tetap, jarak antar bagian 80; set Bar internal dipindah ke bawah Top bar internal (sebelumnya menabrak bagian Grafik serapan); bagian Button yang membesar tidak lagi menutup Icon button. Hanya posisi y yang berubah
+- **Commit**: belum di-commit
+- **Verification**: manual — cek otomatis 0 tumpang tindih antar elemen tingkat atas; screenshot app bagian Button/Icon button dan Top bar/Grafik serapan; md5 file sama setelah dibuka ulang
+
+#### `design` — Komponen Kartu daftar + dipasang di S-09 dan S-13
+- Komponen baru "Kartu daftar" (halaman 01, bagian baru di bawah): judul h3 + filter (Button Primary SM + Subtle SM, ikon disembunyikan) · pemisah · header kolom ikon secondary (orange-500, lolos 3:1 grafis) + teks text-secondary · 3 baris: avatar 36 bulat primary-subtle berisi inisial atau ikon user (Anonim), nama body-strong, keterangan caption; kolom 1 & 2 fill, kolom 3 80px
+- Ikon baru lucide:user (SVG Lucide ISC, stroke 1.75)
+- S-09 (1440/1024/360): kartu "Laporan baru" diganti instance → Laporan warga terbaru · filter Semua/Baru · Pelapor/Proyek/Status; di kartu sempit (1440: 336px, 360) kolom Proyek disembunyikan dan nama proyek jadi keterangan, judul "Laporan terbaru". Tombol "Lihat semua laporan" dan teks "1 laporan menunggu ditinjau" ikut hilang
+- S-13 (1440/1024/360): blok "Peringkat desa" (tabel/kartu) diganti kartu (detach, ikon header landmark/wallet/chart-pie) · filter Semua/Ada alarm (360: Alarm) · Desa/Belanja/Serapan; 360 tanpa kolom Belanja. Bar serapan di tabel lama tidak ada lagi
+- **Commit**: belum di-commit
+- **Verification**: manual — render headless komponen + 6 kartu terpasang; 0 tumpang tindih di halaman 01; file dipasang via cp (md5 sama); app FigCraft tidak merespons saat dipasang
+
+#### `design` — Button Ghost Subtle + Icon=Both, dipasang di S-11 dan S-12
+- Ikon baru lucide:square-user-round dan square-funnel (gaya Lucide, stroke 1.75, kotak rx 4 menyesuaikan referensi)
+- Komponen Button: Type baru Ghost Subtle (7 varian dari Ghost: teks & ikon text-secondary, Hover/Pressed text-primary, ikon square-user-round); Icon=Both untuk Ghost Subtle MD/SM Default (square-funnel + label + chevron-down); catatan Button diperbarui
+- S-12 Kelola laporan: Toolbar 1440 → "Pelapor" + "Kategori ▾"; 1024 → "Kategori ▾" saja (kolom cari terlalu sempit)
+- S-11 Kelola proyek: Toolbar 1440 & 1024 → "Lokasi ▾"
+- Halaman 01 disusun ulang lagi (set Button membesar); 0 tumpang tindih
+- **Commit**: belum di-commit
+- **Verification**: manual — render set Button + toolbar S-11/S-12 1440/1024; file dipasang via cp (md5 sama); app tidak merespons saat dibuka ulang
+
+#### `design` — Icon button Outline + header grafik pakai komponen
+- Komponen Icon button: properti Type baru (Ghost = lama, Outline = baru). Outline: garis tepi color/border 1px, ikon text-secondary; Default/Hover/Focus/Disabled
+- Button Outline & Subtle: tinggi garis tepi tidak lagi dihitung di auto layout (46 → 44px, sama dengan tombol lain)
+- Grafik serapan bulanan (Desktop Tooltip Off/On, Mobile) + salinan lepas di S-09/360: "Periode" → Button Subtle Icon=Right, "Tombol ellipsis" → Icon button Outline, "Tombol calendar" → Icon button Outline yang di-detach dengan ikon lucide:calendar (teks periode kini tipis abu seperti referensi)
+- S-09/360 (salinan grafik diperkecil 91%): periode pakai Subtle SM, ⋯ 36px, padding dirapatkan agar judul tetap satu baris
+- **Commit**: belum di-commit
+- **Verification**: manual — render set Icon button, header grafik Desktop/Mobile, S-09 1440/360; 0 tumpang tindih di halaman 01; file dipasang via cp (md5 sama) dan dibuka ulang di app
+
+#### `design` — Button Subtle Icon=Share + tombol Bagikan di S-04
+- Ikon baru lucide:share-2 (SVG Lucide, stroke 1.75, text-secondary)
+- Komponen Button: Icon=Share untuk Subtle MD/SM Default (label "Bagikan", ikon bagikan di kanan); catatan Button diperbarui
+- S-04 Detail proyek: "Bagikan" di sebelah kiri "Lapor kejanggalan" (1440, 1024); 360: tombol lebar penuh di bawah "Lapor kejanggalan"
+- **Commit**: belum di-commit
+- **Verification**: manual — render varian + Judul proyek 1440/1024/360; 0 tumpang tindih di halaman 01; file dipasang via cp (md5 sama) dan dibuka ulang di app
+
+#### `design` — orange-500 jadi #FF7F2A (ref: DEC-4)
+- Variabel primitive/orange-500 = #FF7F2A di mode Desktop/Mobile/Tablet → secondary, accent-strong dan 2.761 layer terikat ikut berubah
+- Logo A (03 Logo): 42 layer warna mentah #F36823 kini diikat ke primitive/orange-500
+- Teks catatan di canvas (swatch Design System, catatan Sidebar & Nav item) diperbarui ke #FF7F2A / 6.77:1
+- versions/V1-hangat.md 0.9: token, teks arah visual, kontras, Change Log
+- **Commit**: belum di-commit
+- **Verification**: manual — 0 sisa warna/teks #F36823 di file; render S-09/1440, S-01/360, Logo A; file dipasang via cp (md5 sama); app FigCraft tidak merespons saat dipasang
+
+#### `design` — Bottom bar internal (HP) dua mode, ganti Bar internal
+- Komponen baru "Bottom bar internal" menggantikan set Bar internal (dihapus): Mode=Tertutup → bar mengambang (surface, border, radius xl + smoothing, shadow-soft) berisi 4 tab ikon + label, ditambah tombol bulat ⋯ terpisah; Mode=Terbuka → panel grid 4 kolom menu lainnya (Jejak perubahan, QR papan proyek, Halaman publik, Panduan pakai, Keluar; kotak ikon primary-subtle) + tombol bulat ✕
+- Properti Aktif: Dasbor / Anggaran / Proyek / Laporan → latar samar netral (primary-subtle), teks SemiBold text-primary; tab lain Medium text-secondary. Arah dari referensi Pinterest user; pilihan user: bar terang, label tetap, aktif netral
+- Dipasang di 10 screen HP (S-09, S-10 + form, S-11 + form/progres/qr, S-12 + detail, S-13) sesuai tab aktif masing-masing; tinggi bar 75 → 94
+- Catatan komponen diperbarui; halaman 01 disusun ulang, 0 tumpang tindih
+- **Commit**: belum di-commit
+- **Verification**: manual — render set komponen + bawah S-09/S-11/S-12 360; 0 instance lama tersisa; file dipasang via cp (md5 sama); app tidak merespons saat dibuka ulang
+
+#### `design` — Bottom bar internal dilonggarkan
+- Feedback user: terlalu dempet dan bantet. Tab: padding 10 atas/bawah (dari 8), jarak ikon–label 4 (dari 2), padding kiri/kanan 2; padding luar kiri/kanan 12 (dari 16) supaya bar lebih lebar; tombol bulat ⋯/✕ 64 (dari 68); tinggi bar 94 → 98
+- Diubah di komponen; 10 screen HP ikut lewat instance
+- **Commit**: belum di-commit
+- **Verification**: manual — render set komponen + bawah S-11/360; 0 tumpang tindih di halaman 01; file dipasang via cp (md5 sama) dan dibuka ulang di app
+
+#### `design` — Bottom bar internal: label aktif Medium, tombol bulat 56
+- Feedback user: "Anggaran" aktif terlalu sesak. Saran diterima user: label tab aktif tidak lagi SemiBold (tetap Medium, aktif ditandai latar primary-subtle + text-primary) dan tombol bulat ⋯/✕ 64 → 56 agar bar lebih lebar
+- Diubah di komponen; 10 screen HP ikut lewat instance; catatan komponen diperbarui
+- **Commit**: belum di-commit
+- **Verification**: manual — render set komponen + bawah S-10/360; file dipasang via cp (md5 sama); app tidak merespons saat dibuka ulang
+
+#### `design` — Bottom bar internal: bar kapsul + kapsul di belakang ikon
+- Feedback user: kotak aktif diganti pil seperti referensi. Kapsul penuh pada tab berlabel (63×62) jadi lingkaran dan memotong label, jadi user memilih kapsul hanya di belakang ikon
+- Bar luar radius/full; tiap tab kini punya frame "Indikator" 52×32 radius/full (aktif: primary-subtle) berisi ikon, label di bawah tanpa latar; tab tanpa fill dan sudut 0, padding 8/2, jarak 4; tinggi bar 74 → 80
+- Diubah di komponen; 10 screen HP ikut lewat instance; catatan komponen diperbarui
+- **Commit**: belum di-commit
+- **Verification**: manual — render set komponen + bawah S-09/S-10 360; 0 tumpang tindih di halaman 01; file dipasang via cp (md5 sama); app tidak merespons saat dibuka ulang
+
+#### `design` — Bottom bar internal: tab ikon saja, label hanya di tab aktif
+- Permintaan user: tanpa teks, teks muncul saat "hover". Asumsi: di HP tidak ada hover, jadi label tampil di tab aktif
+- Tab aktif: kapsul primary-subtle melebar (tinggi 44, padding 14) berisi ikon + label SemiBold; tab lain ikon saja di area 44×44, label disembunyikan; padding tab 4; tombol bulat ⋯/✕ 64 (setinggi bar); tinggi bar 80 → 64
+- Diubah di komponen; 10 screen HP ikut lewat instance; catatan komponen diperbarui (aria-label wajib di kode)
+- **Commit**: belum di-commit
+- **Verification**: manual — render set komponen + bawah S-10/360; 0 tumpang tindih di halaman 01; file dipasang via cp (md5 sama) dan dibuka ulang di app
+
+#### `design` — Komponen Judul halaman + dipasang di S-03 dan S-07
+- Komponen baru "Judul halaman" (Size: Desktop 1200 / Mobile 328, mode variabel Mobile): judul h1 + ikon info circle-help 18 text-secondary (opsional) · deskripsi body text-secondary dipotong "…" (maxLines Desktop 1, Mobile 2); label + catatan di halaman 01
+- Mengganti 10 frame "Judul halaman" manual: S-03 Proyek dan S-07 Jejak perubahan (360/768/1024/1440/1920), teks asli dipertahankan
+- **Commit**: belum di-commit
+- **Verification**: manual — render set + S-03 1440/360, S-07 1024/360; 0 tumpang tindih di halaman 01; file dipasang via cp (md5 sama) dan dibuka ulang di app
+
+#### `design` — Komponen Avatar + Grup avatar, dipasang di top bar dan Kartu daftar
+- Komponen baru "Avatar" (Size SM 32 / MD 40 / LG 56 × Isi Inisial / Anonim / Foto placeholder): cincin surface + garis tepi border, isi radius full primary-subtle (Foto: surface-muted + ikon image)
+- Komponen baru "Grup avatar": 3 Avatar SM bertumpuk (gap −8) SD/RN/AH dengan isi secondary/info/success-subtle + "+N" tersembunyi
+- Top bar internal Desktop: tumpukan avatar manual → Grup avatar
+- Kartu daftar (komponen): 3 avatar → Avatar MD (Anonim / Inisial RS / Anonim), S-09 ikut lewat instance; 3 kartu S-13 (detach): 9 avatar → Avatar MD Inisial MJ/SM/SL
+- Label & catatan baru di halaman 01; label/catatan Judul halaman diberi nama yang benar; halaman 01 disusun ulang, 0 tumpang tindih
+- Belum diganti: avatar di Baris jejak dan profil Sidebar internal
+- **Commit**: belum di-commit
+- **Verification**: manual — render set Avatar + Grup avatar, top bar & kartu S-09/1440, kartu S-13; file dipasang via cp (md5 sama) dan dibuka ulang di app
+
+#### `design` — Foto avatar dari Unsplash di Avatar Foto dan Grup avatar
+- Permintaan user: pakai foto Unsplash untuk avatar. Server Unsplash claude.ai ditolak (email akun belum dikonfirmasi), dipakai server `unsplash` lain
+- Foto (Unsplash License, potong muka 240px): SD = images.unsplash.com/photo-1654468668044-456a46def352 · RN = photo-1583451888125-258fa2c22242 · AH = photo-1542909168-6296a31d7689 (juga default varian Foto)
+- Avatar Foto SM/MD/LG: isi = foto AH, ikon placeholder disembunyikan. Grup avatar: 3 avatar diganti ke varian Foto (SD/RN/AH), "+N" tetap inisial → top bar admin ikut
+- Avatar inisial/anonim di Kartu daftar tidak diubah (pelapor warga & desa tetap tanpa foto)
+- **Commit**: belum di-commit
+- **Verification**: manual — render set Avatar, Grup avatar, top bar S-09/1440; file dipasang via cp (md5 sama); app tidak merespons saat dibuka ulang
+
+#### `design` — Grup avatar setinggi tombol top bar
+- Feedback user: avatar terlalu kecil di samping tombol 40. Grup avatar: 3 avatar diganti ke Avatar MD Foto (40, foto tetap), "+N" ke MD Inisial, tumpukan −10; catatan diperbarui → top bar admin ikut (spacer menyesuaikan)
+- **Commit**: belum di-commit
+- **Verification**: manual — render top bar S-09/1440; 0 tumpang tindih di halaman 01; file dipasang via cp (md5 sama); app FigCraft tidak merespons saat dipasang
+
+#### `design` — Jadwal proyek disamakan dengan referensi + bar responsif
+- Komponen Jadwal proyek (3 varian): garis tepi oranye di bar dibuang, arsiran opacity 45% → 100% (+ diskala agar menutup bar lebar), garis tegak baru di titik mulai, judul h2, label body text-secondary, tanggal h3 SemiBold; Normal Desktop: label "Hari ini" di kanan garis. Teks di atas oranye tetap gelap (aturan desain)
+- Pre-existing diperbaiki: isi kartu dulu fixed 592px sehingga di S-04/1024 (596) "Hari ini" terpotong dan di 768/1440/1920 bar tidak selebar kartu. Area kini auto layout (Ruang atas · Jalur · Baris bawah, fill); varian Terlambat: penanda hari ini masuk alur (label + garis di ujung kanan, garis kedua di ujung jalur). Override ukuran/posisi/constraint di instance tidak didukung FigCraft, jadi diselesaikan di komponen
+- Belum: salinan lepas Jadwal proyek di S-04/360 tidak ikut; varian Normal (belum dipakai di screen) penanda hari ini masih posisi tetap
+- **Commit**: belum di-commit
+- **Verification**: manual — render set komponen + 4 instance S-04 (768/1024/1440/1920); 0 tumpang tindih di halaman 01; file dipasang via cp (md5 sama); app FigCraft tidak merespons saat dipasang
+
+#### `chore` — FigCraft 0.5.1 → 0.20.0
+- Backup semua .figcraft (40 file) + ~/.config/FigCraft + shortcut lama di ~/figcraft-backup-2026-12-09-sebelum-0.20/ (checksum dicek); 0.20.0 dipasang di ~/Applications/figcraft-0.20.0/ (checksum rilis cocok), 0.5.1 tetap ada
+- Shortcut FigCraft diarahkan ke 0.20 dengan FIGCRAFT_CONTROL_PORT=47123 (tanpa port, MCP tidak bisa terhubung)
+- Dites di salinan terang-desa: file terbaca dan ter-render di CLI 0.20; ukuran layer di dalam instance kini bisa di-override; posisi masih tidak; properti instanceSwap tersedia
+- Temuan: 128 salinan komponen lepas (detached) di halaman Screens, mis. Progress ganda 30, Segmented 26, Kartu proyek 25 — kandidat dikembalikan jadi instance, menunggu keputusan user
+- **Commit**: belum di-commit
+- **Verification**: manual — render salinan, uji perintah di salinan; file asli tidak diubah (md5 855389a4ab1f)
+
+#### `design` — Salinan lepas dikembalikan jadi instance: Kartu proyek, Segmented, Progress ganda
+- Komponen dulu: Segmented (747) dapat item ke-3 dan ke-4 (instance Segmented item, default tersembunyi); tampilan komponen tidak berubah (dicek per piksel)
+- Screens: 25 Kartu proyek (S-03), 26 Segmented (S-03/07/10/11/12), 5 Progress ganda (S-04) diganti instance + override (teks, varian chip, lebar bar, foto, visibilitas, ukuran); 25 Progress ganda lain ikut beres karena ada di dalam Kartu proyek. Sisa salinan lepas ketiganya: 0
+- File kini berformat FigCraft 0.20 (disimpan lewat CLI 0.20); salinan format 0.5.1 di ~/figcraft-backup-2026-12-09-sebelum-0.20/terang-desa-sebelum-reinstance-0.5.1.figcraft
+- **Commit**: belum di-commit
+- **Verification**: manual — render sebelum/sesudah 36 screen terdampak: 0 piksel beda; uji ubah warna komponen utama di salinan → ikut berubah di screen; app tidak terhubung (port kontrol), file dipasang via cp (md5 2d8907ee72d3)
+
+#### `chore` — FigCraft 0.5.1 dihapus
+- ~/Applications/figcraft-0.5.1/ dan AppImage 0.5.1 dihapus; MCP server figcraft di ~/.claude.json diarahkan ke CLI 0.20 (cadangan claude.json di folder backup)
+
+#### `design` — Salinan lepas tahap 2: Grafik bidang + Avatar
+- Jadi instance: Grafik bidang S-02 768/1024/1440/1920 (4), Avatar lama 36px di S-06 (5) dan di dalam Baris jejak S-07/360 (5) → Avatar MD Inisial ukuran 36
+- Beda yang disengaja (komponen yang benar, salinan yang melenceng): angka Grafik bidang kini tabular (tnum); latar Avatar inisial abu netral, bukan oranye muda
+- Dibiarkan lepas (33): Tabel 11 (tabel utuh, komponennya cuma baris — bukan salinan), Overlay 10 (isi beda per screen; perlu slot), Baris jejak 5 + Grafik bidang/Grafik serapan/Kartu QR/Jadwal proyek di 360 (tata letak khusus HP; instance merusak), Kartu daftar 3 (ikon tidak bisa diganti di instance)
+- **Commit**: belum di-commit
+- **Verification**: manual — render sebelum/sesudah tiap screen terdampak, beda yang tersisa dicek visual; file dipasang via cp (md5 lihat file), app tidak terhubung
+
+#### `design` — Icon button: properti Icon (Ellipsis / Plus)
+- Set Icon button (500) dapat properti varian Icon: 8 varian lama jadi Icon=Ellipsis, 8 varian baru Icon=Plus (Ghost & Outline × Default/Hover/Focus/Disabled); ikon lucide:plus, warna stroke mengikuti variabel ikon ⋯ di tiap state; catatan komponen diperbarui
+- Halaman 01: semua elemen di bawah Icon button digeser +136 px; belum dipasang di screen
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set; 55 instance lama tetap Icon=Ellipsis; 0 tumpang tindih di halaman 01; disimpan dari app lewat MCP
+
+#### `design` — Sidebar internal: jarak judul grup ke item
+- Judul grup (Menu utama / Lainnya, varian Admin & Pengawas) padding bawah 4 → 12 px; jarak judul ke item pertama 10 → 18 px. Spacer menyerap tambahan tinggi, tinggi sidebar tetap 900
+- Screens ikut otomatis: 15 instance (9 Admin, 1 Pengawas, 5 Rail — Rail tidak punya judul grup)
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot komponen + render S-09-admin/1440; disimpan dari app
+
+#### `design` — Sidebar internal: tombol « di blok Brand
+- Tombol chevrons-left (Admin & Pengawas) 28 → 32 px, ikon tetap 16 px di tengah; warna ikon text-primary → text-secondary, sama seperti tombol Outline. Logo tetap tanpa lingkaran gelap (logo resmi)
+- Screens ikut lewat 10 instance Expanded
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot blok Brand kedua varian; disimpan dari app
+
+#### `design` — Top bar internal: judul halaman lebih besar
+- Judul halaman di 3 varian top bar (Desktop/1024/Mobile) font/h3 (16/24) → font/h1 (22/28 desktop, 20/28 mobile), sesuai referensi judul besar + konteks kecil; padding atas-bawah 14 → 12 agar tinggi top bar tetap 69
+- Screens ikut lewat 25 instance; judul terpanjang "Dasbor wilayah" muat di 360
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set top bar + render S-12/1440 dan S-13/360; disimpan dari app
+
+#### `design` — Sidebar internal: kartu pengguna pakai komponen Avatar
+- Avatar inisial gaya lama (frame lepas, latar oranye muda) di blok User diganti instance Avatar 36 px: Admin & Rail → Foto (foto Sudarto, sama dengan top bar), Pengawas → Inisial "FN"
+- Ikon keluar tetap gelap (oranye di putih 2,52:1 < 3:1); baris kedua tetap peran, bukan email
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot komponen + render kartu pengguna S-09-admin/1440 dan S-13-pengawas/1440; disimpan dari app
+
+#### `design` — Top bar internal: judul dikembalikan ke ukuran semula
+- Atas permintaan user: judul halaman 3 varian top bar balik ke font/h3 (16/24), padding atas-bawah balik ke 14; tinggi top bar tetap 69. Membatalkan entri "Top bar internal: judul halaman lebih besar"
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set top bar; disimpan dari app
+
+#### `design` — Komponen Header kolom (ikon + label)
+- Komponen baru `Header kolom` (set 24623) dari kolom header Kartu daftar: ikon 16 oranye (color/orange-500) + label body-md text-secondary; varian Icon = Pengguna / Proyek / Status / Lokasi (lucide map-pin, baru). Label tidak oranye (kontras 2,52:1). Label + catatan di halaman 01 setelah Grup avatar
+- Kartu daftar: Kolom 1/2/3 diganti instance Header kolom; override "Proyek tersembunyi" di S-09/1440 dan /360 dipasang ulang
+- Belum: header komponen Tabel (teks saja) dan 3 Kartu daftar lepas di S-13 belum pakai Header kolom
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set + Kartu daftar; render S-09 1440/1024/360 sebelum/sesudah: 0 piksel beda; 0 tumpang tindih halaman 01; disimpan dari app
+
+#### `design` — Header kolom dipakai di Kartu daftar S-13
+- Komponen dulu: Header kolom dapat varian Icon = Desa (landmark) / Belanja (wallet) / Serapan (chart-pie)
+- S-13 1440/1024/360: kolom header di 3 Kartu daftar lepas diganti instance Header kolom (Belanja tetap tersembunyi di 360). Header Tabel sengaja tidak diberi ikon (tabel data padat)
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set; render S-13 tiga ukuran sebelum/sesudah: 0 piksel beda; 0 tumpang tindih halaman 01; disimpan dari app
+
+#### `design` — Label Header kolom jadi oranye (token baru orange-700)
+- Variabel baru: primitive/orange-700 #B8500E (5,01:1 di atas putih) dan color/text-accent (alias ke orange-700); label 7 varian Header kolom diikat ke color/text-accent; ikon tetap orange-500; catatan komponen diperbarui
+- Keputusan diserahkan user ("gw serahin ke elu"). **Bentrok dengan keputusan lama**: V1-hangat.md 0.4 menghapus oranye gelap 600–900 atas permintaan user dan aturannya "skala oranye berhenti di orange-500". V1-hangat.md belum diubah — menunggu konfirmasi user (pertahankan → bump 1.0? / batalkan → label balik text-secondary)
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set + Kartu daftar; disimpan dari app
+
+#### `docs` — V1-hangat.md 0.10: orange-700 / text-accent (ref: DEC-5)
+- Keputusan pending dari entri "Label Header kolom jadi oranye" ditutup: user ikut saran → dipertahankan. Primitive orange-700, semantic text-accent, mapping, kontras 5.01:1, aturan "skala oranye berhenti di orange-500" diberi pengecualian khusus teks aksen; Version 0.9 → 0.10 + Change Log
+- **Commit**: belum di-commit
+- **Verification**: manual — nilai cocok dengan variabel kanvas (VariableID:110/111)
+
+#### `design` — Komponen Sel header tabel (urut) + header Tabel
+- Komponen baru `Sel header` (set 24778): label body-md text-secondary + panah lucide arrow-down/arrow-up 16 (text-secondary) di ujung kanan; varian Urut = Tidak / Turun / Naik. Label + catatan di halaman 01 setelah Header kolom
+- Komponen Tabel, baris Header: 5 sel teks diganti instance Sel header (Proyek = Turun sebagai kolom aktif, lainnya Tidak; lebar kolom sama seperti sebelumnya)
+- Belum: 11 tabel di screen (S-10/S-11/S-12) adalah frame tabel utuh, bukan instance, jadi header-nya belum ikut
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set + komponen Tabel; 0 tumpang tindih halaman 01; disimpan dari app
+
+#### `design` — Sel header: kondisi aktif + 11 tabel screen pakai Sel header
+- Komponen dulu: Sel header dapat varian Urut=Bisa (lucide arrow-up-down, abu text-secondary); Turun/Naik jadi kolom aktif (label + panah text-primary). Header komponen Tabel: Proyek = Turun, kolom lain = Bisa. Catatan komponen diperbarui
+- Screens: 52 sel header di 11 tabel (S-10 1024/1440/form-1440, S-11 1024/1440/form/progres/qr, S-12 1024/1440/detail) diganti instance Sel header; lebar & fill sama seperti sebelumnya. Kolom aktif: S-10 Anggaran, S-11 Proyek, S-12 Masuk (Turun); kolom aksi ⋯ tidak diubah
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot komponen + render header S-10/1024, S-11/1440, S-12/1024; dikerjakan headless lalu dipasang (file.close → cp → file.open, md5 a53cf4094b0b)
+
+#### `design` — S-09 dilengkapi dari R-01: judul halaman, tombol +, tooltip, jadwal, tabel proyek
+- Komponen dulu: Judul halaman (Desktop) dapat properti boolean `Aksi kanan` (Bagikan + ⋯ Outline) dan `Baris aksi` (Primary ▾, Outline +, Ghost Subtle orang, Ghost Subtle filter ▾), default off → S-03/S-07 tidak berubah. Button dapat varian Outline Icon=Plus. Top bar internal (Desktop) dapat `Tombol tambah` (Icon button Outline Plus 40) default off. Jadwal proyek Mobile: garis & label "Hari ini" constraint right (sebelumnya scale, label terpotong di lebar < 360)
+- S-09/1440: Judul halaman "Ringkasan Desa Sukamaju" + aksi (Tambah data ▾, Catat realisasi, Pelaksana, Semua bidang), Tombol tambah on, Grafik serapan Tooltip=On; Baris grafik jadi Kolom kiri (grafik + kartu "Proyek berjalan": Tabel header Sel header + 3 baris, kolom Anggaran disembunyikan) & Kolom kanan (Laporan terbaru + Jadwal proyek Mobile); frame tinggi ikut isi (1608)
+- S-09/1024: Judul halaman + aksi, Tooltip=On, Baris bawah (Laporan warga terbaru + Jadwal proyek), kartu Proyek berjalan dengan kolom Anggaran; tinggi ikut isi. Top bar 1024 tanpa grup avatar → tanpa tombol +
+- S-09/360: Judul halaman Mobile + Jadwal proyek di bawah Laporan terbaru (tanpa tabel; grafik mobile sudah punya panel Bulan terpilih)
+- Data tabel mengikuti S-11 (anggaran, dana, fisik, dusun)
+- Tidak dikerjakan: ikon surat di top bar (tidak ada fitur pesan). Tombol + belum punya arti di PRD (mis. undang perangkat desa) — perlu diputuskan sebelum docs
+- Temuan lama, tidak diubah: S-01-beranda/360 dan S-02-desa/360 bertumpuk di halaman 02 (y 2353–2713); grafik S-09/1024 tetap 760 (tidak selebar konten 904)
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot S-09 1440/1024/360; render CLI S-03/1440, S-03/360, S-07/1024, S-10/1440, S-12/1440 sebelum vs sesudah = 0 piksel beda; cek tumpang tindih halaman 02
+
+#### `design` — Jarak baris halaman Screens + grafik S-09/1024 selebar konten
+- Halaman 02: baris S-02 sampai S-13 digeser ke bawah supaya jarak antar baris minimal 400 (S-01/360 tidak lagi menumpuk S-02/360; baris S-10+ ikut turun karena S-09 bertambah tinggi). Hanya posisi, isi frame tidak berubah
+- Komponen dulu: Grafik serapan bulanan dapat varian `Size=1024, Tooltip=On` (lebar 904, plot 856): titik, label bulan, garis bulan digeser proporsional (×1,218, ukuran titik tetap), garis grid 804, tooltip ikut garis Nov. Set varian diatur jadi 4 kolom × 1 baris agar tidak menumpuk komponen di bawahnya
+- S-09/1024: grafik pakai varian 1024, fill 904
+- Tombol + di top bar: dipertahankan, kegunaannya diputuskan nanti (keputusan user)
+- **Commit**: belum di-commit
+- **Verification**: manual — render CLI S-09/1024; 0 tumpang tindih halaman 01 dan 02; dikerjakan headless lalu dipasang (file.close → cp → file.open, md5 51b4eb2392d5; backup28)
+
+#### `design` — Jadwal proyek: garis "Hari ini" tidak putus-putus
+- Komponen Jadwal proyek (semua varian): garis hari ini & garis mulai 1,5 → 2 px (tajam, tidak blur setengah piksel); garis hari ini yang memotong arsiran (Normal Desktop/Mobile) diberi stroke luar 2 px color/surface supaya arsiran terputus rapi di sekitarnya. Ikut otomatis di S-04, S-09 1440/1024/360
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot zoom S-09/360, S-09/1440, varian Normal Desktop
+
+#### `design` — S-04 dicek: Jadwal proyek 360 pakai komponen
+- S-04 768/1024/1440/1920 (instance Terlambat Desktop): garis hari ini merah di luar arsiran, rapi — tidak diubah
+- Komponen dulu: Jadwal proyek dapat varian `Status=Terlambat, Size=Mobile` (dari Terlambat Desktop, lebar 360, padding 16)
+- S-04/360: salinan lepas lama (arsiran pucat, bar bergaris tepi, tanpa garis mulai, garis hari ini menabrak ujung bar) diganti instance varian baru, fill 328
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot Jadwal proyek di S-04 360/768/1024/1440/1920; set varian Jadwal proyek disusun 4 kolom × 1 baris; 0 tumpang tindih halaman 01 & 02
+
+#### `design` — Kartu proyek & Progress ganda gaya referensi (foto inset, bar pil tebal)
+- Komponen Progress ganda (Normal & Alarm): track 8 → 32 px pil, isian dengan knob putih 24 (color/surface) di ujung; persen tetap di baris label (sempat dicoba di dalam bar, dibatalkan karena menabrak isian di 85–100%)
+- Komponen Kartu proyek (Default/Hover/Alarm): padding kartu 12 → foto jadi inset dengan sudut radius/md; Body padding 16/8/8/8; judul h3 → h2 (18/26)
+- Ikut otomatis: S-03 semua ukuran (25 kartu), S-04 semua ukuran (kartu Anggaran & progres); nilai persen per proyek tetap
+- Tidak diambil dari referensi: ikon ⓘ di judul (kartu sudah satu tautan; tombol di dalam tautan = interaksi bertumpuk), chip pilihan persen, kartu profil
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set Kartu proyek & Progress ganda; render CLI S-03/1440, S-03/360, S-04/1440
+
+#### `design` — Kartu proyek: foto contoh per proyek + arsiran di sisa bar progres
+- Foto contoh dari Unsplash (lisensi Unsplash; bukan foto proyek asli, ganti dengan foto bukti sungguhan di aplikasi): jalan/rumah (Rabat beton, juga default di komponen), lampu tenaga surya, bangunan bata dikerjakan (Posyandu), singkong (UMKM), saluran beton di sawah (Talud). Disimpan di file kanvas; ikon placeholder di thumbnail disembunyikan
+- Komponen Kartu proyek: thumbnail ketiga varian berisi foto Rabat beton. S-03 semua ukuran: 20 kartu lain diberi foto sesuai proyek lewat override isi (image.replace di dalam instance tidak tersimpan; node.set fills berhasil)
+- Komponen Progress ganda: sisa bar diberi arsiran seperti Jadwal proyek (Dana: color/secondary, Fisik: color/primary-disabled), latar track jadi transparan
+- Perbaikan: 66 layer isian & knob di instance membawa ukuran lama (bar 100% di Talud tipis, knob gepeng) → isian sizingV fill, knob 24×24
+- **Commit**: belum di-commit
+- **Verification**: manual — render CLI S-03/1440, S-03/360, S-04/1440; screenshot Progress ganda Talud 100%
+
+#### `design` — Nav aktif: teks putih di oranye tua
+- Variabel baru primitive/orange-600 #C95000; color/accent-strong di-alias ke orange-600, color/on-accent-strong ke putih (semua mode). Satu perubahan token, otomatis ke Nav item sidebar, Sidebar internal (Admin/Pengawas, Expanded/Rail), Header publik (Desktop/Tablet/Mobile menu), dan semua screen yang memakainya
+- Hover nav juga memakai token yang sama (tetap identik dengan aktif, seperti sebelumnya)
+- versions/V1-hangat.md → 0.11 (token, primitif, mapping, kontras, aturan, Change Log); DEC-6
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set Sidebar internal dan Header publik
+
+#### `design` — Nav aktif: kembali ke oranye brand, teks tetap putih
+- color/accent-strong di-alias balik ke primitive/orange-500 #FF7F2A (semua mode); color/on-accent-strong tetap putih; variabel primitive/orange-600 dihapus (tidak dipakai lagi)
+- Kontras putih di atas #FF7F2A 2.52:1 (gagal WCAG AA), keputusan user mengikuti R-01
+- versions/V1-hangat.md → 0.12; DEC-7 (menggantikan DEC-6)
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set Sidebar internal dan Header publik
+
+#### `design` — Footer publik: 3 draft di page baru
+- Page baru "04 Draft Footer" (belum masuk komponen): A Kolom terstruktur (brand + 3 kolom link + baris bawah disclaimer & waktu pembaruan), B Ajakan melapor (kartu secondary-subtle + tombol Lapor kejanggalan/Lacak tiket, di bawahnya footer satu baris), C Gelap + info data (latar primary, kartu info data desa, 2 kolom link)
+- Warna diikat ke variabel; ukuran teks pakai nilai skala tapi belum diikat ke variabel font. Desktop 1440 saja, versi mobile setelah user memilih
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot ketiga draft
+
+#### `design` — Footer publik: Draft D (foto desa + watermark), arah referensi Fincrest
+- Page "04 Draft Footer": Draft D / 1440 dan / 360. Hero foto saluran irigasi sawah (contoh Unsplash) + gradasi gelap, chip "Lapor tanpa perlu akun", judul ajakan, tombol Lapor kejanggalan (Accent) & Lacak tiket (Outline, latar surface); kolom link seperti Draft A; baris bawah disclaimer + waktu pembaruan; watermark "Terang Desa" besar warna background (neutral-100), terpotong di bawah
+- User memilih referensi #2 (Fincrest) dari 3 gambar; #1 (newsletter, gradasi biru) dan #3 (portofolio, huruf hitam raksasa) tidak dipakai
+- **Commit**: belum di-commit
+- **Verification**: manual — render CLI dan screenshot kedua ukuran
+
+#### `design` — Footer publik diganti Draft D; page draft dihapus
+- Komponen Footer publik (Desktop 1673, Mobile 1687): isi lama dihapus, diganti isi Draft D (hero foto + ajakan lapor, kolom link, baris bawah, watermark). Semua 41 instance di S-01–S-07 ikut otomatis (768/1024 memakai varian Mobile seperti sebelumnya)
+- Page "04 Draft Footer" dihapus (Draft A–C ikut terhapus)
+- Footer lebih tinggi (Desktop +771, Mobile +611): baris screen di 02 Screens digeser turun kumulatif, komponen di bawah Footer di 01 Components digeser +1382; dicek tidak ada tumpukan di kedua page
+- Backup sebelum perubahan: scratchpad terang-desa.backup29-sebelum-footer-baru.figcraft
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot set Footer publik; render CLI S-01/1440 dan S-04/768; cek overlap otomatis 0 di 01 Components & 02 Screens
+
+#### `design` — orange-500 jadi #F97D37, orange-700 dihapus
+- primitive/orange-500 → #F97D37 (semua mode); semua yang memakainya ikut (secondary, accent-strong, logo, progres, grafik, nav aktif)
+- primitive/orange-700 dan color/text-accent dihapus; 7 label Header kolom diikat ke color/secondary (orange-500)
+- Teks di kanvas diperbarui: swatch orange-500 di 00 Design System, catatan Sidebar internal, Nav item sidebar, Header kolom
+- Kontras: charcoal di atas oranye 6.52:1; putih di atas oranye (nav aktif) & oranye di atas putih (label Header kolom) 2.62:1, gagal AA
+- versions/V1-hangat.md → 0.13; DEC-8
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot Header kolom dan Sidebar internal; cek tidak ada layer terikat ke variabel yang dihapus
+
+
+#### `design` — Audit keterkaitan: komponen, screen, logo, jarak & sudut
+- Overlay (Modal/Drawer) dapat slot "Isi"; 10 overlay lepas di screen diganti instance
+- Nav item sidebar dibangun ulang dari menu Sidebar internal (Size Expanded/Rail × State, slot Ikon, properti Badge); 23 menu di Sidebar internal jadi instance; menu aktif & ikon per screen S-10–S-13 dipulihkan
+- Tabel dapat properti Jenis (Proyek/Anggaran/Laporan × Header/Row Default/Row Hover); 60 baris di 11 tabel S-10/S-11/S-12 jadi instance. S-11 kini ikut spek Proyek (baris 61px seperti S-09); teks sel Proyek dibuat wrap
+- Instance menggantikan salinan lepas: Baris jejak (varian Size Mobile, S-07/360), Grafik bidang (set Size Desktop/Mobile, S-02/360), Grafik serapan (S-09/360), Kartu daftar (S-13), Kartu QR (qr/360)
+- Halaman 03 Logo memakai instance Logo (6 tanda); teks & latar diikat ke variabel (tile gelap #141518 tetap, tak ada token)
+- Footer publik: ukuran font & line height diikat ke variabel tipografi (watermark tetap, tak ada token)
+- Jarak: 2.796 nilai gap/padding yang sama dengan token diikat ke space/* (sebelumnya 0 terikat); radius sudah terikat kecuali ikon. Render sebelum/sesudah identik piksel
+- 01 Components disusun ulang setelah set membesar; overlap 0 di semua page
+- Toast sengaja tidak dipakai di screen (pola reuse, 00-INVENTORY)
+- Backup: scratchpad terang-desa.backup30-sebelum-audit-fix.figcraft
+- **Commit**: belum di-commit
+- **Verification**: manual — render CLI S-10/S-11/S-12/S-13/S-09 sebelum-sesudah, diff piksel spacing 0, audit au.py ulang, cek overlap otomatis
+
+#### `design` — Fix: watermark "Terang Desa" di footer tidak di tengah
+- Penyebab: teks watermark selebar komponen (1440/360) dengan constraint center; di instance yang lebih lebar (1920, dan footer Mobile di 768/1024) posisinya tidak ikut, jadi menempel kiri
+- Frame Watermark (Desktop 27856, Mobile 27896) diberi auto layout horizontal rata tengah, teks hug; tinggi frame tetap 163/43 (potongan huruf sama seperti sebelumnya)
+- **Commit**: belum di-commit
+- **Verification**: manual — render CLI footer di S-01/1440, S-02/1920, S-07/1024, S-04/768, S-05/360
+
+#### `design` — Saran A: foto, peta, tanggal, nav lembut, CTA, chip status
+- Foto Unsplash (sementara, DEC-11) di Slider sebelum-sesudah, Timeline item, Upload foto, Kartu proyek (Rabat beton kini foto pengecoran jalan, bukan pondok), foto laporan S-06 & S-12, riwayat 2 Okt S-04; ikon placeholder disembunyikan, latar tetap terikat variabel
+- Peta S-03 (3 lebar) & komponen Pilih lokasi: gambar peta desa ilustrasi (sawah, sungai, jalan, rumah) dari warna token, garis jalan abu lama disembunyikan; atribusi peta tidak terpotong lagi
+- Tanggal seragam 8 Des 2026 (DEC-10): sisa hari, jadwal (garis "Hari ini" dipindah), top bar, footer
+- Inisial desa S-13 benar (MJ/SL); Kartu daftar dapat chip status di kolom 3
+- Nav aktif lembut (DEC-9); Grup avatar dihapus dari Top bar internal
+- CTA lapor dikurangi: kartu "Lapor" S-04 dan footer hero S-05/S-06 disembunyikan; link "Lihat proyek" di banner alarm S-04 disembunyikan
+- Progress ganda: knob disembunyikan, arsir opacity 0.45
+- versions/V1-hangat.md → 0.14
+- Backup: scratchpad terang-desa.backup31-sebelum-saran-A.figcraft
+- **Commit**: belum di-commit
+- **Verification**: manual — render CLI S-01, S-03, S-04, S-05, S-06, S-10, S-11, S-12 di 1440; cek overlap otomatis (0 di semua page); audit au.py
+
+#### `design` — Saran B: peta hero, alur QR, panel alarm, rincian skor, state, sticky, motion
+- Komponen baru (01 Components): Peta kecamatan (Desktop/Mobile), Panel alarm (Desktop/Mobile), Papan proyek (QR asli ke /p/RBT-03), Langkah alur, Rincian skor (90/60/66 → 72), Perbandingan desa; Kartu QR dapat QR vektor asli
+- S-01: hero pakai Peta kecamatan + "Rp3,41 M dana desa terpantau" (kartu Ringkasan lama disembunyikan); Cara kerja jadi alur papan QR → scan → lapor → lacak (5 lebar)
+- S-04: Panel alarm "Kenapa ditandai alarm" (dana 85% vs fisik 25%, selisih 60 poin) di atas, banner alarm lama disembunyikan; 360 dapat Bar lapor sticky
+- S-02: Rincian skor di bawah Grafik bidang (5 lebar); S-13: blok Wilayah (peta + perbandingan 3 desa) mengisi bagian bawah yang kosong
+- S-08 desktop (1024, 1440, error/1440): layout split, panel brand foto desa + tagline | form
+- State baru (1440): S-03b memuat (skeleton), S-12b kosong (empty state), S-11d toast progres tersimpan, S-10b konfirmasi hapus pos
+- Catatan Motion & sticky di 01 Components (count-up, grafik bertahap, hover kartu, reduced-motion)
+- Inisial S-13 (MJ/SL) dipasang ulang: mirror terbuat ulang waktu chip ditambah di Kartu daftar
+- Data contoh baru: progres Mekarjaya 68% & Sidoluhur 31%, serapan 71/64/49 (perlu masuk 00-INVENTORY)
+- Backup: scratchpad terang-desa.backup32-sebelum-saran-B.figcraft
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot/render S-01, S-02, S-04, S-08, S-13 dan 4 state baru; render layar pertama 360 S-01–S-04; cek overlap otomatis (0 di semua page)
+
+#### `design` — Saran C: header kolom, S-09 lebih ringkas, sumber data
+- Header kolom: teks label charcoal, ikon tetap oranye (DEC-12); semua instance ikut (dicek di S-09 dan S-13)
+- S-09: Bagikan, menu ⋯, dan Catat realisasi disembunyikan (1024, 1440; masuk ke menu Tambah data); Grafik serapan bulanan dapat kalimat kesimpulan di bawah judul (4 varian komponen)
+- Komponen baru Sumber data (properti Teks); dipasang di Peta kecamatan (S-01, S-13), S-02 (teks "data diperbarui" di subjudul diganti), S-04, dan sebagai layer opsional "Sumber" di Judul halaman (aktif di S-03, S-03b, S-07)
+- Fix komponen Judul halaman Mobile: tinggi Deskripsi 80 → 40 (2 baris), celah kosong hilang
+- Screen dari S-02 ke bawah digeser +100 karena S-01/360 bertambah tinggi
+- versions/V1-hangat.md → 0.15
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot S-09/1440, Header kolom, Peta kecamatan; render CLI layar pertama 360 S-01–S-04 & S-07, S-07/1440; cek overlap otomatis (0 di semua page)
+
+#### `design` — Sisa saran: tanggal mulai, kartu Anggaran S-04, dialog S-10b, data contoh, aturan aset
+- Tanggal mulai Rabat beton seragam 1 Sep 2026 (pilihan user): Jadwal proyek (2 varian) & Slider sebelum-sesudah
+- S-04 kartu Anggaran (5 lebar): bar dana/progres disembunyikan (sudah ada di Panel alarm), judul "Anggaran", label "Total anggaran proyek"
+- S-10b: teks dialog hapus menyebut Bidang 4 · Pemberdayaan Masyarakat supaya nyambung dengan tabel bidang
+- 00-INVENTORY §C: progres rata-rata 3 desa (68/50/31), total Rp3,41 M, rincian skor, tanggal hari ini, tanggal mulai proyek
+- 99-LOMBA 0.2: Q-LOMBA-6 (foto/ikon/font pihak ketiga vs Rulebook §G.4), Blocking Yes
+- **Commit**: belum di-commit
+- **Verification**: manual — screenshot kartu Anggaran S-04 (360, 1440) & dialog S-10b; cari teks "2 Sep" di file (0 tersisa)
+
+#### `docs` — Saran #27: aturan aset dicek dari rulebook asli
+- Rulebook Web App §G.4 persisnya: "Icon, logo, font, dan aset lainnya disediakan oleh masing-masing peserta." Kata "sendiri" di 99-LOMBA ternyata salah kutip, sudah dibetulkan
+- General Rulebook tidak mengatur aset maupun hak cipta; §G.1 Orisinalitas mengatur web app-nya, bukan aset
+- 99-LOMBA 0.3: Q-LOMBA-6 tetap Open (konfirmasi ke narahubung §K), Blocking → No
+- **Commit**: belum di-commit
+- **Verification**: manual — pdftotext kedua rulebook, grep aset/icon/font/hak cipta/orisinal
+
+#### `design` — Fix V1: Design status FIXED
+- Cek kelengkapan: semua PAGE punya frame di semua ukuran platformnya (publik 5, internal 3), state/overlay 360 + 1440, 4 state pola reuse 1440; tidak ada frame alternatif
+- Token V1-hangat.md dicocokkan dengan 96 variables kanvas (warna, primitive, spacing, radius, font, grid per mode): semua sama → V1-hangat.md 1.0 Approved, disalin ke docs/DESIGN.md 1.0
+- MAP.md: Design status FIXED (V1 Hangat, 2026-12-09), 50 komponen + node id, 26 baris screen/state dengan ukuran dan komponen; Docs tetap PENDING
+- 00-INVENTORY: tambah S-03b, S-10b, S-11d, S-12b
+- **Commit**: belum di-commit
+- **Verification**: script baca variables kanvas vs frontmatter (0 selisih), daftar frame per screen dari file canvas
+
+#### `design` — Review kebingungan user (setelah fix V1)
+- Grafik bidang Mobile: bar diskalakan ke lebar 288 (dulu memakai lebar desktop, bidang 1–2 terpotong dan tampak 100%)
+- Header publik Mobile: ikon megafon diganti tombol berlabel "Lapor"
+- S-01 hero: CTA "Lihat Desa Sukamaju" → "Lihat daftar desa" (portal kecamatan, 3 desa)
+- Tanggal bentrok: Sumber S-03/S-04 "Diperbarui 30 Nov" → 28 Nov (sama dengan Update terakhir & riwayat); baris "Data diperbarui 8 Des 2026" di Footer publik disembunyikan; deskripsi footer tidak lagi menyebut Desa Sukamaju
+- S-06: tiket sudah punya balasan tapi status Ditinjau → status & stepper Ditanggapi (3 Des); varian baru Stepper tiket Current=Ditanggapi, Layout=Vertical; tanggal Ditanggapi varian horizontal diisi
+- Teks terpotong: helper Input sekarang wrap (komponen Input, semua varian); deskripsi Judul halaman Mobile tanpa batas 2 baris
+- S-11a: label "Lokasi kejadian" → "Lokasi proyek"
+- 00-INVENTORY: status TD-2612-0417 & umur update lampu jalan disesuaikan
+- Components: elemen di bawah Stepper digeser +160
+- Token tidak berubah → DESIGN.md tetap 1.0
+- **Commit**: belum di-commit
+- **Verification**: render CLI 360 S-01/S-05/S-06/S-07/S-04 + S-06/1440, screenshot komponen; cek overlap otomatis (0 di semua page)
+
+### 2026-12-10
+
+#### `design` — Audit komponen vs design system (FigCraft 0.20) + perbaikan
+- FigCraft 0.20 dijalankan dengan `--control 47123` (MCP `--attach` butuh port ini)
+- Audit 48+2 komponen (skrip + design.audit bawaan): warna, tipografi, font sudah 100% token; celah utama spacing
+- Token baru space/2, space/6, space/10, space/14, space/20; 695 padding/gap komponen diikat ke space/*; nilai 1, 3, 7, 18, 22, 80, −10 dibiarkan (bentuk komponen)
+- Diikat: radius per sudut Drawer & garis aksen nav (22), label Peta kecamatan radius/full (6), bayangan Papan proyek → shadow-soft
+- Bug: rail Item timeline tinggi 0 (dot & garis hilang) → fill; Kartu daftar kolom Status 80 → 104 (chip Ditanggapi terpotong), header kolom ikut
+- DESIGN.md 1.0 → 1.1 (spacing frontmatter + prosa + Change Log)
+- Gradien Hero Footer publik: dibandingkan dengan versi flat (render PNG), user pilih gradien → DESIGN.md 1.2 mencatat scrim foto sebagai pengecualian
+- Belum diputuskan: watermark footer di luar skala tipe
+- **Commit**: belum di-commit
+- **Verification**: design.audit ulang (layout.clipped 9 → 6, sisanya sengaja diklip; token.hardcoded-number di dalam komponen 7 → hanya nilai 18/22 yang tidak ada di skala); readback variables vs DESIGN.md: 0 selisih; screenshot Item timeline & Kartu daftar
+
+#### `design` — Audit 02 Screens vs design system
+- 75 frame screen, 17.713 layer terlihat; 86% di dalam instance komponen; frame "Tabel" = wadah instance (bukan detach)
+- Warna, tipografi, font di level screen sudah token; teks 22px = font/h1-size mode Tablet (terikat)
+- Diikat: 359 padding/gap level screen ke space/*; pill Eyebrow (Footer publik komponen + S-08) fill → surface (opasitas 15% tetap), radius → radius/full
+- Bug: S-07-jejak/360 baris filter 365 px di wadah 328 (Semua terpotong kiri) → rata kiri + anotasi "geser horizontal"
+- Panel brand S-08 = scrim foto 35% → 85% (pengecualian DESIGN.md 1.2)
+- Padding section 40/56/72/120 → token baru section/sm|md|lg|xl (72 diikat); 320/400/560/640 dibiarkan (margin konten 1280 di 1440/1920); DESIGN.md 1.3
+- **Commit**: belum di-commit
+- **Verification**: design.audit Screens sebelum/sesudah (token.hardcoded-number 168 → 17, layout.clipped 1 = filter scroll beranotasi), screenshot filter S-07/360
+
+#### `design` — Audit 03 Logo + perapian
+- design.audit 03 Logo: skor 96, 0 high/medium; 6 instance Logo semua dari komponen, warna terikat token
+- SVG logo-drafts (ikon, lockup) masih #F36823 → disamakan ke secondary #F97D37; geometri dicek sama dengan kanvas (×0,5625)
+- Tile gelap app icon #141518 (di luar palet) → color/primary-hover; atap putih versi gelap primitive/neutral-0 → color/on-primary
+- DESIGN.md 1.4: entri Logo (komponen, file SVG untuk kode, lockup Bold 22 / Medium 12 sebagai artwork, min 16 px; 00-semua-draft.svg = arsip)
+- **Commit**: belum di-commit
+- **Verification**: ekspor SVG komponen Logo vs SVG tulisan tangan (koordinat cocok), XML valid, screenshot 03 Logo
+
+#### `design` — Redesign Hero S-01 (page 04 Redesign → komponen Hero beranda)
+- Page baru 04 Redesign: salinan "Sekarang" S-01 Hero, S-02 Profil desa, S-04 Judul proyek + slot draft
+- Hero: draft A/B/C dibuat lalu dihapus atas permintaan user; Draft fix = kartu foto + scrim, navbar transparan di dalam kartu, headline dua nada, sumber data + deretan desa (kipas kartu produk dihapus user)
+- Navbar landing 2 state (transparan / kapsul melayang saat scroll) dibuat sebagai draft di 04 Redesign
+- Token font/hero-size & font/hero-line (Desktop 68/80, Tablet 52/60, Mobile 38/44)
+- Komponen baru Hero beranda (Size 1920/1440/1024/768/360) di 01 Components; S-01 ×5 ukuran: Header publik + Hero lama diganti instance Hero beranda
+- DESIGN.md 1.5, MAP.md (komponen + S-01)
+- Belum: navbar kapsul saat scroll belum jadi komponen; S-02 & S-04 belum diredesain
+- **Commit**: belum di-commit
+- **Verification**: render S-01/1440 & S-01/360 setelah diganti; headline 38/52/68 per mode
+
+#### `design` — Navbar melayang (saat scroll)
+- Komponen baru Navbar melayang (Size Desktop 1392 · 1024 976 · Tablet 736 · Mobile 344) dari draft kapsul di 04 Redesign; 1024 menu ringkas + Masuk avatar, Tablet/Mobile cari/Lapor/menu
+- State baru S-01-beranda/scroll/1440 & /360 di 02 Screens (konten ter-scroll + navbar menempel) dengan anotasi perilaku (fixed, top 16/8, fade + turun 8 px 200 ms)
+- DESIGN.md 1.6, MAP.md (komponen + baris S-01s)
+- **Commit**: belum di-commit
+- **Verification**: screenshot 4 varian + render state scroll 1440 & 360
+
+#### `design` — Redesign S-02 Profil desa → komponen Judul desa
+- 3 draft (A band ringkasan, B banner foto + kartu angka, C rapor desa); user pilih B
+- Token font/page-title-size & -line (52/60 · 44/52 · 32/40); komponen Judul desa (Size 1920/1440/1024/768/360), 768 & 360 skor di atas + grid angka 4/2 kolom
+- S-02 ×5 ukuran: Profil desa diganti instance Judul desa
+- 04 Redesign: area S-01 Hero & S-02 Profil desa dihapus (sudah fix); tersisa S-04 Judul proyek & Navbar landing
+- DESIGN.md 1.7, MAP.md
+- **Commit**: belum di-commit
+- **Verification**: render 1024/768/360 komponen + S-02/1440 setelah diganti; judul 32/44/52 per mode
+
+#### `design` — Redesign S-04 Judul proyek → komponen Judul proyek; page 04 Redesign dihapus
+- 3 draft (A banner foto + kartu angka, B split foto, C perbandingan dana vs fisik); user pilih A
+- Komponen Judul proyek (Size 1920/1440/1024/768/360); S-04 ×5 ukuran: blok Judul proyek lama diganti instance
+- Keterlambatan disamakan dengan isi halaman ("lewat 8 hari", hari ini 8 Des)
+- Page 04 Redesign dihapus atas permintaan user; redesign berikutnya langsung di 02 Screens
+- DESIGN.md 1.8, MAP.md
+- **Commit**: belum di-commit
+- **Verification**: render 1024/768/360 komponen + S-04/1440 setelah diganti; daftar page tinggal 00–03
+
+#### `design` — Panel alarm S-04 diringkas (tidak dobel dengan Judul proyek)
+- Komponen Panel alarm: bagian Perbandingan (bar dana 85% / fisik 25%) dihapus karena sudah ada di kartu Judul proyek; chip "Selisih 60 poin" pindah ke baris judul (Desktop) / baris sendiri di bawah judul (Mobile); penjelasan penuh lebar
+- S-04/360: bar Lapor sticky dipindah ke dasar frame agar tidak menutupi konten (perilaku tetap: muncul saat tombol Lapor di kartu keluar layar)
+- Token tidak berubah → DESIGN.md tetap 1.8; MAP.md baris Panel alarm
+- **Commit**: belum di-commit
+- **Verification**: render S-04/1440 & /360 setelah diringkas; screenshot panel mobile
+
+### 2026-12-10 — Navbar mobile dilonggarkan
+- Tombol Lapor di navbar mobile (Hero beranda Size=360, Navbar melayang Size=Mobile) turun dari Accent MD ke Accent SM (tinggi 36 px), label tetap "Lapor"
+- Jarak Lapor ↔ menu ☰ jadi 8 px; padding kanan pill Hero 360 jadi 10 px. Header publik Mobile sudah SM, tidak diubah
+- Token tidak berubah → DESIGN.md tetap 1.8
+- **Commit**: belum di-commit
+- **Verification**: screenshot Navbar melayang Mobile + export crop navbar Hero 360
+
+### 2026-12-10 — Foto sawah tidak dipakai berulang lagi
+- Foto sawah sekarang hanya di Hero beranda (+ latar presentasi Navbar melayang)
+- Footer publik (banner Lapor, Desktop/Mobile): warga bersepeda di jalan desa (Unsplash 1602781935413)
+- Judul desa (5 size): kampung beratap ijuk (Unsplash 1566205865731)
+- S-08 masuk Panel brand (1024, 1440, error/1440): warga di acara 17 Agustus (Unsplash 1660746914014)
+- Kartu proyek "Pelatihan UMKM olahan singkong" di S-03 (6 frame): singkong (Unsplash 1764143914716)
+- Sumber foto: Unsplash (lisensi bebas; Q-LOMBA-6 masih Open, non-blocking). Token tidak berubah → DESIGN.md tetap 1.8
+- **Commit**: belum di-commit
+- **Verification**: scan ulang image fill (instance footer & judul desa ikut hash baru); export footer 1440/360, judul desa 1440, login 1440, kartu UMKM
+
+### 2026-12-10 — Foto hero ↔ footer ditukar
+- Permintaan user: foto sawah dipindah ke Footer publik (banner Lapor, Desktop/Mobile); Hero beranda (5 size) + latar Navbar melayang pakai foto warga bersepeda (Unsplash 1602781935413)
+- Catatan: di Hero 1440 kepala pengendara terpotong crop; di 360 utuh
+- **Commit**: belum di-commit
+- **Verification**: export Hero 1440/360 dan Footer 1440; cek hash instance footer (sawah) & hero (warga bersepeda)
+
+### 2026-12-10 — Foto Hero beranda diganti
+- Hero beranda (5 size) + latar Navbar melayang: foto udara desa genteng oranye + sawah (Unsplash 1716731049987), menggantikan foto warga bersepeda yang terpotong di 1440
+- Foto warga bersepeda kini tidak dipakai di mana pun; sawah tetap di Footer publik
+- **Commit**: belum di-commit
+- **Verification**: export Hero 1440, 360, scroll/1440
+
+### 2026-12-10 — Draft redesign isi S-02 (A/B/C) + perbaikan foto Talud
+- 3 draft isi S-02 (di bawah Judul desa) di 02 Screens, sebelah kanan S-02-desa/1920: Draft A Laporan naratif (49126), Draft B Proyek dulu (49852), Draft C Bento berhierarki (50313). Semua 1440
+- Semua draft membuang baris KPI (Pendapatan/Belanja/Realisasi/Proyek) karena dobel dengan kartu angka Judul desa
+- Perbaikan: foto singkong sebelumnya salah terpasang di kartu "Talud saluran irigasi" (S-03, 6 frame) → diganti foto saluran irigasi (Unsplash 1559932706); kartu UMKM memang sudah pakai foto singkong
+- Menunggu user memilih draft; belum dijadikan komponen
+- **Commit**: belum di-commit
+- **Verification**: export ketiga draft 1440 @0.5x
+
+### 2026-12-10 — S-02 isi diganti (Draft B + uang terpakai dari C)
+- Komponen baru Isi desa (51740, Size 1920/1440/1024/768/360) di 01 Components: kotak gelap uang terpakai (dari Draft C) + proyek berfoto, proyek ringkas, grafik batang per bidang, strip skor (dari Draft B)
+- Dipasang di kelima S-02 menggantikan frame Isi lama (baris alarm + KPI + dua kolom); ketiga draft dihapus
+- S-02 kini hug tinggi (360: 4467, 1440: 3387); frame di bawah S-02 (S-03 dst., 89 frame) digeser turun 967 px agar tidak tumpang
+- DESIGN.md 1.8 → 1.9 (entri Isi desa + Change Log); MAP.md baris komponen Isi desa + daftar komponen S-02
+- **Commit**: belum di-commit
+- **Verification**: export S-02/1440 dan /360 setelah dipasang; export varian 1440/768/360 komponen
+
+### 2026-12-10 — Retouch S-03 daftar proyek
+- Kartu proyek State=Alarm: border merah dibuang (komponen 1124)
+- Pin peta Berjalan/Selesai jadi titik 18 px tanpa ikon (posisi instance di S-03 digeser ke pusat lama); komponen baru Legenda peta (52723) di pojok kiri atas tiap peta; pin yang tertutup popup dipindah ke atas popup
+- Komponen baru Filter status (52733): Semua 5 · Alarm 2 · Berjalan 2 · Selesai 1; di samping kolom cari (1024+), baris geser sendiri di 768/360
+- Ikon "?" di Judul halaman S-03 disembunyikan
+- 1920: padding 320 → 160 (lebar 1600), daftar 3 kolom; peta dinamai "Peta · sticky", di 1440/1920 ditarik setinggi daftar; 1024 dan memuat/1440 tetap 980
+- DESIGN.md 1.9 → 2.0; MAP.md baris Filter status + Legenda peta, daftar komponen S-03/S-03b
+- **Commit**: belum di-commit
+- **Verification**: export S-03 1920, 1440, 1024, 768, 360
+
+### 2026-12-10 — Pin peta S-03 disebar ulang
+- S-03/1440 dan /1920: 5 pin disebar ke seluruh tinggi peta (posisi relatif terhadap ukuran peta), popup tetap di atas pin Rabat beton tanpa menutupi pin lain, atribusi OSM di pojok kanan bawah
+- 1920: peta diubah ke lebar fill (404) karena sebelumnya 480 melewati batas konten 1600
+- **Commit**: belum di-commit
+- **Verification**: export peta 1440 & 1920
+
+### 2026-12-10 — Retouch S-04 detail proyek
+- Kolom samping (5 size): kartu Anggaran (angka dobel dengan kartu angka) dan kartu Lapor tersembunyi dihapus, baris Target selesai di Info proyek dihapus; komponen baru Laporan proyek (52887: tiket TD-2612-0417 Ditanggapi + ajakan Lapor) dipasang; frame dinamai "Samping · sticky"
+- Slider sebelum-sesudah: anak komponen diberi constraint (scale / topBottom / kanan), tag Sesudah dibungkus frame rata kanan; instance di S-04 selebar kartu rasio 16:9 (1920: 808, 360: 280); label tag 360 dipendekkan
+- Judul proyek: kartu angka + sumber selebar konten (1920: 1280, 1024: 960, 768: 720)
+- Format uang S-04 kini pendek semua (Rp185 jt, Rp157,25 jt) karena kartu Anggaran berformat penuh dibuang
+- DESIGN.md 2.0 → 2.1; MAP.md baris Laporan proyek + daftar komponen S-04
+- **Commit**: belum di-commit
+- **Verification**: export S-04 1920, 1024, 360 dan slider 360/1920
+
+### 2026-12-10 — Format uang S-03 diseragamkan
+- Angka rupiah penuh diganti format pendek: komponen Kartu proyek (3 state) dan Pin peta Popup (Rp185 jt), serta override di semua S-03 + memuat (Rp48 jt, Rp64 jt, Rp22,5 jt, Rp92 jt)
+- Scan ulang: tidak ada lagi format Rp###.###.### di S-03
+- **Commit**: belum di-commit
+- **Verification**: scan teks S-03; export daftar + peta 1440
+
+### 2026-12-10 — Retouch S-05 lapor
+- Komponen baru Proyek terpilih (53049) menggantikan select proyek; komponen baru Setelah kirim (53064: 4 Langkah alur + blok privasi)
+- Form dibagi 3 bagian bernomor (Apa yang kamu lihat / Bukti / Identitas opsional), garis pemisah; kalimat penenang di bawah tombol Kirim laporan
+- 1024+: form + kolom "Setelah kirim · sticky" berdampingan (lebar 1040); 768/360: kolom di bawah form. Diterapkan ke S-05 360/768/1024/1440/1920 dan error/360, error/1440 (state terkirim tidak diubah)
+- Baris S-05 error dan terkirim digeser turun 120 px agar tidak tumpang
+- DESIGN.md 2.1 → 2.2; MAP.md baris komponen baru + daftar komponen S-05/S-05a
+- **Commit**: belum di-commit
+- **Verification**: export S-05 1920, 1024, error/1440, 360 (teks terpotong di 360 diperbaiki: wrap)
+
+### 2026-12-10 — Retouch S-06 lacak tiket
+- Hasil tiket (5 size): subjudul tanpa nama proyek; kartu Proyek terpilih ("Proyek yang dilaporkan", link Lihat proyek, ikon pensil disembunyikan); catatan "Berikutnya" di bawah stepper; bagian Laporanmu dengan komponen baru Isi laporan (53669: kutipan keterangan + kategori/lokasi/pelapor anonim) di atas foto
+- Petunjuk input "Format: TD-TTBB-NNNN" → "Contoh: TD-2612-0417" (5 size + tidak-ditemukan); teks tidak-ditemukan menjelaskan nomor ada di pesan konfirmasi
+- Keterangan laporan TD-2612-0417 adalah data contoh baru (fiktif), belum ada di 00-INVENTORY
+- DESIGN.md 2.2 → 2.3; MAP.md baris Isi laporan + daftar komponen S-06
+- **Commit**: belum di-commit
+- **Verification**: export S-06 1440, 360, tidak-ditemukan/1440
+
+### 2026-12-10 — Retouch S-07 jejak perubahan
+- Komponen Baris jejak (4 varian): kalimat aksi + objek link bergaris bawah + Chip alarm (boolean), pil Selisih (varian Angka), uang format pendek; varian Mobile: avatar sebaris, judul bertumpuk, waktu di dalam isi, diff membungkus
+- 5 size: daftar diurutkan terbaru (1 Des, 28 Nov, 25 Nov, 20 Nov, 26 Okt) dengan judul bulan Desember/November/Oktober 2026; selisih +Rp37,25 jt, +15 poin, +Rp54,5 jt, +15 poin; chip Alarm di Rabat beton dan Lampu jalan
+- Ikon "?" di Judul halaman disembunyikan; tab filter 360 selebar layar (Laporan tidak terpotong)
+- DESIGN.md 2.3 → 2.4
+- **Commit**: belum di-commit
+- **Verification**: export daftar 1440 & 360, tab 360, frame 360
+
+### 2026-12-10 — Pickup handoff + data contoh baru di 00-INVENTORY
+- Handoff `docs/handoff/2026-12-10-1400-retouch-layar-dan-docs.md` diambil (status picked-up); asumsi cocok: branch main belum di-commit, node id komponen cocok, FigCraft aktif di 47123
+- 00-INVENTORY §C (atas persetujuan user): keterangan laporan TD-2612-0417 (S-06) dan tabel jejak perubahan S-07 (5 baris, lama → baru, selisih, alarm)
+- **Commit**: belum di-commit
+- **Verification**: data dicocokkan dengan skrip s06fix.py / s07fix.py yang memasang teks di kanvas
+
+### 2026-12-10 — Retouch S-08 masuk
+- Komponen Input: varian baru Type=Password, State=Filled (54174) dengan ikon eye di kanan field; dipasang di S-08 360/1024/1440 dan error/360, error/1440
+- S-08a: error hanya banner "Email atau kata sandi salah"; pesan "Kata sandi tidak cocok" + border merah di kolom kata sandi dibuang (tidak membocorkan kolom mana yang salah)
+- Panel foto 1024/1440/error-1440: chip logo (Merek) dan eyebrow "Untuk perangkat desa dan pengawas" dihapus; isi panel diratakan ke bawah (mainAlign max) agar tetap di atas scrim
+- Catatan untuk SRS: aturan kunci akun 15 menit setelah 5 kali gagal (copy banner) jadi RULE saat docs ditulis
+- DESIGN.md 2.4 → 2.5; MAP.md baris Input
+- **Commit**: belum di-commit
+- **Verification**: export S-08 1440, 1024, 360, error/1440, error/360 dan varian Password
+
+### 2026-12-10 — Retouch S-01 bawah hero
+- Layer tersembunyi "Langkah" (kartu langkah lama) dihapus di 7 frame S-01 (5 size + 2 scroll); judul Cara kerja diganti pola judul + subjudul seperti Peringkat ("Dari papan proyek di lokasi sampai laporanmu ditanggapi.")
+- Bagian baru "Perlu diperhatikan" (Draft B dipilih user) di antara Cara kerja dan Peringkat, 5 size: komponen baru Kartu proyek lebar (54391) untuk 768–1920 (Rabat beton RT 03, Lampu jalan tenaga surya), Kartu proyek Alarm biasa di 360; tombol Ghost "Lihat semua proyek". Frame scroll S-01s tidak diubah (bukan auto layout, bagian ini di luar viewport)
+- Draft A dan B dihapus; semua frame dari baris S-02 ke bawah digeser turun 1304 px (jarak 328 px tetap)
+- MAP.md: daftar komponen S-01 dibetulkan (Peta kecamatan tidak ada di beranda) + baris Kartu proyek lebar; 00-INVENTORY: S-01 dan F-13 mencakup alarm di beranda; DESIGN.md 2.5 → 2.6 (termasuk pengecualian angka penuh di Papan proyek)
+- **Commit**: belum di-commit
+- **Verification**: export bagian baru 1920, 1440, 1024, 768, 360, frame penuh 1440; lebar bar dicek ulang setelah layout
+
+### 2026-12-10 — Retouch S-09 dasbor admin
+- Alarm banner (360/1024/1440): "2 proyek dananya jauh di atas progres" + Rabat beton RT 03 dan Lampu jalan (desktop dengan angka dana/fisik, 360 nama saja)
+- Ikon + di top bar 1440 disembunyikan; "Tambah data" Primary → Outline; filter Pelaksana dan Semua bidang disembunyikan
+- Jadwal proyek → judul "Target terdekat", Lampu jalan tenaga surya 40%, 1 Okt–10 Des 2026 (data mulai baru, masuk 00-INVENTORY). Garis Hari ini tidak bisa digeser per instance (posisi dari komponen), dibiarkan ±92%; posisi tepat dihitung di kode
+- Komponen Sidebar internal: badge Proyek (Expanded) dan dot Proyek (Rail) role Admin disembunyikan; override di S-11 (6 frame) ikut disembunyikan
+- Tabel Proyek berjalan 1024: uang format pendek (Rp185 jt, Rp48 jt, Rp64 jt)
+- DESIGN.md 2.6 → 2.7
+- **Commit**: belum di-commit
+- **Verification**: export S-09 1440, 1024, 360 dan Jadwal proyek; jarak ke baris S-10 375 px
+
+### 2026-12-10 — Retouch S-10 anggaran
+- Tabel 1440/1024/hapus/form: Realisasi angka penuh (Rp301.400.000 dst.); tombol "Semua bidang" dan "Catat realisasi" disembunyikan
+- Draft A/B tabel pos; user pilih A. Komponen Tabel: Row Default/Hover Anggaran diberi chevron kanan dan menu disembunyikan; varian baru Row Terbuka (55941) dan Row Pos (55965, padding kiri space/3xl, menu tampil)
+- Bidang 2 dibuka dengan 5 Row Pos di S-10 1440, 1024, hapus/1440, form/1440; frame desktop ditinggikan (1024: 1204, 1440: 1192)
+- 360 dan form/360: chevron di tiap kartu bidang, Bidang 2 terbuka dengan daftar pos ringkas (surface-muted, menu …)
+- Data pos Bidang 2 masuk 00-INVENTORY; draft dihapus; baris S-10a ke bawah digeser 200 px
+- DESIGN.md 2.7 → 2.8; MAP.md baris Tabel
+- **Commit**: belum di-commit
+- **Verification**: export S-10 1440, 1024, form/1440, 360, varian komponen
+- Susulan: S-10b hapus/1440 membuka Bidang 4 (Pelatihan UMKM + pos non-proyek) agar cocok dengan dialog hapus; tinggi frame kembali 1024; data pos Bidang 4 masuk 00-INVENTORY. Dicek: export hapus/1440 dan form/360
+
+### 2026-12-10 — Retouch S-11 proyek admin
+- Komponen Tabel Jenis=Proyek (Header, Row Default, Row Hover): kolom baru Update terakhir (130); di S-09 1024/1440 kolom itu disembunyikan
+- S-11 1440/1024/sukses/form/progres/qr: isi Update terakhir per proyek (Lampu "26 Okt · 43 hari" merah); filter Lokasi disembunyikan; 1024 kolom Anggaran disembunyikan
+- S-11d sukses: Rabat beton fisik 40% dan update "8 Des (hari ini)" sesuai toast
+- 360 (4 frame): baris "Update terakhir …" per kartu, uang format pendek
+- Tambah proyek 1440/360: Anggaran baris penuh, baris Tanggal mulai | Target selesai, helper kosong disembunyikan
+- Update progres 1440/360: input Dana terpakai diganti blok baca-saja "Rp157,25 jt · 85%" + keterangan ubah di Anggaran (keputusan user: satu pemilik angka = S-10); kotak foto 360 jadi 88 agar tiga muat
+- Catatan teknis: mengikat variabel warna ke teks di dalam instance tidak berlaku di FigCraft 0.20 (warna kembali ke main); teks merah memakai hex token error-text #B42A20
+- DESIGN.md 2.8 → 2.9; MAP.md baris Tabel; 00-INVENTORY: tanggal update terakhir (Pelatihan UMKM 2 Des = data baru)
+- **Commit**: belum di-commit
+- **Verification**: export S-11 1440, 1024, sukses, form 1440/360, progres 1440/360, qr/1440, 360; S-09 1440 tetap tanpa kolom baru; jarak ke baris S-11a 260 px
+
+### 2026-12-10 — Retouch S-12 laporan warga
+- Detail 1440/360: keterangan TD-2612-0417 disamakan dengan S-06; ringkasan AI ditulis ulang (hanya tiket itu + data proyek, sumber disebut) karena versi lama mengklaim 3 laporan Rabat beton dari tiket proyek lain; baris Lokasi ditambah
+- Filter Pelapor disembunyikan (1440, kosong/1440); state kosong: tab 0, teks Desa Sukamaju, tombol "Lihat QR papan proyek"
+- 360 dan detail/360: empat tab (Semua, Ditinjau, Ditanggapi, Selesai), ikon sisa disembunyikan, lebar 322
+- DESIGN.md 2.9 → 3.0; 00-INVENTORY: teks ringkasan AI
+- **Commit**: belum di-commit
+- **Verification**: export detail 1440/360, 360, kosong/1440, segmented 360
+
+### 2026-12-10 — Retouch S-13 dasbor pengawas
+- Avatar desa di Peringkat: MJ / SM / SL (sebelumnya "AN" salah salin)
+- Sidebar internal Expanded Pengawas: badge Desa disembunyikan, badge Laporan 7 → 2 (sesuai Laporan terbuka); varian baru Size=Rail, Role=Pengawas (56797) dipasang di S-13/1024 yang sebelumnya memakai rail Admin
+- Bottom bar internal: varian baru Mode=Tertutup, Aktif=Wilayah (56940; tab Dasbor, Desa, Laporan, Alarm) dipasang di S-13/360 yang sebelumnya memakai bar admin. Properti Role tidak bisa ditambah lewat addVariant, jadi dipakai nilai Aktif
+- Komponen Peta kecamatan: angka Rp3,41 M dan label wilayah diganti judul "Peta skor desa" (h3) + keterangan "Kecamatan Mekarsari, 2026 · warna wilayah = skor transparansi" (360: tanpa keterangan warna)
+- Sempat salah: override teks berdasarkan nama layer "Keterangan" ikut mengubah sub-baris peringkat dan subjudul grafik; sudah dikembalikan dan dicek di export
+- DESIGN.md 3.0 → 3.1; MAP.md baris Sidebar internal, Bottom bar internal, Peta kecamatan
+- **Commit**: belum di-commit
+- **Verification**: export S-13 1440, 1024, 360 dan varian rail/bottom bar baru
+- Tinjauan layar S-01 s.d. S-13 selesai; berikutnya /vibe Step 3 second pass + 4B
+
+### 2026-12-10 — Page 02 Screens dirapikan
+- Semua frame disusun ulang: 26 baris urut S-01 → S-13, tiap state langsung di bawah layar induknya (S-03b, S-10b, S-11d, S-12b sebelumnya terlempar ke bawah halaman); label di x −900 sejajar baris
+- Kolom tetap per ukuran (360 x0, 768 x460, 1024 x1328, 1440 x2452, 1920 x3992); frame scroll S-01s di kanan 1920; jarak antar baris 200 px, y dibulatkan
+- Skrip: ~/.cache/terang-desa-builder/tidy02.py (bisa dijalankan ulang setelah frame berubah tinggi)
+- **Commit**: belum di-commit
+- **Verification**: cek otomatis tanpa tumpang tindih per kolom; export ringkas baris S-01–S-04 dan S-08–S-13

@@ -4,11 +4,11 @@ Written by the vibe skill so a later `/vibe` run can continue. Not a project doc
 
 | Field | Value |
 |---|---|
-| Stage | 5C.1 canvas file + inventory |
+| Stage | 5C.3 components gate |
 | Mode | code (local) |
 | Root | /home/aqilnxt/my-computer/01-projects/terang-desa |
 | Workflow | figcraft |
-| Canvas file | — (new, not created yet) |
+| Canvas file | docs/design/terang-desa.figcraft |
 | Platform | Web (responsive) |
 | Class | B |
 | Add-on | 99-LOMBA long-form |
@@ -23,6 +23,10 @@ Written by the vibe skill so a later `/vibe` run can continue. Not a project doc
 ## Gates
 - 2026-12-06 Step 3 first pass settled (multi-desa portal, pengawas read-only dashboard, laporan anonim + kontak opsional)
 - 2026-12-06 Step 4A written
+- 2026-12-06 Inventory gate passed (internal pages 3 sizes)
+- 2026-12-06 References gate passed (R-01 only); 1 version chosen
+- 2026-12-06 Versions gate passed (V1 Hangat, continue)
+- 2026-12-06 Component list approved (31, build all)
 
 ## Files written
 - AGENTS.md (created)
@@ -42,3 +46,8 @@ Written by the vibe skill so a later `/vibe` run can continue. Not a project doc
 - docs/design/MAP.md (created)
 - progress.md (created)
 - .agent/vibe-state.md (created)
+- docs/design/terang-desa.figcraft (created)
+- docs/design/00-INVENTORY.md (created)
+- docs/design/REFERENCES.md (created)
+- docs/design/references/R-01-dashboard-oranye.webp (created)
+- docs/design/versions/V1-hangat.md (created)

@@ -9,8 +9,8 @@
 | Field | Value |
 |---|---|
 | Status | Draft |
-| Version | 0.1 |
-| Updated | 2026-12-06 |
+| Version | 0.3 |
+| Updated | 2026-12-09 |
 | Derived from | PROMPT-AWAL 1.0, guidebook lomba (Rulebook Web App Techcomfest 2027, General Rulebook Techcomfest 2027) |
 
 ### Change Log
@@ -18,6 +18,8 @@
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-06 | Initial draft (pass 1: §1–§4 dari guidebook; §5–§8 menunggu PRD/TDD) |
+| 0.2 | 2026-12-09 | Tambah Q-LOMBA-6 (aset pihak ketiga: foto, ikon, font) atas persetujuan user |
+| 0.3 | 2026-12-09 | §3 Assets: kutipan §G.4 dibetulkan sesuai rulebook (tanpa "sendiri"); Q-LOMBA-6 ditulis ulang, Blocking → No karena teks aturan tidak mewajibkan aset buatan sendiri |
 
 <!-- AI: Pass 2 (Step 4B): isi kolom Proof §2 dan §5–§8 dari PRD/TDD. Hapus komentar ini setelahnya. -->
 
@@ -65,7 +67,7 @@ Final: juara 1–3 dari akumulasi nilai juri plus penilaian Best Presentation, B
 | AI usage | Boleh, dengan syarat: tetap bertanggung jawab atas keamanan data pengguna; memahami dan mampu menjelaskan bagian yang dibantu AI; mampu menunjukkan dan mempertanggungjawabkan kode sumber saat verifikasi | Rulebook Web App §G.6 |
 | Allowed / forbidden tech | Framework apa pun boleh (mis. React, Laravel, Tailwind). Dilarang website builder seperti Wix atau WordPress | Rulebook Web App §G.3 |
 | Template | Dilarang menggunakan template | Rulebook Web App §G.5 |
-| Assets | Icon, logo, font, dan aset lain disediakan sendiri oleh peserta | Rulebook Web App §G.4 |
+| Assets | "Icon, logo, font, dan aset lainnya disediakan oleh masing-masing peserta." (kutipan persis; tidak ada kata "sendiri" atau "buatan sendiri") | Rulebook Web App §G.4 |
 | Pre-existing code | Karya orisinal, belum pernah dipublikasikan, dan belum pernah diikutsertakan dalam lomba sejenis | Rulebook Web App §G.1 |
 | Team size | Maksimal 3 orang dari sekolah/instansi yang sama; satu peserta hanya satu bidang lomba | Rulebook Web App §E.2–E.3 |
 | Content | Dilarang mengandung unsur SARA, pornografi, promosi; dilarang melanggar hukum Indonesia | Rulebook Web App §G.5 |
@@ -121,3 +123,4 @@ Rujuk PRD §6 (Demo Script) dan TDD §8–§9 (Mocked, Demo Readiness).
 | Q-LOMBA-3 | Durasi dan format presentasi final? Menunggu Rulebook Tahap Final / technical meeting. | No | Open | — |
 | Q-LOMBA-4 | Apakah library UI/komponen open-source (bukan template halaman) dihitung "template"? Guidebook tidak mendefinisikan. | Yes | Open | — |
 | Q-LOMBA-5 | Jadwal finalis tidak konsisten: konfirmasi 2–9 Jan (Rulebook Web App) vs registrasi ulang 9–16 Jan (General Rulebook). | No | Open | — |
+| Q-LOMBA-6 | Rulebook §G.4: "Icon, logo, font, dan aset lainnya disediakan oleh masing-masing peserta." Apakah artinya panitia tidak menyediakan aset (peserta boleh memakai aset berlisensi bebas: foto Unsplash, ikon Lucide ISC, font Inter OFL), atau semua aset wajib buatan sendiri? Rulebook tidak mengatur hak cipta/lisensi; General Rulebook tidak menyebut aset. Logo Terang Desa dibuat sendiri. Jalur konfirmasi: narahubung Rulebook §K. | No | Open | — |

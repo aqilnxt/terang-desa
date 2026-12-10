@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="Terang Desa"><title>Terang Desa — Matahari terbit di balik atap rumah: desa yang terang</title><g>
+  <circle cx="32" cy="34" r="14" fill="#F97D37"/>
+  <g stroke="#F97D37" stroke-width="4" stroke-linecap="round">
+    <line x1="32" y1="6" x2="32" y2="12"/><line x1="12.2" y1="14.2" x2="16.4" y2="18.4"/><line x1="51.8" y1="14.2" x2="47.6" y2="18.4"/>
+    <line x1="4" y1="34" x2="10" y2="34"/><line x1="54" y1="34" x2="60" y2="34"/>
+  </g>
+  <path d="M8 58 L32 36 L56 58 Z" fill="#2B2E33"/>
+  <rect x="27" y="47" width="10" height="11" rx="1.5" fill="#F97D37"/></g><text x="80" y="31" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1A1C1F" letter-spacing="-0.4">Terang Desa</text><text x="80" y="50" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#5E636D">Transparansi dana desa</text>
+</svg>
