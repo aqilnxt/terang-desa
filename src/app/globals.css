@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* Token dari docs/DESIGN.md (V1 Hangat). Ubah DESIGN.md dulu, baru file ini. */
+
+:root {
+  /* ukuran teks yang berubah per layar: mobile (<768) → tablet (768) → desktop (≥1024) */
+  --fs-hero: 38px;
+  --lh-hero: 44px;
+  --fs-page-title: 32px;
+  --lh-page-title: 40px;
+  --fs-display: 28px;
+  --lh-display: 36px;
+  --fs-h1: 20px;
+  --fs-kpi: 24px;
+  --lh-kpi: 32px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --fs-hero: 52px;
+    --lh-hero: 60px;
+    --fs-page-title: 44px;
+    --lh-page-title: 52px;
+    --fs-display: 32px;
+    --lh-display: 40px;
+    --fs-h1: 22px;
+    --fs-kpi: 28px;
+    --lh-kpi: 36px;
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    --fs-hero: 68px;
+    --lh-hero: 80px;
+    --fs-page-title: 52px;
+    --lh-page-title: 60px;
+  }
+}
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* breakpoints kanvas: 360 (default), 768, 1024, 1440, 1920 */
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-2xl: 1920px;
+
+  /* warna semantic */
+  --color-primary: #2b2e33;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #1a1c1f;
+  --color-primary-active: #111214;
+  --color-primary-disabled: #d3d6dc;
+  --color-primary-subtle: #f1f2f4;
+  --color-secondary: #f97d37;
+  --color-on-secondary: #1a1c1f;
+  --color-secondary-hover: #ff9e5e;
+  --color-secondary-subtle: #fff5ee;
+  --color-secondary-text: #1a1c1f;
+  --color-chart-track: #ffe6d4;
+  --color-accent-strong: #fff5ee;
+  --color-on-accent-strong: #1a1c1f;
+  --color-background: #f1f2f4;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #f6f7f9;
+  --color-text-primary: #1a1c1f;
+  --color-text-secondary: #5e636d;
+  --color-text-disabled: #9ea3ac;
+  --color-border: #e6e8ec;
+  --color-border-strong: #8e939c;
+  --color-focus-ring: #1a1c1f;
+  --color-success: #34d27b;
+  --color-on-success: #1a1c1f;
+  --color-success-subtle: #e9f7ef;
+  --color-success-text: #1a1c1f;
+  --color-warning: #8a5a00;
+  --color-on-warning: #ffffff;
+  --color-warning-subtle: #fff4d6;
+  --color-error: #ff5c5c;
+  --color-on-error: #1a1c1f;
+  --color-error-hover: #ff7a70;
+  --color-error-active: #ff4747;
+  --color-error-subtle: #fdecea;
+  --color-error-text: #1a1c1f;
+  --color-info: #1f5fc7;
+  --color-info-subtle: #eaf1fd;
+  --color-shadow-soft: rgba(26, 28, 31, 0.08);
+  --color-shadow-strong: rgba(26, 28, 31, 0.12);
+
+  /* radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* spacing: skala angka bawaan Tailwind = token DESIGN.md (1=4px xs, 2=8 sm, 3=12 md, 4=16 lg, 6=24 xl, 8=32 2xl, 12=48 3xl, 16=64 4xl).
+     Jangan beri nama xs–4xl di sini: bentrok dengan max-w-xl dan kawan-kawan. */
+  --spacing-section-sm: 40px;
+  --spacing-section-md: 56px;
+  --spacing-section-lg: 72px;
+  --spacing-section-xl: 120px;
+  --spacing-sidebar: 248px;
+  --container-content: 1280px;
+
+  /* bayangan: hanya untuk yang melayang */
+  --shadow-sm: 0 8px 24px var(--color-shadow-soft);
+  --shadow-lg: 0 16px 48px var(--color-shadow-strong);
+
+  /* tipografi tetap */
+  --text-h2: 18px;
+  --text-h2--line-height: 26px;
+  --text-h2--font-weight: 600;
+  --text-h3: 16px;
+  --text-h3--line-height: 24px;
+  --text-h3--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+}
+
+@theme inline {
+  /* tipografi responsif (nilai dari :root di atas) */
+  --text-hero: var(--fs-hero);
+  --text-hero--line-height: var(--lh-hero);
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 700;
+  --text-page-title: var(--fs-page-title);
+  --text-page-title--line-height: var(--lh-page-title);
+  --text-page-title--letter-spacing: -0.02em;
+  --text-page-title--font-weight: 700;
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-display);
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+  --text-h1: var(--fs-h1);
+  --text-h1--line-height: 28px;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h1--font-weight: 600;
+  --text-kpi: var(--fs-kpi);
+  --text-kpi--line-height: var(--lh-kpi);
+  --text-kpi--letter-spacing: -0.02em;
+  --text-kpi--font-weight: 700;
+}
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* angka rupiah dan persen selalu tabular (Rules to Never Break) */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}

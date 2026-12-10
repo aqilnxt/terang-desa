@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.0 |
+| Version | 1.2 |
 | Updated | 2026-12-10 |
 | Derived from | SRS 1.0, PROMPT-AWAL 1.0 |
 
@@ -20,6 +20,8 @@
 | 0.1 | 2026-12-10 | Initial draft |
 | 0.2 | 2026-12-10 | ADR-11: Supabase lokal selama pengembangan, project cloud dibuat saat menjelang submit; §9.1, §9.3, §9.4 disesuaikan |
 | 1.0 | 2026-12-10 | Approved by user |
+| 1.1 | 2026-12-10 | Q-TDD-1 Closed: npm; §9.3 perintah diisi |
+| 1.2 | 2026-12-10 | §4 disesuaikan dengan migrasi: tabel serapan_bulanan, kolom snapshot nama (jejak, progres, laporan), lokasi desa, sumber dana; §9 akun seed lewat script + `SEED_PASSWORD`, port lokal 553xx, `npm run db:reset` |
 
 ---
 
@@ -187,18 +189,19 @@ erDiagram
 | Table | Kolom utama | Constraints |
 |---|---|---|
 | `wilayah` | `id` uuid, `nama` text, `kabupaten` text | PK `id` |
-| `desa` | `id` uuid, `wilayah_id` uuid, `nama` text, `slug` text, `inisial` text | `slug` unique; FK wilayah |
+| `desa` | `id` uuid, `wilayah_id` uuid, `nama` text, `slug` text, `inisial` text, `lat`, `lng` | `slug` unique; FK wilayah |
 | `pengguna` | `id` uuid (= auth.users.id), `nama`, `jabatan`, `peran` enum(`admin_desa`,`pengawas`), `desa_id` uuid null, `wilayah_id` uuid null, `gagal_masuk` int default 0, `terkunci_sampai` timestamptz null | check: admin → desa_id not null; pengawas → wilayah_id not null |
 | `apbdes` | `id`, `desa_id`, `tahun` int, `pendapatan` bigint | unique (`desa_id`,`tahun`) |
 | `bidang` | `id` smallint 1–5, `nama` text | seed tetap 5 baris |
 | `pos_anggaran` | `id`, `apbdes_id`, `bidang_id`, `nama`, `keterangan`, `anggaran` bigint, `realisasi` bigint | check `0 ≤ realisasi ≤ anggaran` |
-| `proyek` | `id`, `desa_id`, `pos_id` uuid unique, `nama`, `lokasi`, `lat` numeric null, `lng` numeric null, `tanggal_mulai` date, `target_selesai` date, `pelaksana`, `kode_papan` text, `progres` int, `update_terakhir` timestamptz | unique (`desa_id`,`kode_papan`); check `progres` 0–100, `target_selesai ≥ tanggal_mulai` |
-| `progres` | `id`, `proyek_id`, `progres` int, `catatan` text, `dibuat_oleh` uuid, `dibuat_pada` timestamptz | check 0–100 |
+| `proyek` | `id`, `desa_id`, `pos_id` uuid unique, `nama`, `lokasi`, `lat` numeric null, `lng` numeric null, `tanggal_mulai` date, `target_selesai` date, `pelaksana`, `kode_papan` text, `sumber_dana` text, `progres` int, `update_terakhir` timestamptz | unique (`desa_id`,`kode_papan`); check `progres` 0–100, `target_selesai ≥ tanggal_mulai` |
+| `progres` | `id`, `proyek_id`, `progres` int, `catatan` text, `dibuat_oleh` uuid null, `oleh_nama` text, `dibuat_pada` timestamptz | check 0–100; insert memperbarui `proyek.progres` dan `update_terakhir` (trigger) |
 | `foto` | `id`, `progres_id` null, `laporan_id` null, `path` text, `mime` text, `ukuran` int | check tepat satu pemilik; `ukuran ≤ 5242880` |
-| `laporan` | `id`, `tiket` text, `desa_id`, `proyek_id` null, `kategori` enum, `keterangan` text, `lat`, `lng`, `nama` null, `whatsapp` null, `status` enum(`diterima`,`ditinjau`,`ditanggapi`,`selesai`), `diterima_pada`, `ditinjau_pada`, `ditanggapi_pada`, `selesai_pada`, `balasan` text null, `dibalas_oleh` uuid null, `ringkasan_ai` text null | `tiket` unique |
+| `laporan` | `id`, `tiket` text, `desa_id`, `proyek_id` null, `kategori` enum, `keterangan` text, `lat`, `lng`, `lokasi_label`, `nama` null, `whatsapp` null, `status` enum(`diterima`,`ditinjau`,`ditanggapi`,`selesai`), `diterima_pada`, `ditinjau_pada`, `ditanggapi_pada`, `selesai_pada`, `balasan` text null, `dibalas_oleh` uuid null, `dibalas_nama` text null, `ringkasan_ai` text null | `tiket` unique |
 | `nomor_tiket` | `periode` text (YYMM), `terakhir` int | PK `periode`; dipakai fungsi `ambil_nomor_tiket()` |
-| `jejak` | `id`, `desa_id`, `waktu`, `pelaku_id`, `aksi` text, `jenis` enum(`anggaran`,`proyek`,`laporan`), `objek_id`, `objek_nama`, `nilai_lama` text, `nilai_baru` text, `satuan` enum(`rupiah`,`persen`,`status`,`teks`) | tanpa policy update/delete (RULE-09) |
+| `jejak` | `id`, `desa_id`, `waktu`, `pelaku_id` null, `pelaku_nama`, `pelaku_jabatan`, `aksi` text, `jenis` enum(`anggaran`,`proyek`,`laporan`), `objek_tipe`, `objek_id`, `objek_nama`, `nilai_lama` text, `nilai_baru` text, `satuan` enum(`rupiah`,`persen`,`status`,`teks`) | tanpa policy update/delete (RULE-09) |
 | `batas_laporan` | `ip_hash` text, `waktu` timestamptz | index (`ip_hash`,`waktu`) |
+| `serapan_bulanan` | `desa_id`, `bulan` date, `realisasi` bigint | PK (`desa_id`,`bulan`); data seed untuk grafik dasbor (§8) |
 
 - **Views:** `v_proyek_status` (dana terpakai, alarm + alasan per RULE-01, keterlambatan), `v_desa_skor` (tiga komponen + skor + tingkat per RULE-02), `v_desa_ringkasan` (belanja, realisasi, serapan, sisa, rata-rata progres).
 - **Relations:** proyek 1–1 pos_anggaran (dana terpakai = realisasi pos, RULE-07); laporan opsional ke proyek.
@@ -268,22 +271,24 @@ erDiagram
 | `IP_HASH_SALT` | Yes | Garam hash IP batas laporan (ADR-08) |
 | `ANTHROPIC_API_KEY` | Yes | Claude API untuk ringkasan AI (F-18) |
 | `ANTHROPIC_MODEL` | No | Model ringkasan AI, default `claude-opus-5-5` |
+| `SEED_PASSWORD` | Yes | Kata sandi akun seed untuk `scripts/seed-akun.mjs`; lokal dan saat isi cloud, tidak pernah di repo |
 
 ### 9.3 Run & Seed
 
-Perintah persis ditetapkan saat scaffold (package manager belum dipilih, Q-TDD-1) lalu disalin ke AGENTS.md §1 Commands. Urutannya:
+Package manager npm (Q-TDD-1). Perintah sama dengan AGENTS.md §1 Commands:
 
 ```bash
-# 1. install dependency
-# 2. supabase start, lalu supabase db reset  (Supabase lokal: migrations + seed)
-# 3. jalankan dev server
+npm install
+supabase start      # Supabase lokal, port 553xx (54321 dipakai project lain)
+npm run db:reset    # migrations + seed + akun (scripts/seed-akun.mjs)
+npm run dev
 ```
 
-- **Seed data:** 1 wilayah (Kecamatan Mekarsari), 3 desa (Mekarjaya 88, Sukamaju 72, Sidoluhur 54), APBDes 2026, pos Bidang 2 dan 4 Sukamaju, 5 proyek Sukamaju dengan riwayat progres dan foto, 3 laporan (TD-2612-0417, TD-2611-0389, TD-2611-0352), jejak contoh, akun: 3 admin desa + 1 pengawas (kata sandi di `.env.local`, tidak di repo). Dipakai di semua langkah Demo Script PRD §6.
+- **Seed data:** 1 wilayah (Kecamatan Mekarsari), 3 desa (Mekarjaya 88, Sukamaju 72, Sidoluhur 54), APBDes 2026, pos Bidang 2 dan 4 Sukamaju, 5 proyek Sukamaju dengan riwayat progres dan foto, 3 laporan (TD-2612-0417, TD-2611-0389, TD-2611-0352), jejak contoh, akun: 3 admin desa + 1 pengawas `*@terangdesa.test` dibuat `scripts/seed-akun.mjs` (kata sandi `SEED_PASSWORD` di `.env.local`, tidak di repo); foto seed dari `supabase/seed-foto/` diunggah ke bucket saat `supabase start`/reset, kreditnya di `supabase/seed-foto/KREDIT.md`. Dipakai di semua langkah Demo Script PRD §6.
 
 ### 9.4 Pre-Demo Checklist
 
-- [ ] Project Supabase cloud dibuat, `supabase link`, lalu `supabase db push --remote --include-seed` (coba `--dry-run` dulu)
+- [ ] Project Supabase cloud dibuat, `supabase link`, lalu `supabase db push --include-seed` dengan `--linked` (CLI v2) atau `--remote` (CLI v3), coba `--dry-run` dulu; jalankan `npm run db:akun` dengan env cloud; unggah foto seed (`supabase seed buckets --linked`)
 - [ ] Akun admin dan pengawas dibuat di project cloud; foto seed diunggah ke Storage cloud
 - [ ] Env Vercel diisi nilai project cloud (bukan nilai lokal); `NEXT_PUBLIC_SITE_URL` = URL demo
 - [ ] Demo env deployed and reachable
@@ -305,5 +310,5 @@ Perintah persis ditetapkan saat scaffold (package manager belum dipilih, Q-TDD-1
 
 | ID | Question | Blocking | Status | Answer |
 |---|---|---|---|---|
-| Q-TDD-1 | Package manager yang dipakai (npm, pnpm, bun)? Diputuskan saat scaffold | No | Open | — |
+| Q-TDD-1 | Package manager yang dipakai (npm, pnpm, bun)? Diputuskan saat scaffold | No | Closed | npm (keputusan user 2026-12-10) |
 | Q-TDD-2 | Nama domain / URL demo di Vercel? | No | Open | — |

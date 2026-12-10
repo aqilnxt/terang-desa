@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Semua docs Approved 1.0; berikutnya scaffold Next.js + Supabase lokal
+- **Active task**: Langkah 1–5 fondasi selesai (branch chore/scaffold); berikutnya langkah 6 SCR-01 Beranda
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -21,15 +21,15 @@
 | DESIGN | Approved | 3.3 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.0 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
-| 03-SRS | Approved | 1.0 | PRD 1.0, DESIGN 3.3 | 0 |
-| 04-TDD | Approved | 1.0 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
+| 03-SRS | Approved | 1.1 | PRD 1.0, DESIGN 3.3 | 0 |
+| 04-TDD | Approved | 1.2 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.0 | SRS 1.0, TDD 1.0 | 0 |
 | 05-UI-UX | Approved | 1.0 | PRD 1.0, SRS 1.0, API-SPEC 1.0, DESIGN 3.3 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
 
-- Scaffold Next.js + Supabase, isi AGENTS.md §1 Commands (Q-TDD-1 package manager)
+- Langkah 6–11 layar publik (SCR-01 s.d. SCR-06)
 
 ### Blockers
 
@@ -896,3 +896,23 @@
 - 01-BRD, 02-PRD, 03-SRS, 04-TDD, 06-API-SPEC, 05-UI-UX, 99-LOMBA → Approved 1.0 (tanpa Blocking Q terbuka); Derived from diselaraskan ke versi 1.0
 - **Commit**: `docs: approve all docs`
 - **Verification**: cek Blocking Q = 0 di semua doc
+
+### 2026-12-10 — Langkah 1: scaffold Next.js (ref: Q-TDD-1)
+- Package manager npm (jawab Q-TDD-1). create-next-app 16.5.1 (TypeScript, Tailwind 4, ESLint, App Router, src/, alias @/*) di folder sementara lalu dipindah ke repo; README, AGENTS.md, CLAUDE.md milik project tidak ditimpa
+- Boilerplate dibuang: logo/aset Next & Vercel di public/, favicon bawaan, font Geist, isi halaman contoh; layout lang="id" + metadata Terang Desa; halaman / placeholder sampai SCR-01
+- Dependency: next 16.5.1, react 19.3.1, react-dom 19.3.1; dev: tailwindcss 4.3.3, @tailwindcss/turbopack, eslint 10, eslint-config-next, typescript 5, @types/*
+- TDD 1.0 → 1.1 (Q-TDD-1 Closed, §9.3 perintah npm); script typecheck = `next typegen && tsc --noEmit`; AGENTS.md §1 Commands diisi; .gitignore ditambah baris Next.js + Supabase lokal (aturan .env milik project tetap)
+- **Commit**: belum
+- **Verification**: npm run lint ✓, npm run typecheck ✓, npm run build ✓ (route / dan /_not-found statis)
+
+### 2026-12-10 — Langkah 2–5: fondasi (token, Supabase lokal, seed, komponen dasar)
+- Langkah 2: token DESIGN.md → `src/app/globals.css` (@theme: warna, radius, bayangan, breakpoint 768/1024/1440/1920, tipografi responsif hero/page-title/display/h1/kpi, utilitas `tnum`); font Inter (next/font), ikon `lucide-react`, favicon = logo ikon
+- Langkah 3: `supabase init`; port lokal 553xx (54321 dipakai project lynko-mobile); signup dimatikan, sandi min 8; bucket foto-progres (publik) & foto-laporan (privat) 5 MiB JPG/PNG; migrasi `20261210000000_skema_awal.sql`: 14 tabel, view v_proyek_status (RULE-01), v_desa_ringkasan, v_desa_skor (RULE-02), nomor tiket (RULE-03), status hanya maju (RULE-04), trigger jejak (RULE-08/09), RLS per desa/wilayah (RULE-10–12)
+- Langkah 4: `supabase/seed.sql` 3 desa (tanggal relatif, ADR-06), 12 foto progres + 2 foto laporan di `supabase/seed-foto/` (kredit di KREDIT.md), `scripts/seed-akun.mjs` (4 akun `*@terangdesa.test`, sandi dari `SEED_PASSWORD`), `npm run db:reset`
+- Langkah 5: `src/lib` (format rupiah/tanggal, cx), `src/server/repositories/supabase.ts` (klien sesi, publik, layanan), komponen `ui/` (Button/ButtonLink, Field, Input+Password, Textarea, Select, ChipStatus, Feedback, SkorRing, ProgressGanda, Logo), `publik/` HeaderPublik + FooterPublik, `internal/` ShellInternal (sidebar expanded/rail, top bar, bottom bar); halaman / sementara jadi pratinjau komponen
+- Dokumen: SRS 1.0 → 1.1 (RULE-02 kelengkapan diperjelas), TDD 1.1 → 1.2 (skema sesuai migrasi, SEED_PASSWORD, port lokal, perintah CLI v2), AGENTS.md Commands DB, .env.example + SEED_PASSWORD
+- Dependency: lucide-react (ikon set DESIGN.md), @supabase/supabase-js + @supabase/ssr (klien Supabase TDD §3), server-only (cegah klien service role terbundel ke browser)
+- Ditemukan & diperbaiki: token spacing bernama xs–4xl bentrok dengan `max-w-*` Tailwind (teks footer selebar 24 px) → dihapus, pakai skala angka
+- **Commit**: belum
+- **Verification**: view menghasilkan skor 88/72/54, serapan 71/64/49%, alarm 0/2/3, rata progres 68/50/31 sesuai 00-INVENTORY; tes sesi admin: ubah pos sendiri ✓ + jejak tercatat, ubah pos desa lain 0 baris, hapus jejak 0 baris, anon baca laporan 0 baris, status mundur ditolak INVALID_TRANSITION; pratinjau di browser 1440 & 360 tanpa scroll horizontal; lint ✓ typecheck ✓ build (lihat di bawah)
+- Belum dicek: ShellInternal di browser (dipakai mulai langkah 12)

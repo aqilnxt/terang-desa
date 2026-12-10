@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.0 |
+| Version | 1.1 |
 | Updated | 2026-12-10 |
 | Derived from | PRD 1.0, DESIGN 3.3 |
 
@@ -19,6 +19,7 @@
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft |
 | 1.0 | 2026-12-10 | Approved by user |
+| 1.1 | 2026-12-10 | RULE-02 diperjelas: kelengkapan dihitung dari proyek + pos non-proyek; isian wajib ditambah pelaksana (proyek) dan keterangan (pos) |
 
 ---
 
@@ -421,7 +422,7 @@
 | ID | Rule | Used by |
 |---|---|---|
 | RULE-01 | Proyek ber-**alarm** bila progres fisik < 100 dan minimal satu benar: (a) dana terpakai − progres fisik > 30 poin; (b) hari ini > target selesai; (c) hari ini − update terakhir > 30 hari. Proyek selesai (fisik 100) tidak pernah alarm | FR-01, FR-04, FR-12, FR-15, FR-20 |
-| RULE-02 | **Skor transparansi** desa = rata-rata tiga komponen, dibulatkan ke bawah: Kelengkapan data = % proyek dan pos yang isiannya lengkap (proyek: titik lokasi, anggaran, tanggal mulai, target, ≥ 1 foto; pos: anggaran dan realisasi tercatat); Kebaruan update = % proyek tahun berjalan yang di-update dalam 30 hari terakhir; Tindak lanjut laporan = % laporan berstatus Ditanggapi atau Selesai (tanpa laporan = 100). Tiap komponen dibulatkan ke bawah. Tingkat: Tinggi ≥ 80, Sedang 60–79, Rendah < 60 | FR-01, FR-19, FR-23 |
+| RULE-02 | **Skor transparansi** desa = rata-rata tiga komponen, dibulatkan ke bawah: Kelengkapan data = % proyek dan pos non-proyek yang isiannya lengkap (proyek: titik lokasi, anggaran, tanggal mulai, target, pelaksana, ≥ 1 foto progres; pos non-proyek: anggaran, realisasi, keterangan; pos milik proyek dinilai lewat proyeknya); Kebaruan update = % proyek tahun berjalan yang di-update dalam 30 hari terakhir; Tindak lanjut laporan = % laporan berstatus Ditanggapi atau Selesai (tanpa laporan = 100). Tiap komponen dibulatkan ke bawah. Tingkat: Tinggi ≥ 80, Sedang 60–79, Rendah < 60 | FR-01, FR-19, FR-23 |
 | RULE-03 | **Nomor tiket** = `TD-YYMM-NNNN`: YY dua digit tahun, MM bulan kirim (Asia/Jakarta), NNNN urutan 4 digit yang reset tiap bulan, unik di seluruh sistem | FR-06, FR-08 |
 | RULE-04 | **Status laporan** hanya maju: Diterima → Ditinjau → Ditanggapi → Selesai (boleh melompat maju, tidak boleh mundur); tiap langkah menyimpan tanggalnya | FR-06, FR-08, FR-18 |
 | RULE-05 | **Kunci akun**: 5 gagal masuk berturut-turut → akun terkunci 15 menit; masuk berhasil mereset hitungan | FR-09, FR-10 |
