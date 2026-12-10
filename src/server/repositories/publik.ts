@@ -334,3 +334,14 @@ export async function ambilLaporanProyek(proyekId: string): Promise<BarisLaporan
     bernama: r.bernama,
   }));
 }
+
+export type BarisDesaRingkas = { id: string; slug: string; nama: string; lat: number | null; lng: number | null };
+
+/** Desa dasar untuk form lapor. */
+export async function ambilDesaRingkas(slug: string): Promise<BarisDesaRingkas | null> {
+  const { data, error } = await supabasePublik().from("desa").select("id, slug, nama, lat, lng").eq("slug", slug).maybeSingle();
+  if (error) {
+    throw error;
+  }
+  return data ? { ...data, lat: data.lat === null ? null : Number(data.lat), lng: data.lng === null ? null : Number(data.lng) } : null;
+}

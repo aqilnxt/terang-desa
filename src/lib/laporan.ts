@@ -1,0 +1,70 @@
+// Aturan isian laporan warga (FR-06, SRS 1.2). Dipakai form (UX) dan server (penentu).
+
+export const KATEGORI = {
+  pekerjaan_mangkrak: "Pekerjaan mangkrak",
+  barang_tidak_sesuai: "Barang tidak sesuai",
+  lainnya: "Lainnya",
+} as const;
+export type Kategori = keyof typeof KATEGORI;
+
+export const MIN_KETERANGAN = 20;
+export const MAKS_KETERANGAN = 1000;
+export const MAKS_FOTO = 3;
+export const MAKS_UKURAN_FOTO = 5 * 1024 * 1024;
+export const TIPE_FOTO = ["image/jpeg", "image/png"];
+
+export type IsianLaporan = {
+  kategori: string;
+  keterangan: string;
+  lat: number | null;
+  lng: number | null;
+  nama: string;
+  whatsapp: string;
+  foto: { type: string; size: number }[];
+};
+
+/** Nomor seluler Indonesia: diawali 08 atau 628, 10–15 digit (spasi dan tanda hubung diabaikan). */
+export function waValid(nomor: string): boolean {
+  return /^(08|628)\d+$/.test(nomor) && nomor.length >= 10 && nomor.length <= 15;
+}
+
+export function rapikanWa(nomor: string): string {
+  return nomor.replace(/[\s-]/g, "");
+}
+
+/** Semua isian yang salah sekaligus (FR-06 Behavior 1). Teks error dari UI-UX §5.1. */
+export function validasiLaporan(x: IsianLaporan): Record<string, string> {
+  const e: Record<string, string> = {};
+  if (!(x.kategori in KATEGORI)) {
+    e.kategori = "Pilih kategori laporan";
+  }
+  const ket = x.keterangan.trim();
+  if (ket.length < MIN_KETERANGAN) {
+    e.keterangan = `Keterangan minimal ${MIN_KETERANGAN} karakter`;
+  } else if (ket.length > MAKS_KETERANGAN) {
+    e.keterangan = `Keterangan maksimal ${MAKS_KETERANGAN} karakter`;
+  }
+  if (x.lat === null || x.lng === null || Math.abs(x.lat) > 90 || Math.abs(x.lng) > 180) {
+    e.lokasi = "Tandai titik lokasi di peta";
+  }
+  const nama = x.nama.trim();
+  if (nama && (nama.length < 2 || nama.length > 80)) {
+    e.nama = "Nama 2–80 karakter";
+  }
+  const wa = rapikanWa(x.whatsapp);
+  if (wa && !waValid(wa)) {
+    e.whatsapp = "Nomor WhatsApp belum benar, contoh 0812 3456 7890";
+  }
+  if (x.foto.length > MAKS_FOTO) {
+    e.foto = `Maksimal ${MAKS_FOTO} foto`;
+  } else {
+    const salahTipe = x.foto.find((f) => !TIPE_FOTO.includes(f.type));
+    const besar = x.foto.find((f) => f.size > MAKS_UKURAN_FOTO);
+    if (salahTipe) {
+      e.foto = "Foto harus berformat JPG atau PNG";
+    } else if (besar) {
+      e.foto = `Ukuran foto ${(besar.size / 1024 / 1024).toFixed(1).replace(".", ",")} MB melebihi batas 5 MB`;
+    }
+  }
+  return e;
+}

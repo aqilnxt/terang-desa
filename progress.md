@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 9 SCR-04 Detail proyek selesai (branch feat/beranda); berikutnya langkah 10 SCR-05 lapor + batas laporan
+- **Active task**: Langkah 10 SCR-05 Lapor selesai (branch feat/beranda); berikutnya langkah 11 SCR-06 lacak tiket
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -21,7 +21,7 @@
 | DESIGN | Approved | 3.3 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.0 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
-| 03-SRS | Approved | 1.1 | PRD 1.0, DESIGN 3.3 | 0 |
+| 03-SRS | Approved | 1.2 | PRD 1.0, DESIGN 3.3 | 0 |
 | 04-TDD | Approved | 1.3 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.0 | SRS 1.0, TDD 1.0 | 0 |
 | 05-UI-UX | Approved | 1.0 | PRD 1.0, SRS 1.0, API-SPEC 1.0, DESIGN 3.3 | 0 |
@@ -29,7 +29,9 @@
 
 ### Unfinished
 
-- Langkah 10–11 layar publik (SCR-05, SCR-06)
+- Langkah 11 layar publik SCR-06
+- Q-SRS-1 bagian update progres (jumlah foto, panjang catatan) masih Open; dibutuhkan di langkah 15
+- TDD belum mencatat kompres foto di browser untuk batas body Vercel ~4,5 MB (usulan ADR, perlu persetujuan)
 - 06-API-SPEC dan 05-UI-UX: Derived from TDD 1.0 / SRS 1.0, sekarang TDD 1.3 dan SRS 1.1 (stale, belum dicek isinya)
 
 ### Blockers
@@ -59,6 +61,8 @@
 | DEC-15 | 2026-12-10 | Format pendek miliar dibulatkan biasa (Rp1.318.000.000 → Rp1,32 M) | Keputusan user, sesuai UI-UX §3 | KI-1 |
 | DEC-16 | 2026-12-10 | Strip skor SCR-02: Tindak lanjut laporan tanpa keterangan "x dari y" | Keputusan user; jumlah laporan tidak terbaca publik (RLS), tanpa ubah skema | FR-23 |
 | DEC-17 | 2026-12-10 | View `v_laporan_publik` (tanpa data pribadi) untuk laporan di halaman publik | Persetujuan user; API-04 butuh laporan publik, ADR-02 minta lewat view | TDD 1.3 §4 |
+| DEC-18 | 2026-12-10 | Laporan warga: maks 3 foto, keterangan maks 1000 karakter | Keputusan user (Q-SRS-1 bagian laporan) | SRS 1.2 FR-06 |
+| DEC-19 | 2026-12-10 | Teks SCR-05 mengikuti RULE-10: WhatsApp tidak dipakai mengirim pesan; janji "paling lambat 3 hari kerja" dibuang | Keputusan user; kanvas menjanjikan hal yang tidak dilakukan sistem | RULE-10, S-05 |
 
 ---
 
@@ -970,3 +974,17 @@
 - MAP.md: Code path Judul proyek, Panel alarm, Slider sebelum-sesudah, Jadwal proyek, Timeline item, Laporan proyek
 - **Commit**: `feat: add project detail page`
 - **Verification**: API-04 Rabat beton dana 85, fisik 25, lewat 8 hari, selisih 60 (FR-04 AC); id salah / bukan UUID → 404 dan halaman tidak ditemukan; anon bisa baca v_laporan_publik, tabel laporan tetap kosong untuk anon; Firefox: 5 lebar tanpa scroll horizontal, slider digeser keyboard (50 → 70), bar Lapor 360 muncul setelah scroll, Talud tanpa panel alarm / slider / laporan sesuai States SCR-04, tanpa console error; typecheck, lint, build lulus
+
+### 2026-12-10 — Langkah 10: SCR-05 Lapor + batas laporan (ref: FR-06, FR-07, API-05, RULE-03, RULE-06, RULE-10, DEC-18, DEC-19)
+- Keputusan user dulu masuk docs: SRS 1.2 FR-06 (maks 3 foto, keterangan maks 1000, DEC-18); teks S-05 ikut RULE-10 dan tanpa janji 3 hari kerja (DEC-19)
+- `src/lib/laporan.ts`: validasi bersama form + server, teks error UI-UX §5.1; self-check assert lulus (scratchpad)
+- Server: repository `laporan.ts` (service role hanya insert laporan, nomor tiket, batas laporan, foto laporan; ADR-02), service `kirimLaporan` (tipe foto dari magic bytes, isi penuh dibaca setelah lolos ukuran, desa dari proyek atau `?desa`, IP di-hash SHA-256 + `IP_HASH_SALT`, laporan dihapus bila unggah foto gagal), route `POST /api/v1/laporan` (badan > 3×5 MB ditolak 413 sebelum dibaca)
+- UI: FormLapor (3 bagian bernomor, banner error + fokus, pilih/ganti proyek, layar terkirim S-05b dengan fokus ke judul), UploadFoto, PilihLokasi (Leaflet, "Ubah titik" → ketuk/geser pin), StepperTiket, SetelahKirim; halaman `/lapor` (`?proyek`, `?desa`, atau pilih desa dulu); KartuDesa dapat prop `href`
+- Foto yang lolos batas diperkecil di browser (sisi terpanjang 1600 px, JPEG 0,85) supaya kiriman muat di batas body fungsi Vercel ~4,5 MB; EXIF/GPS kamera ikut terbuang. Server tetap menolak > 5 MB
+- Bug ditemukan saat tes & diperbaiki: `className` dinamis di div peta menimpa kelas Leaflet saat "Ubah titik" diklik → kelas dinamis dipindah ke pembungkus
+- Keterbatasan: memindah titik lokasi belum bisa lewat keyboard (titik bawaan = lokasi proyek / desa); hitung-lalu-catat batas kirim tidak atomik (`shortcut:` di kode)
+- MAP.md: Code path Upload foto, Pilih lokasi, Proyek terpilih, Setelah kirim, Stepper tiket
+- **Commit**: `feat: add citizen report form`
+- **Verification**: curl API-05: anonim valid → TD-2612-0418 (FR-06 AC1); keterangan 12 + foto 7,2 MB → 2 error isian (FR-06 AC2); GIF bernama .jpg → UNSUPPORTED_FILE; tanpa proyek & desa → 404; IP sama 6× → 201×5 lalu 429 (FR-07 AC1); catatan IP dimundurkan 61 menit → 201 (FR-07 AC2). Firefox: banner + fokus, AC2 di form, ubah titik tersimpan, layar terkirim + fokus judul, `/lapor` tanpa parameter → 3 kartu desa, `?desa` → pilihan proyek, proyek salah → tidak ditemukan, 360 tanpa scroll horizontal, tanpa console error. `npm run db:reset` lulus dari nol (view punya `bernama`), data uji terhapus, skor Sukamaju kembali 72. typecheck, lint, build lulus
+- Security (baris yang disentuh): SEC-10 verified (validasi server `validasiLaporan` + magic bytes); SEC-11 verified (tanpa HTML mentah dari data warga; satu-satunya `dangerouslySetInnerHTML` = SVG QR buatan server di CaraKerja); SEC-12 verified (hanya query builder + rpc); SEC-19 verified untuk API-05 (RULE-06), GET publik lain tanpa rate limit (belum dicek, di luar langkah ini); SEC-20 verified (multipart rusak → 500 pesan umum); SEC-21 verified (laporan tetap tanpa policy anon, insert lewat service role di server); SEC-03 verified (kunci server tidak ada di `.next/static`, klien hanya impor tipe)
+- Belum terverifikasi: x-forwarded-for di Vercel tidak bisa dipalsukan klien (perlu dicek saat deploy, langkah 23)

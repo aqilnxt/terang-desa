@@ -5,14 +5,14 @@ import { rupiahPendek } from "@/lib/format";
 import type { BarisDesa } from "@/server/repositories/publik";
 
 /** Kartu desa (portal): peringkat, nama, skor, belanja, serapan, alarm. */
-export function KartuDesa({ desa, tahun }: { desa: BarisDesa; tahun: number | null }) {
+export function KartuDesa({ desa, tahun, href = `/desa/${desa.slug}` }: { desa: BarisDesa; tahun: number | null; href?: string }) {
   const stat = [
     { label: `Belanja ${tahun ?? ""}`, nilai: rupiahPendek(desa.belanja) },
     { label: "Serapan", nilai: `${desa.serapan}%` },
     { label: "Alarm", nilai: String(desa.alarmAktif) },
   ];
   return (
-    <Link href={`/desa/${desa.slug}`} className="group flex flex-col gap-5 rounded-xl bg-surface p-6 transition-transform duration-200 hover:-translate-y-0.5">
+    <Link href={href} className="group flex flex-col gap-5 rounded-xl bg-surface p-6 transition-transform duration-200 hover:-translate-y-0.5">
       <div className="flex items-center gap-3">
         <span className="tnum flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary-subtle text-body-md font-semibold">{desa.peringkat}</span>
         <div className="min-w-0 flex-1">

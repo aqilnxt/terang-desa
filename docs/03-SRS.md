@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.1 |
+| Version | 1.2 |
 | Updated | 2026-12-10 |
 | Derived from | PRD 1.0, DESIGN 3.3 |
 
@@ -20,6 +20,7 @@
 | 0.1 | 2026-12-10 | Initial draft |
 | 1.0 | 2026-12-10 | Approved by user |
 | 1.1 | 2026-12-10 | RULE-02 diperjelas: kelengkapan dihitung dari proyek + pos non-proyek; isian wajib ditambah pelaksana (proyek) dan keterangan (pos) |
+| 1.2 | 2026-12-10 | FR-06: keterangan maks 1000 karakter, maks 3 foto per laporan (keputusan user, Q-SRS-1 bagian laporan) |
 
 ---
 
@@ -145,8 +146,8 @@
 - **Input & Validation:**
   - `proyek_id`: opsional, uuid proyek yang ada; terisi otomatis bila dibuka dari detail proyek atau QR
   - `kategori`: wajib, salah satu `pekerjaan_mangkrak`, `barang_tidak_sesuai`, `lainnya`
-  - `keterangan`: wajib, string, minimal 20 karakter, maksimal lihat Q-SRS-1
-  - `foto`: opsional, JPG/PNG, maksimal 5 MB per foto, jumlah maksimal lihat Q-SRS-1
+  - `keterangan`: wajib, string, minimal 20 karakter, maksimal 1000 karakter
+  - `foto`: opsional, JPG/PNG, maksimal 5 MB per foto, maksimal 3 foto
   - `lokasi`: wajib, titik (lat, lng) di dalam peta; default = titik proyek terkait
   - `nama`: opsional, string, 2–80 karakter
   - `whatsapp`: opsional, nomor seluler Indonesia diawali `08` atau `628`, 10–15 digit
@@ -457,5 +458,5 @@
 
 | ID | Question | Blocking | Status | Answer |
 |---|---|---|---|---|
-| Q-SRS-1 | Batas maksimal: jumlah foto per laporan dan per update progres, panjang keterangan laporan dan catatan progres? | No | Open | — |
+| Q-SRS-1 | Batas maksimal: jumlah foto per laporan dan per update progres, panjang keterangan laporan dan catatan progres? | No | Open | Bagian laporan diputuskan user 2026-12-10 (FR-06: 3 foto, 1000 karakter); bagian update progres masih terbuka |
 | Q-SRS-2 | Apakah form Tambah proyek (S-11a) punya pilihan bidang, atau pos proyek selalu di Bidang 2 Pelaksanaan Pembangunan? | No | Open | — |

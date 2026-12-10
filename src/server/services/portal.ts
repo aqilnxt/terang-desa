@@ -3,6 +3,7 @@ import {
   ambilBidang,
   ambilDaftarDesa,
   ambilDesa,
+  ambilDesaRingkas,
   ambilFotoTerbaru,
   ambilProyekAlarm,
   ambilLaporanProyek,
@@ -155,5 +156,42 @@ export async function dataProyek(id: string): Promise<HalamanProyek | null> {
         ? { sebelum: { url: awal.foto[0], tanggal: awal.dibuatPada }, sesudah: { url: akhir.foto[0], tanggal: akhir.dibuatPada } }
         : null,
     laporan,
+  };
+}
+
+export type HalamanLapor =
+  | { jenis: "pilih-desa"; desa: BarisDesa[]; tahun: number | null }
+  | {
+      jenis: "form";
+      desa: { nama: string; slug: string; lat: number | null; lng: number | null };
+      proyek: ProyekKartu[];
+      proyekAwal: string | null;
+    };
+
+/** Data form lapor (SCR-05): proyek dari QR/detail, atau desa dari menu; tanpa keduanya → pilih desa. Null bila tidak ada. */
+export async function dataLapor(proyekId: string | null, desaSlug: string | null): Promise<HalamanLapor | null> {
+  let slug = desaSlug;
+  if (proyekId) {
+    const p = UUID.test(proyekId) ? await ambilProyek(proyekId) : null;
+    if (!p) {
+      return null;
+    }
+    slug = p.desaSlug;
+  }
+  if (!slug) {
+    const [desa, tahun] = await Promise.all([ambilDaftarDesa(), ambilTahunApbdes()]);
+    return { jenis: "pilih-desa", desa, tahun };
+  }
+  const desa = await ambilDesaRingkas(slug);
+  if (!desa) {
+    return null;
+  }
+  const proyek = urutProyek(await ambilProyekDesa(desa.id));
+  const foto = await ambilFotoTerbaru(proyek.map((p) => p.id));
+  return {
+    jenis: "form",
+    desa: { nama: desa.nama, slug: desa.slug, lat: desa.lat, lng: desa.lng },
+    proyek: proyek.map((p) => ({ ...p, foto: foto[p.id] ?? null })),
+    proyekAwal: proyekId,
   };
 }

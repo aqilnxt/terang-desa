@@ -21,8 +21,8 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Icon button | State: Default, Hover, Focus, Disabled; Type: Ghost, Outline; Icon: Ellipsis, Plus | 500 | — |
 | Input | Type: Text, Textarea, Search, Password (Filled saja, node 54174); State: Default, Focus, Filled, Error, Disabled | 584 | `src/components/ui/Input.tsx` |
 | Select | State: Closed, Open | 610 | `src/components/ui/Select.tsx` |
-| Upload foto | State: Kosong, Terisi, Error | 657 | — |
-| Pilih lokasi | State: Kosong, Terpilih | 690 | — |
+| Upload foto | State: Kosong, Terisi, Error | 657 | `src/components/laporan/UploadFoto.tsx` |
+| Pilih lokasi | State: Kosong, Terpilih | 690 | `src/components/laporan/PilihLokasi.tsx` |
 | Chip status | Status: Diterima, Ditinjau, Ditanggapi, Selesai, Berjalan, Terlambat, Alarm | 729 | `src/components/ui/ChipStatus.tsx` |
 | Segmented item | State: Selected, Unselected, Focus | 744 | `src/components/ui/Segmented.tsx` |
 | Segmented | — | 747 | `src/components/ui/Segmented.tsx` |
@@ -40,12 +40,12 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Filter status | — | 52733 | `src/components/ui/FilterStatus.tsx` |
 | Legenda peta | — | 52723 | `src/components/proyek/PetaProyek.tsx` |
 | Laporan proyek | — | 52887 | `src/components/proyek/LaporanProyek.tsx` |
-| Proyek terpilih | — | 53049 | — |
-| Setelah kirim | — | 53064 | — |
+| Proyek terpilih | — | 53049 | `src/components/laporan/FormLapor.tsx (inline)` |
+| Setelah kirim | — | 53064 | `src/components/laporan/SetelahKirim.tsx` |
 | Isi laporan | — | 53669 | — |
 | Timeline item | Position: Default, Last | 1234 | `src/components/proyek/TimelineItem.tsx` |
 | Slider sebelum-sesudah | — | 1237 | `src/components/proyek/SliderSebelumSesudah.tsx` |
-| Stepper tiket | Current: Diterima, Ditinjau, Ditanggapi, Selesai; Layout: Horizontal, Vertical | 1424 | — |
+| Stepper tiket | Current: Diterima, Ditinjau, Ditanggapi, Selesai; Layout: Horizontal, Vertical | 1424 | `src/components/laporan/StepperTiket.tsx (Horizontal)` |
 | Baris jejak | Type: Angka, Status; Size: Desktop, Mobile | 1457 | — |
 | Tabel | Jenis: Proyek, Anggaran, Laporan; Type: Header, Row Default, Row Hover, Row Terbuka (Anggaran), Row Pos (Anggaran); Jenis Proyek punya kolom Update terakhir (disembunyikan di S-09) | 1518 | — |
 | Kartu QR | — | 1521 | — |
