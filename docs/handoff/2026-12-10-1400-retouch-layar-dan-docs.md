@@ -1,5 +1,6 @@
 ---
-status: picked-up
+status: done
+done: 2026-12-10 19:17
 picked_up: 2026-12-10 14:03
 created: 2026-12-10 14:00 WIB
 source: code
@@ -84,3 +85,6 @@ Semua layar di kanvas FigCraft sudah ditinjau user dan di-retouch bila perlu, la
 - Tinjauan + retouch selesai: S-08, S-01 bawah hero, S-09, S-10, S-11, S-12, S-13 (DESIGN.md 2.4 → 3.1; rincian di progress.md 2026-12-10).
 - Saran yang belum diputuskan: data contoh baru masuk 00-INVENTORY (disetujui user); format uang internal dicek per layar; variasi foto jalan beton tidak dikerjakan.
 - Sisa tujuan: `/vibe` Step 3 second pass + 4B sampai MAP `Docs: WRITTEN`. Status handoff tetap picked-up sampai itu selesai.
+
+## Selesai
+- Docs 01–06 ditulis lewat /vibe di sesi lain (commit `2f6fed9`), MAP `Docs: WRITTEN`.
