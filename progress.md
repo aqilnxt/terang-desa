@@ -18,7 +18,7 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 3.1 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 3.2 | versions/V1-hangat.md 1.0 | 0 |
 | 99-LOMBA | Draft | 0.3 | PROMPT-AWAL 1.0 | 1 |
 
 ### Unfinished
@@ -835,6 +835,14 @@
 - 02 Screens: preset accessibility skor 95 (satu temuan: Filter status 360 terpotong = sengaja bisa digeser). Preset recommended: gradien = scrim foto (sesuai aturan), 9 ukuran font semua ada di skala DESIGN.md
 - Diperbaiki: Grafik serapan bulanan S-09/360 padding/gap 14,58 (sisa skala) → 16 terikat space/lg; 56 nilai jarak 2/6/10/14/20 yang belum terikat diikat ke token space/*. Padding 3 Avatar dibiarkan (bentuk komponen)
 - 01 Components: kontras rendah hanya di state Disabled (dikecualikan WCAG) dan watermark footer (dekoratif); kontras Persen di donut KPI salah deteksi (teks di lubang putih, dicek export); clip di track Progress ganda dan watermark = sengaja
-- Belum diputuskan: ukuran font di luar skala di komponen Isi desa (13 di kartu ringkas, 64/48/36 angka uang terpakai) dan Hero beranda (Sub 17)
+- Ukuran font di luar skala (Isi desa 13 dan 64/48/36, Hero beranda Sub 17) diputuskan user untuk disamakan; lihat entri berikut
 - **Commit**: lihat git log (chore: bind spacing tokens after audit)
 - **Verification**: audit ulang + export donut
+
+### 2026-12-10 — Ukuran font disamakan ke skala
+- Komponen Isi desa: 15 teks 13 px → 12 (terikat font/label-sm); angka "uang terpakai" 64/48/36 → 68/52/38 dengan line 80/60/44 (skala hero desktop/tablet/mobile)
+- Hero beranda: subjudul 17 → 16 (terikat font/body-lg)
+- Audit ulang: ukuran font di 01 Components semua ada di skala kecuali watermark footer (56, 210, dekoratif); page 02 Screens dirapikan ulang (tidy02.py)
+- DESIGN.md 3.1 → 3.2
+- **Commit**: lihat git log (style: snap off-scale font sizes)
+- **Verification**: export Isi desa 1440 dan S-02/360; audit type.sizes
