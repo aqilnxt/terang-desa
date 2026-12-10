@@ -15,7 +15,7 @@ function Batang({ label, nilai, isi, track }: { label: string; nilai: number; is
         <span className="tnum font-semibold">{nilai}%</span>
       </div>
       <div
-        className={`h-3 overflow-hidden rounded-full ${track}`}
+        className={`h-8 overflow-hidden rounded-full ${track}`}
         role="progressbar"
         aria-label={label}
         aria-valuenow={nilai}
@@ -33,8 +33,8 @@ export function ProgressGanda({ danaTerpakai, progresFisik, alarm }: Props) {
   const selisih = danaTerpakai - progresFisik;
   return (
     <div className="flex flex-col gap-3">
-      <Batang label="Dana terpakai" nilai={danaTerpakai} isi="bg-secondary" track="bg-chart-track" />
-      <Batang label="Progres fisik" nilai={progresFisik} isi="bg-primary" track="bg-border" />
+      <Batang label="Dana terpakai" nilai={danaTerpakai} isi="bg-secondary" track="arsir-dana" />
+      <Batang label="Progres fisik" nilai={progresFisik} isi="bg-primary" track="arsir-fisik" />
       {alarm && selisih > 0 && (
         <p className="flex items-center gap-1.5 text-label-sm text-error-text">
           <TriangleAlert className="size-4 shrink-0 text-error" strokeWidth={1.75} aria-hidden />

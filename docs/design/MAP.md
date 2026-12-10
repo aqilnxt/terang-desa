@@ -17,25 +17,25 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 
 | Component | Variants / states | Canvas node | Code path |
 |---|---|---|---|
-| Button | Type: Primary, Accent, Outline, Ghost, Danger, Subtle, Ghost Subtle; Size: MD, SM; State: Default, Hover, Pressed, Focus, Disabled, Loading; Icon: Left, Right, Both, Share, Plus | 473 | — |
+| Button | Type: Primary, Accent, Outline, Ghost, Danger, Subtle, Ghost Subtle; Size: MD, SM; State: Default, Hover, Pressed, Focus, Disabled, Loading; Icon: Left, Right, Both, Share, Plus | 473 | `src/components/ui/Button.tsx` |
 | Icon button | State: Default, Hover, Focus, Disabled; Type: Ghost, Outline; Icon: Ellipsis, Plus | 500 | — |
-| Input | Type: Text, Textarea, Search, Password (Filled saja, node 54174); State: Default, Focus, Filled, Error, Disabled | 584 | — |
-| Select | State: Closed, Open | 610 | — |
+| Input | Type: Text, Textarea, Search, Password (Filled saja, node 54174); State: Default, Focus, Filled, Error, Disabled | 584 | `src/components/ui/Input.tsx` |
+| Select | State: Closed, Open | 610 | `src/components/ui/Select.tsx` |
 | Upload foto | State: Kosong, Terisi, Error | 657 | — |
 | Pilih lokasi | State: Kosong, Terpilih | 690 | — |
-| Chip status | Status: Diterima, Ditinjau, Ditanggapi, Selesai, Berjalan, Terlambat, Alarm | 729 | — |
+| Chip status | Status: Diterima, Ditinjau, Ditanggapi, Selesai, Berjalan, Terlambat, Alarm | 729 | `src/components/ui/ChipStatus.tsx` |
 | Segmented item | State: Selected, Unselected, Focus | 744 | — |
 | Segmented | — | 747 | — |
 | Toast | Type: Sukses, Gagal | 778 | — |
 | Overlay | Type: Modal, Drawer, Konfirmasi | 836 | — |
-| Feedback | Type: Empty, Skeleton kartu, Skeleton baris | 862 | — |
-| Skor ring | Level: Tinggi, Sedang, Rendah | 877 | — |
-| Progress ganda | Variant: Normal, Alarm | 928 | — |
+| Feedback | Type: Empty, Skeleton kartu, Skeleton baris | 862 | `src/components/ui/Feedback.tsx` |
+| Skor ring | Level: Tinggi, Sedang, Rendah | 877 | `src/components/ui/SkorRing.tsx` |
+| Progress ganda | Variant: Normal, Alarm | 928 | `src/components/ui/ProgressGanda.tsx` |
 | Alarm banner | Level: Kritis, Peringatan | 953 | — |
-| Kartu desa | State: Default, Hover | 1006 | — |
+| Kartu desa | State: Default, Hover | 1006 | `src/components/beranda/KartuDesa.tsx` |
 | Grafik bidang | Size: Desktop, Mobile | 31783 | — |
-| Kartu proyek | State: Default, Hover, Alarm | 1165 | — |
-| Kartu proyek lebar | — | 54391 | — |
+| Kartu proyek | State: Default, Hover, Alarm | 1165 | `src/components/proyek/KartuProyek.tsx` |
+| Kartu proyek lebar | — | 54391 | `src/components/proyek/KartuProyek.tsx (lebar)` |
 | Pin peta | Status: Berjalan, Selesai, Alarm, Popup | 1190 | — |
 | Filter status | — | 52733 | — |
 | Legenda peta | — | 52723 | — |
@@ -50,32 +50,32 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Tabel | Jenis: Proyek, Anggaran, Laporan; Type: Header, Row Default, Row Hover, Row Terbuka (Anggaran), Row Pos (Anggaran); Jenis Proyek punya kolom Update terakhir (disembunyikan di S-09) | 1518 | — |
 | Kartu QR | — | 1521 | — |
 | Kartu ringkasan AI | — | 1550 | — |
-| Header publik | Size: Desktop, Tablet, Mobile, Mobile menu | 1670 | — |
-| Hero beranda | Size: 1920, 1440, 1024, 768, 360 (navbar transparan di dalamnya) | 44923 | — |
-| Navbar melayang | Size: Desktop, 1024, Tablet, Mobile | 46473 | — |
+| Header publik | Size: Desktop, Tablet, Mobile, Mobile menu | 1670 | `src/components/publik/HeaderPublik.tsx` |
+| Hero beranda | Size: 1920, 1440, 1024, 768, 360 (navbar transparan di dalamnya) | 44923 | `src/components/beranda/HeroBeranda.tsx` |
+| Navbar melayang | Size: Desktop, 1024, Tablet, Mobile | 46473 | `src/components/beranda/NavBeranda.tsx` |
 | Judul desa | Size: 1920, 1440, 1024, 768, 360 | 47761 | — |
 | Judul proyek | Size: 1920, 1440, 1024, 768, 360 | 48562 | — |
 | Isi desa | Size: 1920, 1440, 1024, 768, 360 | 51740 | — |
-| Footer publik | Size: Desktop, Mobile | 1701 | — |
+| Footer publik | Size: Desktop, Mobile | 1701 | `src/components/publik/FooterPublik.tsx` |
 | Titik grafik | Type: Solid, Hatched, Highlight; Size: 24, 20 | 2665 | — |
 | Grafik serapan bulanan | Size: Desktop, Mobile, 1024; Tooltip: Off, On | 3744 | — |
 | Jadwal proyek | Status: Normal, Terlambat; Size: Desktop, Mobile | 3825 | — |
-| Sidebar internal | Size: Expanded, Rail; Role: Admin, Pengawas (Rail Pengawas 56797) | 4053 | — |
+| Sidebar internal | Size: Expanded, Rail; Role: Admin, Pengawas (Rail Pengawas 56797) | 4053 | `src/components/internal/ShellInternal.tsx` |
 | KPI card | Viz: Bar, Donut, None, Loading | 4262 | — |
-| Top bar internal | Size: Desktop, 1024, Mobile | 4326 | — |
-| Logo | Size: 24, 36 | 5354 | — |
+| Top bar internal | Size: Desktop, 1024, Mobile | 4326 | `src/components/internal/ShellInternal.tsx` |
+| Logo | Size: 24, 36 | 5354 | `src/components/ui/Logo.tsx` |
 | Kartu daftar | — | 20573 | — |
-| Bottom bar internal | Mode: Tertutup, Terbuka; Aktif: Dasbor, Anggaran, Proyek, Laporan, Wilayah (= bar pengawas, 56940) | 21663 | — |
+| Bottom bar internal | Mode: Tertutup, Terbuka; Aktif: Dasbor, Anggaran, Proyek, Laporan, Wilayah (= bar pengawas, 56940) | 21663 | `src/components/internal/ShellInternal.tsx` |
 | Judul halaman | Size: Desktop, Mobile | 22083 | — |
 | Avatar | Size: SM, MD, LG; Isi: Inisial, Anonim, Foto | 22220 | — |
 | Grup avatar | — | 22221 | — |
 | Header kolom | Icon: Pengguna, Proyek, Status, Lokasi, Desa, Belanja, Serapan | 24623 | — |
 | Sel header | Urut: Tidak, Turun, Naik, Bisa | 24778 | — |
-| Nav item sidebar | Size: Expanded, Rail; State: Focus, Active, Hover, Default | 32327 | — |
+| Nav item sidebar | Size: Expanded, Rail; State: Focus, Active, Hover, Default | 32327 | `src/components/internal/ShellInternal.tsx` |
 | Peta kecamatan | Size: Desktop, Mobile (judul Peta skor desa) | 38070 | — |
 | Panel alarm | Size: Desktop, Mobile (ringkas: penjelasan + chip selisih, tanpa bar) | 38410 | — |
-| Papan proyek | — | 38563 | — |
-| Langkah alur | — | 38596 | — |
+| Papan proyek | — | 38563 | `src/components/beranda/CaraKerja.tsx (PapanProyek)` |
+| Langkah alur | — | 38596 | `src/components/beranda/CaraKerja.tsx (LangkahAlur)` |
 | Rincian skor | — | 38973 | — |
 | Perbandingan desa | — | 39144 | — |
 | Sumber data | — | 41038 | — |

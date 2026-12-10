@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { LoaderCircle } from "lucide-react";
 import { cx } from "@/lib/cx";
 
-export type Varian = "primary" | "accent" | "outline" | "ghost" | "danger";
+export type Varian = "primary" | "accent" | "outline" | "ghost" | "danger" | "kaca";
 export type Ukuran = "md" | "sm";
 
 const VARIAN: Record<Varian, string> = {
@@ -12,6 +12,8 @@ const VARIAN: Record<Varian, string> = {
   outline: "bg-surface text-text-primary border border-border hover:bg-surface-muted disabled:text-text-disabled",
   ghost: "bg-transparent text-text-primary hover:bg-surface-muted disabled:text-text-disabled",
   danger: "bg-error text-on-error hover:bg-error-hover active:bg-error-active disabled:bg-primary-disabled disabled:text-text-disabled",
+  // tombol kaca di atas foto (Hero beranda): putih 12%, garis putih 50%
+  kaca: "border border-on-primary/50 bg-on-primary/12 text-on-primary backdrop-blur hover:bg-on-primary/20",
 };
 
 const UKURAN: Record<Ukuran, string> = {

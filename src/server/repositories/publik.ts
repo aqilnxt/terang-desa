@@ -1,0 +1,172 @@
+import "server-only";
+import { supabasePublik } from "./supabase";
+
+const URL_STORAGE = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/foto-progres`;
+
+export function urlFotoProgres(path: string): string {
+  return `${URL_STORAGE}/${path}`;
+}
+
+export type BarisDesa = {
+  id: string;
+  slug: string;
+  nama: string;
+  inisial: string;
+  wilayah: string;
+  skor: number;
+  tingkat: "tinggi" | "sedang" | "rendah";
+  peringkat: number;
+  belanja: number;
+  serapan: number;
+  rataProgres: number;
+  alarmAktif: number;
+};
+
+/** Desa + skor (v_desa_skor) + ringkasan (v_desa_ringkasan), urut peringkat. */
+export async function ambilDaftarDesa(): Promise<BarisDesa[]> {
+  const db = supabasePublik();
+  const [desa, skor, ringkasan] = await Promise.all([
+    db.from("desa").select("id, slug, nama, inisial, wilayah:wilayah_id(nama)"),
+    db.from("v_desa_skor").select("desa_id, skor, tingkat, peringkat"),
+    db.from("v_desa_ringkasan").select("desa_id, belanja, serapan, rata_progres, alarm_aktif"),
+  ]);
+  for (const r of [desa, skor, ringkasan]) {
+    if (r.error) {
+      throw r.error;
+    }
+  }
+  return (desa.data ?? [])
+    .map((d) => {
+      const s = skor.data!.find((x) => x.desa_id === d.id);
+      const g = ringkasan.data!.find((x) => x.desa_id === d.id);
+      const w = d.wilayah as unknown as { nama: string } | null;
+      return {
+        id: d.id,
+        slug: d.slug,
+        nama: d.nama,
+        inisial: d.inisial,
+        wilayah: w?.nama ?? "",
+        skor: s?.skor ?? 0,
+        tingkat: s?.tingkat ?? "rendah",
+        peringkat: s?.peringkat ?? 0,
+        belanja: Number(g?.belanja ?? 0),
+        serapan: g?.serapan ?? 0,
+        rataProgres: g?.rata_progres ?? 0,
+        alarmAktif: g?.alarm_aktif ?? 0,
+      };
+    })
+    .sort((a, b) => a.peringkat - b.peringkat);
+}
+
+export type BarisProyek = {
+  id: string;
+  desaId: string;
+  nama: string;
+  lokasi: string;
+  lat: number | null;
+  lng: number | null;
+  anggaran: number;
+  realisasi: number;
+  danaTerpakai: number;
+  progres: number;
+  status: "berjalan" | "selesai";
+  alarm: boolean;
+  selisihPoin: number;
+  terlambatHari: number;
+  hariTanpaUpdate: number;
+  tanggalMulai: string;
+  targetSelesai: string;
+  pelaksana: string | null;
+  kodePapan: string;
+  sumberDana: string;
+  updateTerakhir: string;
+};
+
+const KOLOM_PROYEK =
+  "id, desa_id, nama, lokasi, lat, lng, anggaran, realisasi, dana_terpakai, progres, status, alarm, selisih_poin, terlambat_hari, hari_tanpa_update, tanggal_mulai, target_selesai, pelaksana, kode_papan, sumber_dana, update_terakhir";
+
+type Mentah = Record<string, unknown>;
+
+function keProyek(r: Mentah): BarisProyek {
+  return {
+    id: r.id as string,
+    desaId: r.desa_id as string,
+    nama: r.nama as string,
+    lokasi: r.lokasi as string,
+    lat: r.lat === null ? null : Number(r.lat),
+    lng: r.lng === null ? null : Number(r.lng),
+    anggaran: Number(r.anggaran),
+    realisasi: Number(r.realisasi),
+    danaTerpakai: r.dana_terpakai as number,
+    progres: r.progres as number,
+    status: r.status as BarisProyek["status"],
+    alarm: r.alarm as boolean,
+    selisihPoin: r.selisih_poin as number,
+    terlambatHari: r.terlambat_hari as number,
+    hariTanpaUpdate: r.hari_tanpa_update as number,
+    tanggalMulai: r.tanggal_mulai as string,
+    targetSelesai: r.target_selesai as string,
+    pelaksana: (r.pelaksana as string | null) ?? null,
+    kodePapan: r.kode_papan as string,
+    sumberDana: r.sumber_dana as string,
+    updateTerakhir: r.update_terakhir as string,
+  };
+}
+
+/** Semua proyek beralarm lintas desa (RULE-01). */
+export async function ambilProyekAlarm(): Promise<BarisProyek[]> {
+  const { data, error } = await supabasePublik().from("v_proyek_status").select(KOLOM_PROYEK).eq("alarm", true);
+  if (error) {
+    throw error;
+  }
+  return (data ?? []).map(keProyek);
+}
+
+/** Proyek tertentu berdasarkan nama dan desa, untuk contoh Papan proyek di beranda. */
+export async function ambilProyekPapan(slugDesa: string, kodePapan: string): Promise<(BarisProyek & { desaNama: string }) | null> {
+  const db = supabasePublik();
+  const { data: desa } = await db.from("desa").select("id, nama").eq("slug", slugDesa).maybeSingle();
+  if (!desa) {
+    return null;
+  }
+  const { data, error } = await db.from("v_proyek_status").select(KOLOM_PROYEK).eq("desa_id", desa.id).eq("kode_papan", kodePapan).maybeSingle();
+  if (error) {
+    throw error;
+  }
+  return data ? { ...keProyek(data), desaNama: desa.nama } : null;
+}
+
+/** Foto progres terbaru per proyek. */
+export async function ambilFotoTerbaru(proyekIds: string[]): Promise<Record<string, string>> {
+  if (proyekIds.length === 0) {
+    return {};
+  }
+  const { data, error } = await supabasePublik()
+    .from("progres")
+    .select("proyek_id, dibuat_pada, foto(path)")
+    .in("proyek_id", proyekIds)
+    .order("dibuat_pada", { ascending: false });
+  if (error) {
+    throw error;
+  }
+  const hasil: Record<string, string> = {};
+  for (const p of data ?? []) {
+    const foto = (p.foto as { path: string }[])[0];
+    if (foto && !hasil[p.proyek_id]) {
+      hasil[p.proyek_id] = urlFotoProgres(foto.path);
+    }
+  }
+  return hasil;
+}
+
+/** Waktu data terakhir diperbarui (update proyek terbaru). */
+export async function ambilUpdateTerakhir(): Promise<string | null> {
+  const { data } = await supabasePublik().from("proyek").select("update_terakhir").order("update_terakhir", { ascending: false }).limit(1).maybeSingle();
+  return data?.update_terakhir ?? null;
+}
+
+/** Tahun APBDes yang sedang berjalan. */
+export async function ambilTahunApbdes(): Promise<number | null> {
+  const { data } = await supabasePublik().from("apbdes").select("tahun").order("tahun", { ascending: false }).limit(1).maybeSingle();
+  return data?.tahun ?? null;
+}

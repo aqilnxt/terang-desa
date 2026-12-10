@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 1–5 fondasi selesai (branch chore/scaffold); berikutnya langkah 6 SCR-01 Beranda
+- **Active task**: Langkah 6 SCR-01 Beranda selesai (branch feat/beranda); berikutnya langkah 7 SCR-02 Halaman desa
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -29,7 +29,8 @@
 
 ### Unfinished
 
-- Langkah 6–11 layar publik (SCR-01 s.d. SCR-06)
+- Langkah 7–11 layar publik (SCR-02 s.d. SCR-06)
+- Navbar melayang SCR-01 belum terverifikasi di browser yang terlihat
 
 ### Blockers
 
@@ -916,3 +917,15 @@
 - **Commit**: belum
 - **Verification**: view menghasilkan skor 88/72/54, serapan 71/64/49%, alarm 0/2/3, rata progres 68/50/31 sesuai 00-INVENTORY; tes sesi admin: ubah pos sendiri ✓ + jejak tercatat, ubah pos desa lain 0 baris, hapus jejak 0 baris, anon baca laporan 0 baris, status mundur ditolak INVALID_TRANSITION; pratinjau di browser 1440 & 360 tanpa scroll horizontal; lint ✓ typecheck ✓ build (lihat di bawah)
 - Belum dicek: ShellInternal di browser (dipakai mulai langkah 12)
+
+### 2026-12-10 — Langkah 6: SCR-01 Beranda (ref: FR-01, FR-20, FR-23, API-01)
+- Branch `feat/beranda`. Data: `src/server/repositories/publik.ts` (desa+skor+ringkasan, proyek alarm, papan, foto terbaru), `src/server/services/portal.ts` (urut Perlu diperhatikan: selisih terbesar lalu hari tanpa update, maks 2), route `GET /api/v1/desa` (API-01)
+- Komponen: HeroBeranda (foto + scrim, navbar transparan, eyebrow, headline dua nada, CTA accent + kaca, sumber data, deretan desa berjalan), NavBeranda (NavHero + NavMelayang via IntersectionObserver), CaraKerja (LangkahAlur + PapanProyek dengan QR asli ke /proyek/{id}), KartuProyek (biasa + lebar), KartuDesa; halaman `/` dengan Suspense + skeleton (Cache Components)
+- Perubahan komponen dasar: ProgressGanda batang 32 px + track arsir (pola SVG, bukan gradien), Button varian `kaca`, rupiahPendek miliar 2 desimal (Rp1,10 M); next.config: remotePatterns Storage, `agentRules: false` + `experimental.agentUpgrade: false`
+- Ditemukan & diperbaiki: `next dev` menyisipkan blok "nextjs-agent-rules" ke AGENTS.md (ikut ter-commit di 389e2a7) → dihapus dan generator dimatikan; tombol responsif ganda karena `hidden` kalah dari `inline-flex` → dibungkus wrapper
+- Dependency: qrcode + @types/qrcode (QR papan proyek, FR-16)
+- Disengaja tidak dibuat: tombol Cari di navbar hero (tidak ada fitur cari di PRD)
+- MAP.md: kolom Code path diisi untuk 21 komponen yang sudah ada
+- **Commit**: belum
+- **Verification**: data tampil sesuai seed (skor 88/72/54, Perlu diperhatikan = Rabat beton + Lampu jalan); tanpa scroll horizontal di 360, 768, 1024, 1440, 1920; tinggi kartu hero 640 di 1920; foto Storage termuat; tombol kaca teks putih
+- Belum terverifikasi: Navbar melayang (panel browser tersembunyi sehingga IntersectionObserver tidak berjalan)
