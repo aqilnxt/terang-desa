@@ -4,7 +4,7 @@ import { cx } from "@/lib/cx";
 import type { BarisProyek } from "@/server/repositories/publik";
 
 /** Jadwal proyek (Status Normal/Terlambat): jalur mulai → target, progres fisik, garis hari ini. */
-export function JadwalProyek({ proyek: p }: { proyek: BarisProyek }) {
+export function JadwalProyek({ proyek: p, judul = "Jadwal proyek" }: { proyek: BarisProyek; judul?: string }) {
   const terlambat = p.terlambatHari > 0;
   const sejakMulai = hariLalu(p.tanggalMulai);
   const durasi = Math.max(sejakMulai - hariLalu(p.targetSelesai), 1);
@@ -17,7 +17,7 @@ export function JadwalProyek({ proyek: p }: { proyek: BarisProyek }) {
     <section className="flex flex-col gap-4 rounded-xl bg-surface p-4 md:p-6" aria-labelledby="judul-jadwal">
       <div>
         <h2 id="judul-jadwal" className="text-h2">
-          Jadwal proyek
+          {judul}
         </h2>
         <p className="text-body-md text-text-secondary">{p.nama}</p>
       </div>

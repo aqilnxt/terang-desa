@@ -31,7 +31,7 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Feedback | Type: Empty, Skeleton kartu, Skeleton baris | 862 | `src/components/ui/Feedback.tsx` |
 | Skor ring | Level: Tinggi, Sedang, Rendah | 877 | `src/components/ui/SkorRing.tsx` |
 | Progress ganda | Variant: Normal, Alarm | 928 | `src/components/ui/ProgressGanda.tsx` |
-| Alarm banner | Level: Kritis, Peringatan | 953 | — |
+| Alarm banner | Level: Kritis, Peringatan | 953 | `src/app/admin/page.tsx (inline, Kritis)` |
 | Kartu desa | State: Default, Hover | 1006 | `src/components/beranda/KartuDesa.tsx` |
 | Grafik bidang | Size: Desktop, Mobile | 31783 | — |
 | Kartu proyek | State: Default, Hover, Alarm | 1165 | `src/components/proyek/KartuProyek.tsx` |
@@ -58,13 +58,13 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Isi desa | Size: 1920, 1440, 1024, 768, 360 | 51740 | `src/components/desa/IsiDesa.tsx` |
 | Footer publik | Size: Desktop, Mobile | 1701 | `src/components/publik/FooterPublik.tsx` |
 | Titik grafik | Type: Solid, Hatched, Highlight; Size: 24, 20 | 2665 | — |
-| Grafik serapan bulanan | Size: Desktop, Mobile, 1024; Tooltip: Off, On | 3744 | — |
+| Grafik serapan bulanan | Size: Desktop, Mobile, 1024; Tooltip: Off, On | 3744 | `src/components/admin/GrafikSerapan.tsx` |
 | Jadwal proyek | Status: Normal, Terlambat; Size: Desktop, Mobile | 3825 | `src/components/proyek/JadwalProyek.tsx` |
 | Sidebar internal | Size: Expanded, Rail; Role: Admin, Pengawas (Rail Pengawas 56797) | 4053 | `src/components/internal/ShellInternal.tsx` |
-| KPI card | Viz: Bar, Donut, None, Loading | 4262 | — |
+| KPI card | Viz: Bar, Donut, None, Loading | 4262 | `src/components/admin/KpiCard.tsx (Bar, Donut, None)` |
 | Top bar internal | Size: Desktop, 1024, Mobile | 4326 | `src/components/internal/ShellInternal.tsx` |
 | Logo | Size: 24, 36 | 5354 | `src/components/ui/Logo.tsx` |
-| Kartu daftar | — | 20573 | — |
+| Kartu daftar | — | 20573 | `src/components/admin/LaporanTerbaru.tsx` |
 | Bottom bar internal | Mode: Tertutup, Terbuka; Aktif: Dasbor, Anggaran, Proyek, Laporan, Wilayah (= bar pengawas, 56940) | 21663 | `src/components/internal/ShellInternal.tsx` |
 | Judul halaman | Size: Desktop, Mobile | 22083 | `src/components/ui/JudulHalaman.tsx` |
 | Avatar | Size: SM, MD, LG; Isi: Inisial, Anonim, Foto | 22220 | `src/components/ui/Avatar.tsx (MD; Inisial, Anonim)` |

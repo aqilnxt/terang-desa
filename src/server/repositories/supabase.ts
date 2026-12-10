@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 
@@ -11,6 +12,8 @@ export const OPSI_COOKIE = { httpOnly: true, secure: process.env.NODE_ENV === "p
 
 /** Klien dengan sesi pengguna (cookie). Dipakai untuk semua akses yang dibatasi RLS (TDD ADR-02). */
 export async function supabaseSesi() {
+  // sesi selalu butuh request sungguhan; supabase-js membaca Date.now() saat memuat sesi (Cache Components menolaknya saat prerender)
+  await connection();
   const toko = await cookies();
   return createServerClient(URL, ANON, {
     cookies: {

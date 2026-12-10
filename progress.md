@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 12 SCR-08 Masuk + kunci akun + proteksi peran selesai (branch feat/internal-auth); berikutnya langkah 13 SCR-09 dasbor admin
+- **Active task**: Langkah 13 SCR-09 Dasbor admin selesai (branch feat/internal-auth); berikutnya langkah 14 SCR-10 kelola anggaran
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -1020,3 +1020,12 @@
 - SRS 1.3: FR-14 pilihan bidang (Q-SRS-2 Closed), FR-15 foto 1–5 + catatan wajib 20–1000 (Q-SRS-1 Closed); TDD 1.6: ADR-12 pengecilan foto di browser
 - Nama proyek tetap 3–120 (DEC-24), berbeda dengan petunjuk kanvas
 - **Commit**: `docs: close Q-SRS-1 and Q-SRS-2`
+
+### 2026-12-10 — Langkah 13: SCR-09 Dasbor admin (ref: FR-12, API-11, RULE-01, RULE-11)
+- Repository `admin.ts` (sesi pengguna + RLS: slug desa, serapan bulanan, laporan desa dengan nama untuk admin terkait RULE-10), service `dataDasborAdmin` (alarm, laporan sepekan, belum ditanggapi, target terdekat = proyek berjalan dengan target belum lewat paling dekat), route `GET /api/v1/admin/dasbor` (401 tanpa sesi, 403 FORBIDDEN untuk pengawas)
+- UI: halaman `/admin` dengan ShellInternal (aksi Update progres + halaman publik desa), judul + menu "Tambah data" (`<details>`), Alarm banner, KpiCard (Bar, Donut, None), GrafikSerapan (matriks titik SVG `viewBox`, 1 titik = Rp5 jt, tabel teks untuk pembaca layar, 360 hanya Jul–Des), LaporanTerbaru (tab Semua/Baru), JadwalProyek dengan prop `judul` ("Target terdekat"), tabel Proyek berjalan (disembunyikan di 360 seperti kanvas)
+- Bug ditemukan & diperbaiki: supabase-js membaca `Date.now()` saat memuat sesi → Cache Components menolak saat prerender `/admin` dan `/masuk` (error di log server, objek `Error` kosong di console dev) → `await connection()` di `supabaseSesi`; caption tabel `sr-only` tampil di Firefox → `sr-only` dipindah ke pembungkus
+- Penyimpangan dari kanvas (data tidak ada di skema): tanpa "rencana" per bulan (titik arsir Sisa rencana, "% dari rencana"), tanpa pembagian dua kolom per tanggal 1–15/16–akhir (dua titik per baris tetap dipakai), tanpa pemilih tahun/semester (satu tahun data); "Belanja bulan ini" memakai bulan berjalan (kanvas menampilkan bulan lalu); tanpa tombol Bagikan, menu titik tiga, bantuan, cari Ctrl K, lonceng berfungsi, urutan kolom tabel (fitur tidak ada di PRD); Sidebar belum punya bagian "Lainnya", tautan bawah, dan tombol ciutkan (dicatat untuk langkah 20). Recharts tidak dipasang (grafik titik lebih tepat dengan SVG)
+- MAP.md: Code path KPI card, Grafik serapan bulanan, Kartu daftar, Alarm banner
+- **Commit**: `feat: add admin dashboard`
+- **Verification**: API-11: admin Sukamaju → 2 alarm Rabat beton + Lampu jalan, serapan 64% 843,6 jt / 1.318 jt, 12 bulan, laporanBaru kosong, target terdekat Lampu jalan; pengawas → 403; tanpa sesi → 401. Firefox di build produksi: banner menyebut 2 alarm dengan dana/fisik (FR-12 AC1), tab Baru → "Belum ada laporan baru." (FR-12 AC2), 168 titik = Σ realisasi / Rp5 jt, menu Tambah data terbuka, 1024 dan 360 tanpa scroll horizontal, tabel tersembunyi di 360, tanpa console error, log server tanpa error di 9 rute; typecheck, lint, build lulus
