@@ -39,12 +39,12 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Pin peta | Status: Berjalan, Selesai, Alarm, Popup | 1190 | `src/components/proyek/PetaProyek.tsx` |
 | Filter status | — | 52733 | `src/components/ui/FilterStatus.tsx` |
 | Legenda peta | — | 52723 | `src/components/proyek/PetaProyek.tsx` |
-| Laporan proyek | — | 52887 | — |
+| Laporan proyek | — | 52887 | `src/components/proyek/LaporanProyek.tsx` |
 | Proyek terpilih | — | 53049 | — |
 | Setelah kirim | — | 53064 | — |
 | Isi laporan | — | 53669 | — |
-| Timeline item | Position: Default, Last | 1234 | — |
-| Slider sebelum-sesudah | — | 1237 | — |
+| Timeline item | Position: Default, Last | 1234 | `src/components/proyek/TimelineItem.tsx` |
+| Slider sebelum-sesudah | — | 1237 | `src/components/proyek/SliderSebelumSesudah.tsx` |
 | Stepper tiket | Current: Diterima, Ditinjau, Ditanggapi, Selesai; Layout: Horizontal, Vertical | 1424 | — |
 | Baris jejak | Type: Angka, Status; Size: Desktop, Mobile | 1457 | — |
 | Tabel | Jenis: Proyek, Anggaran, Laporan; Type: Header, Row Default, Row Hover, Row Terbuka (Anggaran), Row Pos (Anggaran); Jenis Proyek punya kolom Update terakhir (disembunyikan di S-09) | 1518 | — |
@@ -54,12 +54,12 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Hero beranda | Size: 1920, 1440, 1024, 768, 360 (navbar transparan di dalamnya) | 44923 | `src/components/beranda/HeroBeranda.tsx` |
 | Navbar melayang | Size: Desktop, 1024, Tablet, Mobile | 46473 | `src/components/beranda/NavBeranda.tsx` |
 | Judul desa | Size: 1920, 1440, 1024, 768, 360 | 47761 | `src/components/desa/JudulDesa.tsx` |
-| Judul proyek | Size: 1920, 1440, 1024, 768, 360 | 48562 | — |
+| Judul proyek | Size: 1920, 1440, 1024, 768, 360 | 48562 | `src/components/proyek/JudulProyek.tsx` |
 | Isi desa | Size: 1920, 1440, 1024, 768, 360 | 51740 | `src/components/desa/IsiDesa.tsx` |
 | Footer publik | Size: Desktop, Mobile | 1701 | `src/components/publik/FooterPublik.tsx` |
 | Titik grafik | Type: Solid, Hatched, Highlight; Size: 24, 20 | 2665 | — |
 | Grafik serapan bulanan | Size: Desktop, Mobile, 1024; Tooltip: Off, On | 3744 | — |
-| Jadwal proyek | Status: Normal, Terlambat; Size: Desktop, Mobile | 3825 | — |
+| Jadwal proyek | Status: Normal, Terlambat; Size: Desktop, Mobile | 3825 | `src/components/proyek/JadwalProyek.tsx` |
 | Sidebar internal | Size: Expanded, Rail; Role: Admin, Pengawas (Rail Pengawas 56797) | 4053 | `src/components/internal/ShellInternal.tsx` |
 | KPI card | Viz: Bar, Donut, None, Loading | 4262 | — |
 | Top bar internal | Size: Desktop, 1024, Mobile | 4326 | `src/components/internal/ShellInternal.tsx` |
@@ -73,7 +73,7 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Sel header | Urut: Tidak, Turun, Naik, Bisa | 24778 | — |
 | Nav item sidebar | Size: Expanded, Rail; State: Focus, Active, Hover, Default | 32327 | `src/components/internal/ShellInternal.tsx` |
 | Peta kecamatan | Size: Desktop, Mobile (judul Peta skor desa) | 38070 | — |
-| Panel alarm | Size: Desktop, Mobile (ringkas: penjelasan + chip selisih, tanpa bar) | 38410 | — |
+| Panel alarm | Size: Desktop, Mobile (ringkas: penjelasan + chip selisih, tanpa bar) | 38410 | `src/components/proyek/PanelAlarm.tsx` |
 | Papan proyek | — | 38563 | `src/components/beranda/CaraKerja.tsx (PapanProyek)` |
 | Langkah alur | — | 38596 | `src/components/beranda/CaraKerja.tsx (LangkahAlur)` |
 | Rincian skor | — | 38973 | — |

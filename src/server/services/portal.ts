@@ -5,13 +5,18 @@ import {
   ambilDesa,
   ambilFotoTerbaru,
   ambilProyekAlarm,
+  ambilLaporanProyek,
+  ambilProyek,
   ambilProyekDesa,
+  ambilRiwayat,
   ambilProyekPapan,
   ambilTahunApbdes,
   ambilUpdateTerakhir,
   type BarisBidang,
   type BarisDesa,
   type BarisDesaDetail,
+  type BarisLaporanPublik,
+  type BarisRiwayat,
   type BarisProyek,
 } from "@/server/repositories/publik";
 import { hitungStatus, urutProyek, type FilterStatus } from "@/lib/proyek";
@@ -116,5 +121,39 @@ export async function dataProyekDesa(slug: string): Promise<HalamanProyekDesa | 
     proyek: urutProyek(proyek.sort(urutAlarm)).map((p) => ({ ...p, foto: foto[p.id] ?? null })),
     jumlah: hitungStatus(proyek),
     updateTerakhir: proyek.reduce<string | null>((t, p) => (!t || p.updateTerakhir > t ? p.updateTerakhir : t), null),
+  };
+}
+
+export type HalamanProyek = {
+  proyek: BarisProyek & { desaNama: string; desaSlug: string };
+  riwayat: BarisRiwayat[];
+  /** Null bila kurang dari 2 entri berfoto (API-04). */
+  sebelumSesudah: { sebelum: { url: string; tanggal: string }; sesudah: { url: string; tanggal: string } } | null;
+  laporan: BarisLaporanPublik[];
+};
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Detail proyek untuk halaman detail dan tujuan QR (FR-04, FR-22, API-04). Null bila id tidak ada. */
+export async function dataProyek(id: string): Promise<HalamanProyek | null> {
+  if (!UUID.test(id)) {
+    return null;
+  }
+  const proyek = await ambilProyek(id);
+  if (!proyek) {
+    return null;
+  }
+  const [riwayat, laporan] = await Promise.all([ambilRiwayat(id), ambilLaporanProyek(id)]);
+  const berfoto = riwayat.filter((r) => r.foto.length > 0);
+  const awal = berfoto.at(-1);
+  const akhir = berfoto[0];
+  return {
+    proyek,
+    riwayat,
+    sebelumSesudah:
+      berfoto.length >= 2 && awal && akhir
+        ? { sebelum: { url: awal.foto[0], tanggal: awal.dibuatPada }, sesudah: { url: akhir.foto[0], tanggal: akhir.dibuatPada } }
+        : null,
+    laporan,
   };
 }

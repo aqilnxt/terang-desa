@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.2 |
+| Version | 1.3 |
 | Updated | 2026-12-10 |
 | Derived from | SRS 1.0, PROMPT-AWAL 1.0 |
 
@@ -22,6 +22,7 @@
 | 1.0 | 2026-12-10 | Approved by user |
 | 1.1 | 2026-12-10 | Q-TDD-1 Closed: npm; §9.3 perintah diisi |
 | 1.2 | 2026-12-10 | §4 disesuaikan dengan migrasi: tabel serapan_bulanan, kolom snapshot nama (jejak, progres, laporan), lokasi desa, sumber dana; §9 akun seed lewat script + `SEED_PASSWORD`, port lokal 553xx, `npm run db:reset` |
+| 1.3 | 2026-12-10 | §4 view `v_laporan_publik` untuk laporan di detail proyek publik (API-04), disetujui user |
 
 ---
 
@@ -203,7 +204,7 @@ erDiagram
 | `batas_laporan` | `ip_hash` text, `waktu` timestamptz | index (`ip_hash`,`waktu`) |
 | `serapan_bulanan` | `desa_id`, `bulan` date, `realisasi` bigint | PK (`desa_id`,`bulan`); data seed untuk grafik dasbor (§8) |
 
-- **Views:** `v_proyek_status` (dana terpakai, alarm + alasan per RULE-01, keterlambatan), `v_desa_skor` (tiga komponen + skor + tingkat per RULE-02), `v_desa_ringkasan` (belanja, realisasi, serapan, sisa, rata-rata progres).
+- **Views:** `v_proyek_status` (dana terpakai, alarm + alasan per RULE-01, keterlambatan), `v_desa_skor` (tiga komponen + skor + tingkat per RULE-02), `v_desa_ringkasan` (belanja, realisasi, serapan, sisa, rata-rata progres), `v_laporan_publik` (tiket, desa, proyek, kategori, status, tanggal tiap langkah, penanda pelapor anonim/bernama; tanpa nama, WhatsApp, keterangan, lokasi, balasan, ringkasan AI, RULE-10).
 - **Relations:** proyek 1–1 pos_anggaran (dana terpakai = realisasi pos, RULE-07); laporan opsional ke proyek.
 - **Migrations:** Supabase CLI, folder `supabase/migrations/`; seed di `supabase/seed.sql`.
 

@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 8 SCR-03 Proyek desa + peta selesai (branch feat/beranda); berikutnya langkah 9 SCR-04 detail + slider
+- **Active task**: Langkah 9 SCR-04 Detail proyek selesai (branch feat/beranda); berikutnya langkah 10 SCR-05 lapor + batas laporan
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -22,14 +22,15 @@
 | 01-BRD | Approved | 1.0 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.1 | PRD 1.0, DESIGN 3.3 | 0 |
-| 04-TDD | Approved | 1.2 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
+| 04-TDD | Approved | 1.3 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.0 | SRS 1.0, TDD 1.0 | 0 |
 | 05-UI-UX | Approved | 1.0 | PRD 1.0, SRS 1.0, API-SPEC 1.0, DESIGN 3.3 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
 
-- Langkah 9–11 layar publik (SCR-04 s.d. SCR-06)
+- Langkah 10–11 layar publik (SCR-05, SCR-06)
+- 06-API-SPEC dan 05-UI-UX: Derived from TDD 1.0 / SRS 1.0, sekarang TDD 1.3 dan SRS 1.1 (stale, belum dicek isinya)
 
 ### Blockers
 
@@ -57,6 +58,7 @@
 | DEC-14 | 2026-12-10 | Supabase lokal selama pengembangan; project cloud dibuat menjelang submit (16–17 Des) | Project cloud gratis bisa di-pause kalau lama tidak dipakai | TDD 0.2 ADR-11 |
 | DEC-15 | 2026-12-10 | Format pendek miliar dibulatkan biasa (Rp1.318.000.000 → Rp1,32 M) | Keputusan user, sesuai UI-UX §3 | KI-1 |
 | DEC-16 | 2026-12-10 | Strip skor SCR-02: Tindak lanjut laporan tanpa keterangan "x dari y" | Keputusan user; jumlah laporan tidak terbaca publik (RLS), tanpa ubah skema | FR-23 |
+| DEC-17 | 2026-12-10 | View `v_laporan_publik` (tanpa data pribadi) untuk laporan di halaman publik | Persetujuan user; API-04 butuh laporan publik, ADR-02 minta lewat view | TDD 1.3 §4 |
 
 ---
 
@@ -959,3 +961,12 @@
 - **Commit**: `feat: add desa project list and map`
 - **Verification**: API-03 jumlah 5/2/2/1, filter alarm = Rabat beton + Lampu jalan (FR-03 AC), cari "KRAJAN" = 2, status salah 400, slug salah 404; Firefox (Playwright): 5 pin di 1024/1440/1920, filter Alarm → 2 pin + 2 kartu (FR-05 AC), cari tanpa hasil → state kosong, "Hapus filter" memulihkan 5, popup dibuka lewat klik dan keyboard (Enter), tab Peta di 360/768 → peta 328×480 / 720×480 dengan 5 pin, tanpa scroll horizontal, tanpa console error; typecheck, lint, build lulus
 - Ubin OSM diblokir → pesan "Peta belum bisa dimuat…" tampil dan filter daftar tetap jalan (FR-05 AC 2)
+
+### 2026-12-10 — Langkah 9: SCR-04 Detail proyek (ref: FR-04, FR-20, FR-22, API-04, DEC-17)
+- Migration `20261210130000_v_laporan_publik.sql` (disetujui user, DEC-17): view laporan tanpa data pribadi + penanda `bernama`; TDD §4 → 1.3. Diterapkan ke DB lokal (migration up + `create or replace` lewat container karena kolom `bernama` ditambah setelahnya)
+- Repository `ambilProyek`, `ambilRiwayat`, `ambilLaporanProyek`; service `dataProyek` (id bukan UUID → null/404, sebelum-sesudah = entri berfoto pertama vs terakhir, null bila < 2); route `GET /api/v1/proyek/[id]` (API-04, field `dibalasPada`)
+- Komponen: JudulProyek, PanelAlarm (kalimat per alasan RULE-01), SliderSebelumSesudah (input range: mouse, sentuh, keyboard), JadwalProyek (jalur mulai→target, zona lewat target, garis hari ini), TimelineItem, LaporanProyek (RULE-10: anonim/bernama tanpa nama), BarLapor (360, muncul saat tombol Lapor atas keluar layar); halaman `/proyek/[id]` + skeleton, footer tanpa banner ajakan
+- Penyimpangan: tanpa "±40 m dari 160 m" dan sub-judul riwayat ("pengecoran …") karena tidak ada di skema; tombol jam di Jadwal tidak dibuat (tanpa fungsi); arsir jalur Jadwal memakai `arsir-dana` (lebih pucat dari garis oranye kanvas); keterangan slider tanpa kata "jalan" (berlaku untuk semua proyek)
+- MAP.md: Code path Judul proyek, Panel alarm, Slider sebelum-sesudah, Jadwal proyek, Timeline item, Laporan proyek
+- **Commit**: `feat: add project detail page`
+- **Verification**: API-04 Rabat beton dana 85, fisik 25, lewat 8 hari, selisih 60 (FR-04 AC); id salah / bukan UUID → 404 dan halaman tidak ditemukan; anon bisa baca v_laporan_publik, tabel laporan tetap kosong untuk anon; Firefox: 5 lebar tanpa scroll horizontal, slider digeser keyboard (50 → 70), bar Lapor 360 muncul setelah scroll, Talud tanpa panel alarm / slider / laporan sesuai States SCR-04, tanpa console error; typecheck, lint, build lulus

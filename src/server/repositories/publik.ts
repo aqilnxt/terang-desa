@@ -270,3 +270,67 @@ export async function ambilBidang(desaId: string, tahun: number): Promise<BarisB
     };
   });
 }
+
+/** Satu proyek + nama desa. */
+export async function ambilProyek(id: string): Promise<(BarisProyek & { desaNama: string; desaSlug: string }) | null> {
+  const { data, error } = await supabasePublik().from("v_proyek_status").select(`${KOLOM_PROYEK}, desa:desa_id(nama, slug)`).eq("id", id).maybeSingle();
+  if (error) {
+    throw error;
+  }
+  if (!data) {
+    return null;
+  }
+  const d = data.desa as unknown as { nama: string; slug: string };
+  return { ...keProyek(data), desaNama: d.nama, desaSlug: d.slug };
+}
+
+export type BarisRiwayat = { id: string; progres: number; catatan: string | null; dibuatPada: string; oleh: string; foto: string[] };
+
+/** Riwayat progres satu proyek, terbaru dulu (FR-04 Behavior 2). */
+export async function ambilRiwayat(proyekId: string): Promise<BarisRiwayat[]> {
+  const { data, error } = await supabasePublik()
+    .from("progres")
+    .select("id, progres, catatan, oleh_nama, dibuat_pada, foto(path)")
+    .eq("proyek_id", proyekId)
+    .order("dibuat_pada", { ascending: false });
+  if (error) {
+    throw error;
+  }
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    progres: r.progres,
+    catatan: r.catatan,
+    dibuatPada: r.dibuat_pada,
+    oleh: r.oleh_nama,
+    foto: (r.foto as { path: string }[]).map((f) => urlFotoProgres(f.path)),
+  }));
+}
+
+export type BarisLaporanPublik = {
+  tiket: string;
+  kategori: "pekerjaan_mangkrak" | "barang_tidak_sesuai" | "lainnya";
+  status: "diterima" | "ditinjau" | "ditanggapi" | "selesai";
+  diterimaPada: string;
+  dibalasPada: string | null;
+  bernama: boolean;
+};
+
+/** Laporan warga satu proyek lewat v_laporan_publik, tanpa identitas pelapor (RULE-10). */
+export async function ambilLaporanProyek(proyekId: string): Promise<BarisLaporanPublik[]> {
+  const { data, error } = await supabasePublik()
+    .from("v_laporan_publik")
+    .select("tiket, kategori, status, diterima_pada, ditanggapi_pada, bernama")
+    .eq("proyek_id", proyekId)
+    .order("diterima_pada", { ascending: false });
+  if (error) {
+    throw error;
+  }
+  return (data ?? []).map((r) => ({
+    tiket: r.tiket,
+    kategori: r.kategori,
+    status: r.status,
+    diterimaPada: r.diterima_pada,
+    dibalasPada: r.ditanggapi_pada,
+    bernama: r.bernama,
+  }));
+}
