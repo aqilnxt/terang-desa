@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.4 |
+| Version | 1.5 |
 | Updated | 2026-12-10 |
 | Derived from | SRS 1.0, PROMPT-AWAL 1.0 |
 
@@ -24,6 +24,7 @@
 | 1.2 | 2026-12-10 | §4 disesuaikan dengan migrasi: tabel serapan_bulanan, kolom snapshot nama (jejak, progres, laporan), lokasi desa, sumber dana; §9 akun seed lewat script + `SEED_PASSWORD`, port lokal 553xx, `npm run db:reset` |
 | 1.3 | 2026-12-10 | §4 view `v_laporan_publik` untuk laporan di detail proyek publik (API-04), disetujui user |
 | 1.4 | 2026-12-10 | ADR-02 dan env var: service role juga untuk lacak tiket (baca kolom publik satu laporan + signed URL foto), keputusan user |
+| 1.5 | 2026-12-10 | ADR-07 dan §4: fungsi kunci akun security definer (tanpa service role), keputusan user |
 
 ---
 
@@ -206,6 +207,7 @@ erDiagram
 | `serapan_bulanan` | `desa_id`, `bulan` date, `realisasi` bigint | PK (`desa_id`,`bulan`); data seed untuk grafik dasbor (§8) |
 
 - **Views:** `v_proyek_status` (dana terpakai, alarm + alasan per RULE-01, keterlambatan), `v_desa_skor` (tiga komponen + skor + tingkat per RULE-02), `v_desa_ringkasan` (belanja, realisasi, serapan, sisa, rata-rata progres), `v_laporan_publik` (tiket, desa, proyek, kategori, status, tanggal tiap langkah, penanda pelapor anonim/bernama; tanpa nama, WhatsApp, keterangan, lokasi, balasan, ringkasan AI, RULE-10).
+- **Functions (RULE-05, ADR-07):** `cek_kunci(email)` → jam terkunci atau null (email tak dikenal = null), `catat_gagal_masuk(email)`, `reset_gagal_masuk()`.
 - **Relations:** proyek 1–1 pos_anggaran (dana terpakai = realisasi pos, RULE-07); laporan opsional ke proyek.
 - **Migrations:** Supabase CLI, folder `supabase/migrations/`; seed di `supabase/seed.sql`.
 
@@ -219,7 +221,7 @@ erDiagram
 | ADR-04 | Jejak ditulis trigger Postgres pada `pos_anggaran`, `proyek`, `progres`, `laporan` (kolom status) | Tidak ada perubahan yang lolos dari jejak (RULE-08, RULE-09) | Tulis jejak di service |
 | ADR-05 | Komponen UI dibuat sendiri dengan Tailwind; tanpa UI kit atau template dasbor. Library fungsional boleh: Leaflet, Recharts, QR, zod | Aturan dilarang template (99-LOMBA §3, Q-LOMBA-4) | shadcn/ui, template admin |
 | ADR-06 | Seed menghitung tanggal relatif terhadap hari seed dijalankan (hari ini = hari "8 Des 2026" di sampel) | Cerita demo (lewat 8 hari, 43 hari tanpa update) tetap benar kapan pun demo direkam | Tanggal tetap |
-| ADR-07 | Kunci akun disimpan di `pengguna` dan dicek di route handler sebelum memanggil Supabase Auth | Supabase Auth tidak punya kunci per akun dengan durasi 15 menit (RULE-05) | Rate limit bawaan saja |
+| ADR-07 | Kunci akun disimpan di `pengguna` dan dicek di route handler sebelum memanggil Supabase Auth, lewat fungsi security definer `cek_kunci(email)`, `catat_gagal_masuk(email)` (anon) dan `reset_gagal_masuk()` (sesi sendiri); setelah kunci habis hitungan mulai dari nol | Supabase Auth tidak punya kunci per akun dengan durasi 15 menit (RULE-05) | Rate limit bawaan saja |
 | ADR-08 | Batas laporan memakai hash SHA-256 dari IP + `IP_HASH_SALT`, data > 24 jam dihapus saat insert | Tidak menyimpan IP mentah (NFR-08) | Simpan IP |
 | ADR-09 | Foto progres di bucket publik; foto laporan di bucket privat, dikirim sebagai signed URL 60 menit di lacak tiket dan area admin | Foto laporan bisa memuat hal pribadi | Semua publik |
 | ADR-10 | Ringkasan AI lewat Claude API, model dari `ANTHROPIC_MODEL` (default `claude-opus-5-5`); hasil disimpan di `laporan.ringkasan_ai`; gagal → pakai yang tersimpan atau pesan tidak tersedia. Dikerjakan setelah Must dan Should | F-18 Could, ditunda (PRD Q-PRD-1) | Teks tetap (mock) |

@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 11 SCR-06 Lacak tiket selesai (branch feat/beranda); layar publik SCR-01–06 lengkap. Berikutnya langkah 12 SCR-08 masuk + kunci akun + proteksi peran
+- **Active task**: Langkah 12 SCR-08 Masuk + kunci akun + proteksi peran selesai (branch feat/internal-auth); berikutnya langkah 13 SCR-09 dasbor admin
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -22,7 +22,7 @@
 | 01-BRD | Approved | 1.0 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.2 | PRD 1.0, DESIGN 3.3 | 0 |
-| 04-TDD | Approved | 1.4 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
+| 04-TDD | Approved | 1.5 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.0 | SRS 1.0, TDD 1.0 | 0 |
 | 05-UI-UX | Approved | 1.0 | PRD 1.0, SRS 1.0, API-SPEC 1.0, DESIGN 3.3 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
@@ -64,6 +64,7 @@
 | DEC-18 | 2026-12-10 | Laporan warga: maks 3 foto, keterangan maks 1000 karakter | Keputusan user (Q-SRS-1 bagian laporan) | SRS 1.2 FR-06 |
 | DEC-19 | 2026-12-10 | Teks SCR-05 mengikuti RULE-10: WhatsApp tidak dipakai mengirim pesan; janji "paling lambat 3 hari kerja" dibuang | Keputusan user; kanvas menjanjikan hal yang tidak dilakukan sistem | RULE-10, S-05 |
 | DEC-20 | 2026-12-10 | Lacak tiket memakai service role di server: baca satu laporan per tiket (tanpa nama, WhatsApp, ringkasan AI) + signed URL foto 60 menit | Keputusan user; foto laporan di bucket privat butuh kunci untuk ditandatangani | TDD 1.4 ADR-02 |
+| DEC-21 | 2026-12-10 | Kunci akun lewat fungsi SQL security definer (`cek_kunci`, `catat_gagal_masuk`, `reset_gagal_masuk`), bukan service role | Keputusan user; RULE-05 dicek sebelum ada sesi | TDD 1.5 ADR-07 |
 
 ---
 
@@ -999,3 +1000,15 @@
 - **Commit**: `feat: add ticket tracking page`
 - **Verification**: API-06 td-2611-0389 (huruf kecil) → Ditanggapi, balasan Sudarto, pelapor "bernama" tanpa nama; TD-2612-9999 → 404 (FR-08 AC2); TD-26 → 400; signed URL foto → 200 image/jpeg, path publik tanpa token → 400. Firefox: 0417 Ditinjau + "Belum ada balasan" + 2 foto termuat; 0389 balasan "Sudarto, Sekretaris Desa · 3 Des 2026" + avatar SD; 9999 → state tidak ditemukan + isian aria-invalid; format salah → pesan UI-UX §5.1; 360 tanpa scroll horizontal; tanpa console error; typecheck, lint, build lulus. FR-08 AC1 (0417 Ditanggapi) baru terpenuhi setelah admin membalas saat demo (00-INVENTORY: Ditinjau → Ditanggapi 3 Des lewat S-12a), bukan dari seed
 - Security: SEC-10 verified (format tiket dicek server); SEC-20 verified (404/400 tanpa detail internal); SEC-03 verified (service role hanya di repository server)
+
+### 2026-12-10 — Langkah 12: SCR-08 Masuk + kunci akun + proteksi peran (ref: FR-09, FR-10, FR-11, API-09, API-10, RULE-05, DEC-21)
+- Branch baru `feat/internal-auth` dari `feat/beranda` (aturan git: perubahan auth di branch sendiri; merge ke main ditunda atas permintaan user)
+- Migration `20261210140000_kunci_akun.sql` (disetujui user, DEC-21): `cek_kunci(email)`, `catat_gagal_masuk(email)` untuk anon, `reset_gagal_masuk()` untuk sesi sendiri; email tak dikenal diperlakukan sama dengan akun tidak terkunci; setelah kunci habis hitungan mulai dari nol. TDD 1.5 (ADR-07, §4)
+- Server: repository `auth.ts`, service `auth.ts` (validasi email + kata sandi 8–72, kunci sebelum Supabase Auth, pesan gagal umum, `wajibPeran`, `sesiInternal`), route `POST /api/v1/auth/login` (401/423/400) dan `POST /api/v1/auth/logout` (204 untuk API, 303 ke /masuk untuk form ShellInternal), `src/proxy.ts` (segarkan cookie sesi, tanpa sesi → /masuk atau 401 untuk /api/v1/admin|pengawas)
+- Cookie sesi dipaksa httpOnly + Secure (produksi) + SameSite=lax di setiap penulisan: `@supabase/ssr` tidak meneruskan httpOnly dari cookieOptions (aplikasi tidak memakai klien Supabase di browser)
+- UI: halaman `/masuk` (panel foto 1024+, kartu form, banner tunggal + fokus, ikon mata, sudah masuk → langsung ke dasbor) + FormMasuk; `/admin` dan `/pengawas` minimal dengan ShellInternal (isi dasbor menyusul langkah 13 dan 17, ditandai `shortcut:`); peran salah alamat diarahkan ke dasbor perannya (forbidden() butuh flag eksperimental)
+- **Commit**: `feat: add login, account lock and role guard`
+- **Verification**: curl: tanpa sesi /admin → 307 /masuk (FR-11 AC1); validasi → 400; admin Sukamaju → 200 tujuan /admin (FR-09 AC1); salah 4× → 401, ke-5 → 423, benar ke-6 → 423 "Coba lagi pukul 21.03" (FR-10 AC1); kunci dimundurkan → masuk 200, gagal_masuk=0 (FR-10 AC2); email asing 6× → selalu INVALID_CREDENTIALS (tidak bocor); pengawas → /pengawas; logout → 204 lalu /admin → 307. Firefox di build produksi (port 3100): banner gagal tanpa error per isian + fokus, ikon mata, masuk → /admin, cookie httpOnly tidak terbaca `document.cookie`, admin buka /pengawas → /admin tanpa isi pengawas, /masuk saat masuk → /admin, tombol Keluar → /masuk lalu /admin → /masuk, 360 tanpa panel foto & tanpa scroll horizontal, tanpa console error; typecheck, lint, build lulus. Hitungan gagal di DB dikembalikan ke 0 setelah tes
+- Security: SEC-13 verified (hash kata sandi oleh Supabase Auth, aplikasi tidak menyimpan kata sandi); SEC-14 verified (cookie httpOnly/Secure/SameSite di build produksi, keluar memanggil signOut); SEC-15 verified (RULE-05 lewat fungsi DB); SEC-16/SEC-18 verified untuk /admin, /pengawas, /api/v1/admin|pengawas (proxy + `wajibPeran` di halaman); SEC-21 verified (fungsi security definer hanya mengembalikan jam terkunci)
+- Belum terverifikasi: FR-11 AC2 (admin Sukamaju mengubah data Mekarjaya → FORBIDDEN) karena endpoint ubah data baru dibuat di langkah 14–16
+- Catatan: dev server port 3000 milik user belum memuat ulang perubahan cookie (masih tanpa HttpOnly di sana); restart dev server

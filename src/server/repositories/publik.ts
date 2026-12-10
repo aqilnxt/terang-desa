@@ -345,3 +345,12 @@ export async function ambilDesaRingkas(slug: string): Promise<BarisDesaRingkas |
   }
   return data ? { ...data, lat: data.lat === null ? null : Number(data.lat), lng: data.lng === null ? null : Number(data.lng) } : null;
 }
+
+/** Nama desa (admin) atau wilayah (pengawas) untuk top bar internal. */
+export async function ambilNamaLingkup(desaId: string | null, wilayahId: string | null): Promise<string> {
+  const db = supabasePublik();
+  const { data } = desaId
+    ? await db.from("desa").select("nama").eq("id", desaId).maybeSingle()
+    : await db.from("wilayah").select("nama").eq("id", wilayahId ?? "").maybeSingle();
+  return data ? (desaId ? `Desa ${data.nama}` : data.nama) : "";
+}
