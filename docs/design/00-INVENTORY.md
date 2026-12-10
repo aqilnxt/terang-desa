@@ -38,6 +38,7 @@ Shell publik: header (logo, nama desa aktif, Proyek, Jejak, Lapor, Lacak tiket) 
 | S-12a | Detail laporan + ubah status + balas (+ ringkasan AI) | OVERLAY | S-12 | F-11, F-18 | Admin | P0 | Internal · Admin | S-12-laporan/detail | — | Ringkasan AI = Could |
 | S-12b | Laporan — kosong (empty state) | STATE | S-12 | F-11 | Admin | P2 | Internal · Admin | S-12-laporan/kosong | — | Pola empty state, 1440 saja |
 | S-13 | Dasbor pengawas: semua desa, alarm, laporan, baca-saja | PAGE | — | F-12, F-13, F-17 | Pengawas | P0 | Internal · Pengawas | S-13-pengawas | — | |
+| S-14 | Tentang Terang Desa: tentang aplikasi, pengelola & kontak, kebijakan privasi, kredit & sumber data | PAGE | — | — | Warga | P1 | Publik | S-14-tentang | — | Dibuka dari footer (Tentang Terang Desa, Kebijakan privasi); kredit foto memenuhi keputusan Q-LOMBA-6 |
 
 Pola reuse (komponen, bukan surface): toast sukses/gagal, skeleton loading, empty state, dialog konfirmasi hapus, badge alarm, badge status tiket.
 
@@ -131,6 +132,8 @@ Pos anggaran Bidang 4 (dibuka di S-10b, dialog hapus pos Pelatihan UMKM):
 **Keterangan laporan TD-2612-0417 (S-06):** "Jalan di depan rumah sudah tiga minggu dibiarkan setengah jadi. Besi cor berserakan dan tidak ada pekerja sejak pertengahan November."
 
 **Ringkasan AI TD-2612-0417 (S-12a):** "Pelapor menyebut pengerjaan berhenti sejak pertengahan November dan besi cor dibiarkan. Data proyek cocok: dana 85% terpakai, progres fisik baru 25%, sudah lewat target 30 Nov." Sumber: TD-2612-0417 dan data proyek.
+
+**Pengelola & kontak (S-14, contoh):** Pemerintah Desa Sukamaju, Kec. Mekarsari · pemdes@sukamaju.desa.id · Balai Desa Sukamaju, Dusun Krajan · Senin–Jumat 08.00–15.00 WIB · Pengembang: [Nama tim] (belum diisi).
 
 **Jejak perubahan (contoh, S-07, urut terbaru per bulan):** 2026-11-28 14:12 · Sudarto · Rabat beton jalan RT 03 · realisasi Rp120.000.000 → Rp157.250.000.
 

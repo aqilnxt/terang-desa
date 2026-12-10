@@ -18,7 +18,7 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 3.2 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 3.3 | versions/V1-hangat.md 1.0 | 0 |
 | 99-LOMBA | Draft | 0.4 | PROMPT-AWAL 1.0 | 1 |
 
 ### Unfinished
@@ -861,3 +861,13 @@
 - 99-LOMBA 0.3 → 0.4: Q-LOMBA-6 Closed (keputusan user): aset berlisensi bebas boleh, kredit foto dicantumkan di halaman Tentang atau README
 - **Commit**: lihat git log
 - **Verification**: export S-04 1440 dan foto slider/timeline
+
+### 2026-12-10 — Layar baru S-14 Tentang Terang Desa
+- Keputusan user: satu halaman Tentang (bukan dua) berisi tentang aplikasi, pengelola & kontak, kebijakan privasi, kredit & sumber data; dibuat sebelum /vibe agar docs mencakupnya
+- 5 size (dari kerangka S-07: header, breadcrumb, Judul halaman, footer); 1024+ daftar isi sticky di kiri; header tanpa menu aktif
+- Footer publik (Desktop, Mobile): tautan "Kebijakan privasi" di kolom Tentang
+- Isi kebijakan privasi mengikuti perilaku layar yang ada (identitas opsional, publik tanpa nama/HP, hapus identitas lewat email); kredit: Unsplash, Lucide, Inter, OpenStreetMap, data contoh
+- Placeholder "[Nama tim]" di baris Pengembang menunggu nama tim dari user
+- MAP.md baris S-14; 00-INVENTORY S-14 + data kontak contoh; DESIGN.md 3.2 → 3.3; label + baris S-14 di page 02 Screens (tidy02.py)
+- **Commit**: lihat git log
+- **Verification**: export S-14 360, 768, 1024, 1440, 1920 dan footer 360

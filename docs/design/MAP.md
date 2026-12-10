@@ -112,6 +112,7 @@ Frame per ukuran: `<Chosen frame>/<size>` di page 02 Screens. Layer yang disembu
 | S-12a | S-12-laporan/detail | 02 Screens | 360, 1440 | 00-INVENTORY S-12a | — | — | Bottom bar internal, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal, Kartu ringkasan AI, Select |
 | S-12b | S-12-laporan/kosong | 02 Screens | 1440 | 00-INVENTORY S-12b | — | — | Button, Feedback, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
 | S-13 | S-13-pengawas | 02 Screens | 360, 1024, 1440 | 00-INVENTORY S-13 | — | — | Alarm banner, Bottom bar internal, Kartu daftar, Perbandingan desa, Peta kecamatan, Sidebar internal, Top bar internal |
+| S-14 | S-14-tentang | 02 Screens | 360, 768, 1024, 1440, 1920 | 00-INVENTORY S-14 | — | — | Footer publik, Header publik, Judul halaman |
 
 ## Catatan desain untuk kode
 - Motion & sticky: catatan di 01 Components (Label Motion): count-up 600 ms, grafik bertahap, hover kartu naik 2 px, reduced-motion, bar Lapor sticky S-04/360.

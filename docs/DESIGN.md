@@ -324,6 +324,7 @@ Satu pengecualian gradien: **scrim foto** di Hero Footer publik (dan foto hero l
 - **Halaman anggaran (S-10)**: tabel bertingkat bidang → pos. Baris bidang (Tabel Jenis=Anggaran, Row Default/Hover) punya chevron kanan dan tanpa menu; bidang yang dibuka memakai Row Terbuka (chevron bawah, latar surface-muted); pos di bawahnya memakai Row Pos (menjorok 48 = space/3xl, baris kedua jenis + lokasi, menu "…" untuk ubah realisasi / hapus pos). Anggaran dan Realisasi di tabel sama-sama angka penuh; daftar kartu 360 memakai format pendek dan bidang terbuka menampilkan daftar pos di blok surface-muted. Aksi layar: Tambah pos (Accent, top bar) dan menu per pos; tanpa filter bidang.
 - **Halaman proyek admin (S-11)**: tabel proyek punya kolom Update terakhir (tanggal pendek; lebih dari 30 hari ditulis "26 Okt · 43 hari" warna error-text); di 1024 kolom Anggaran disembunyikan agar nama proyek tidak terlipat; di 360 tiap kartu punya baris "Update terakhir …" dan uang format pendek. Tanpa filter lokasi. Form Tambah proyek: Anggaran satu baris penuh, lalu Tanggal mulai | Target selesai. Form Update progres hanya mengubah progres fisik, foto, dan catatan; Dana terpakai tampil baca-saja (blok surface-muted, "Diubah di Anggaran lewat Ubah realisasi.") karena pemiliknya S-10. Kotak foto di 360 berukuran 88.
 - **Halaman laporan admin (S-12)**: filter hanya Kategori + tab status (angka per tab di desktop; di 360 empat tab tanpa angka, padding 10). Detail laporan: Proyek, Kategori, Lokasi, Pelapor, keterangan pelapor (sama persis dengan yang dilihat warga di S-06), foto, Kartu ringkasan AI yang hanya merangkum tiket itu + data proyeknya dan menyebut sumbernya. State kosong: angka tab 0, ajakan "Lihat QR papan proyek".
+- **Halaman tentang (S-14)**: Judul halaman tanpa aksi; di 1024 ke atas daftar isi (240, sticky, item aktif secondary-subtle) di kiri dan kartu bagian di kanan; di 768 / 360 kartu bertumpuk. Kartu surface berborder radius xl (padding 32, 16 di 360): Apa itu Terang Desa, Pengelola dan kontak (label 160 text-secondary + nilai tebal; di 360 bertumpuk), Kebijakan privasi (poin bertitik secondary 6 px + tanggal diperbarui), Kredit dan sumber data. Header tanpa menu aktif. Footer publik kolom Tentang: Tentang Terang Desa, Panduan pakai, Kebijakan privasi.
 - **Sidebar internal**: badge angka hanya untuk hal yang perlu ditindak (Laporan = jumlah belum ditanggapi / laporan terbuka, Alarm = alarm aktif); Proyek dan Desa tanpa badge. Navigasi selalu sesuai peran: pengawas memakai Rail Pengawas di 1024 (Dasbor, Desa, Laporan, Alarm, Jejak) dan Bottom bar Aktif=Wilayah di 360 (Dasbor, Desa, Laporan, Alarm).
 - **Halaman dasbor pengawas (S-13)**: avatar desa memakai inisial nama desa (MJ, SM, SL). Kartu peta berjudul "Peta skor desa" (h3) tanpa angka total, karena total belanja sudah ada di kartu angka.
 - **Input Type=Password**: field dengan ikon eye 20 text-secondary di kanan (tombol tampil/sembunyi kata sandi, di kode wajib aria-label dan berganti eye-off saat terlihat).
@@ -371,7 +372,7 @@ Satu pengecualian gradien: **scrim foto** di Hero Footer publik (dan foto hero l
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 3.2 |
+| Version | 3.3 |
 | Updated | 2026-12-10 |
 | Derived from | docs/design/versions/V1-hangat.md 1.0 (variables kanvas koleksi V1, terang-desa.figcraft) |
 | Source | vibe skill + canvas (figcraft) + reference image (R-01) |
@@ -403,3 +404,4 @@ Satu pengecualian gradien: **scrim foto** di Hero Footer publik (dan foto hero l
 | 3.0 | 2026-12-10 | Retouch S-12: keterangan laporan disamakan dengan S-06, ringkasan AI sesuai data, baris Lokasi di detail, state kosong, filter Pelapor dibuang, empat tab di 360 |
 | 3.1 | 2026-12-10 | Retouch S-13: inisial avatar desa, badge sidebar pengawas, varian Sidebar Rail Pengawas dan Bottom bar Aktif=Wilayah, judul Peta skor desa |
 | 3.2 | 2026-12-10 | Audit: ukuran font di luar skala disamakan (Isi desa 13 → label-sm, angka uang terpakai → skala hero 68/52/38; subjudul Hero beranda 17 → body-lg) |
+| 3.3 | 2026-12-10 | Layar baru S-14 Tentang Terang Desa (pengelola & kontak, kebijakan privasi, kredit); tautan Kebijakan privasi di Footer publik |
