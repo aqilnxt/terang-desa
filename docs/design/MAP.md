@@ -112,7 +112,7 @@ Frame per ukuran: `<Chosen frame>/<size>` di page 02 Screens. Layer yang disembu
 | S-12a | S-12-laporan/detail | 02 Screens | 360, 1440 | SCR-12 | /admin/laporan | — | Bottom bar internal, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal, Kartu ringkasan AI, Select |
 | S-12b | S-12-laporan/kosong | 02 Screens | 1440 | SCR-12 | /admin/laporan | — | Button, Feedback, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
 | S-13 | S-13-pengawas | 02 Screens | 360, 1024, 1440 | SCR-13 | /pengawas | `src/app/pengawas/page.tsx` | Alarm banner, Bottom bar internal, Kartu daftar, Perbandingan desa, Peta kecamatan, Sidebar internal, Top bar internal |
-| S-14 | S-14-tentang | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-14 | /tentang | — | Footer publik, Header publik, Judul halaman |
+| S-14 | S-14-tentang | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-14 | /tentang | `src/app/tentang/page.tsx` | Footer publik, Header publik, Judul halaman |
 
 ## Catatan desain untuk kode
 - Motion & sticky: catatan di 01 Components (Label Motion): count-up 600 ms, grafik bertahap, hover kartu naik 2 px, reduced-motion, bar Lapor sticky S-04/360.

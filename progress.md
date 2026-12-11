@@ -1100,3 +1100,12 @@
 - **Verification**: curl build produksi: semua 5 catatan terbaru dulu, selisih realisasi 37.250.000 dan progres 15, alarm Rabat beton + Lampu jalan true (FR-21), filter anggaran 2 / laporan 1, q=sudarto 5, q berisi `%,)(` → 200 kosong (tanpa error), page 2 limit 3 → 2 baris, jenis salah / limit 0 → 400, desa tak ada → 404, DELETE → 405, insert anon ke tabel jejak lewat REST → 401 (FR-21 AC2, RULE-09). Browser 1440 dan 360: tanpa scroll horizontal, tab Laporan 1, cari "posyandu" 1, "zzzz" → state kosong, console tanpa error. typecheck, lint, build lulus
 - Belum diverifikasi: "Muat lebih banyak" di UI (data seed hanya 5, dicek lewat API page 2), tampilan 768/1024/1920, pembaca layar
 - Security: SEC-10 verified (validasi query + sanitasi q), RULE-09/RULE-10 verified (tabel tanpa policy tulis, tanpa nama pelapor), SEC-20 verified
+
+### 2026-12-11 — Langkah 19: SCR-14 Tentang + kredit (ref: FR-25, US-20)
+- `/tentang` statis: daftar isi sticky di 1024+ (tab geser horizontal di 360/768), kartu bagian dengan id `apa-itu`, `cara-melapor`, `panduan`, `pengelola`, `privasi`, `kredit` (tujuan tautan footer yang sudah ada). Isi dari SRS/TDD: privasi = RULE-10, ADR-08, ADR-09; batas foto dan keterangan dibaca dari `src/lib/laporan.ts`
+- Penyimpangan: daftar isi tanpa sorotan item aktif saat gulir (tautan jangkar saja); bagian Cara melapor dan Panduan pakai ditambah karena footer sudah menautkannya
+- **Belum terisi (butuh user)**: kredit fotografer Unsplash per foto (Q-UIUX-1; array `FOTO_UNSPLASH` di page kosong, tidak diisi tebakan, halaman baru menyebut "Unsplash" umum, padahal FR-25 AC2 minta kredit tiap fotografer); kontak (email/WhatsApp tim) tidak ada di docs sehingga tidak ditampilkan; peran anggota tim (Q-BRD-1) tidak ditulis
+- MAP.md: Code path S-14
+- **Commit**: `feat: add about page`
+- **Verification**: curl `/tentang` 200; Firefox: klik "Kebijakan privasi" di footer beranda → `/tentang#privasi` dan bagian terlihat di bawah header, 1440 dan 360 tanpa scroll horizontal, daftar isi sticky di 1440, console bersih. typecheck, lint, build lulus
+- Belum diverifikasi: tampilan 768/1024/1920, pembaca layar
