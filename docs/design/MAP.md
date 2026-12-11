@@ -96,7 +96,7 @@ Frame per ukuran: `<Chosen frame>/<size>` di page 02 Screens. Layer yang disembu
 | S-05b | S-05-lapor/terkirim | 02 Screens | 360, 1440 | SCR-05 | /lapor | — | Button, Chip status, Footer publik, Header publik, Stepper tiket |
 | S-06 | S-06-lacak | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-06 | /lacak | S-06a | Avatar, Button, Chip status, Footer publik, Header publik, Input, Isi laporan, Proyek terpilih, Stepper tiket |
 | S-06a | S-06-lacak/tidak-ditemukan | 02 Screens | 360, 1440 | SCR-06 | /lacak | — | Button, Feedback, Footer publik, Header publik, Input |
-| S-07 | S-07-jejak | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-07 | /desa/[slug]/jejak | — | Baris jejak, Button, Footer publik, Header publik, Input, Judul halaman, Segmented |
+| S-07 | S-07-jejak | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-07 | /desa/[slug]/jejak | `src/app/desa/[slug]/jejak/page.tsx`, `src/components/desa/DaftarJejak.tsx` | Baris jejak, Button, Footer publik, Header publik, Input, Judul halaman, Segmented |
 | S-08 | S-08-masuk | 02 Screens | 360, 1024, 1440 | SCR-08 | /masuk | S-08a | Button, Input, Logo |
 | S-08a | S-08-masuk/error | 02 Screens | 360, 1440 | SCR-08 | /masuk | — | Button, Input, Logo |
 | S-09 | S-09-admin | 02 Screens | 360, 1024, 1440 | SCR-09 | /admin | — | Alarm banner, Bottom bar internal, Grafik serapan bulanan, Icon button, Jadwal proyek, Judul halaman, KPI card, Kartu daftar, Sidebar internal, Tabel, Top bar internal |

@@ -10,12 +10,12 @@ type Props = {
   desaSlug?: string;
 };
 
-const KOLOM = [
+const kolom = (desaSlug?: string) => [
   {
     judul: "Untuk warga",
     tautan: [
       { label: "Proyek desa", href: "/#peringkat" },
-      { label: "Jejak perubahan", href: "/#peringkat" },
+      { label: "Jejak perubahan", href: desaSlug ? `/desa/${desaSlug}/jejak` : "/#peringkat" },
       { label: "Lacak tiket", href: "/lacak" },
       { label: "Cara melapor", href: "/tentang#cara-melapor" },
     ],
@@ -69,7 +69,7 @@ export function FooterPublik({ ajakan = true, desaSlug }: Props) {
             <p className="text-body-md text-text-secondary">Anggaran dan proyek desa bisa dilihat, dipantau, dan dilaporkan siapa saja.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 md:grid-cols-3">
-            {KOLOM.map((k) => (
+            {kolom(desaSlug).map((k) => (
               <div key={k.judul} className="flex flex-col gap-2">
                 <p className="text-body-md font-semibold">{k.judul}</p>
                 {k.tautan.map((t) => (

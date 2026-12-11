@@ -1089,3 +1089,14 @@
 - **Verification**: curl build produksi port 3100: pengawas → 200, wilayah Mekarsari belanja 3.409.500.000 serapan 61 (cocok API-SPEC), 3 desa, 5 alarm (Sukamaju 2, Sidoluhur 3 = FR-19 AC1), tanpa "whatsapp" di payload; tanpa sesi 401; admin 403; pengawas PATCH laporan 403 (FR-19 AC2). Browser 1440 dan 360: tanpa scroll horizontal, 3 pin, tanpa tombol di main, console tanpa error. typecheck, lint, build lulus
 - Belum diverifikasi: tampilan 1024, tile OSM dengan koneksi lambat, pembaca layar; baris peringkat 360 diperbaiki (panah disembunyikan) tapi tidak dicek ulang
 - Security: SEC-16/17 verified (cekApi pengawas + RLS wilayah), RULE-10/RULE-12 verified, SEC-20 verified
+
+### 2026-12-11 — Langkah 18: SCR-07 Jejak perubahan (ref: FR-21, API-07, RULE-08, RULE-09, RULE-10)
+- `src/lib/jejak.ts`: `selisihJejak`, `nilaiJejak` (Rp, %, label status, tanggal), `labelSelisih` (+Rp54,5 jt, +15 poin); repository publik `ambilJejak` (filter jenis, cari nama objek/pelaku dengan karakter filter PostgREST dibuang, rentang halaman, total, tanggal data pertama); service `jejak.ts` `dataJejak` (validasi jenis/page/limit ≤ 100 → VALIDATION_ERROR, desa tak ada → NOT_FOUND, alarm objek saat ini dari `ambilProyekDesa`, tautan objek)
+- Route API-07 `GET /api/v1/desa/{slug}/jejak`
+- UI `/desa/[slug]/jejak`: breadcrumb, judul + "Catatan tidak bisa diubah atau dihapus.", cari (tunda 300 ms) + Segmented Semua/Anggaran/Proyek/Laporan, daftar per bulan, baris (pelaku + jabatan, aksi, objek + chip Alarm, nilai lama → baru + selisih, waktu), "Menampilkan n dari total · data sejak …", "Muat lebih banyak", kosong "Belum ada perubahan tercatat.", skeleton. Footer publik: tautan Jejak mengarah ke jejak desa
+- Penyimpangan: seed memakai `objek_tipe` "bidang" untuk pos non-proyek (SQL trigger menulis "pos"); keduanya diarahkan ke SCR-02. Tanpa ikon per aksi
+- MAP.md: Code path S-07
+- **Commit**: `feat: add change log page`
+- **Verification**: curl build produksi: semua 5 catatan terbaru dulu, selisih realisasi 37.250.000 dan progres 15, alarm Rabat beton + Lampu jalan true (FR-21), filter anggaran 2 / laporan 1, q=sudarto 5, q berisi `%,)(` → 200 kosong (tanpa error), page 2 limit 3 → 2 baris, jenis salah / limit 0 → 400, desa tak ada → 404, DELETE → 405, insert anon ke tabel jejak lewat REST → 401 (FR-21 AC2, RULE-09). Browser 1440 dan 360: tanpa scroll horizontal, tab Laporan 1, cari "posyandu" 1, "zzzz" → state kosong, console tanpa error. typecheck, lint, build lulus
+- Belum diverifikasi: "Muat lebih banyak" di UI (data seed hanya 5, dicek lewat API page 2), tampilan 768/1024/1920, pembaca layar
+- Security: SEC-10 verified (validasi query + sanitasi q), RULE-09/RULE-10 verified (tabel tanpa policy tulis, tanpa nama pelapor), SEC-20 verified

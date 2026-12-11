@@ -364,3 +364,60 @@ export async function ambilUpdateTerakhirDesa(desaId: string): Promise<string | 
   const { data } = await supabasePublik().from("proyek").select("update_terakhir").eq("desa_id", desaId).order("update_terakhir", { ascending: false }).limit(1).maybeSingle();
   return data?.update_terakhir ?? null;
 }
+
+export type BarisJejak = {
+  id: string;
+  waktu: string;
+  pelaku: string;
+  jabatan: string;
+  aksi: string;
+  jenis: "anggaran" | "proyek" | "laporan";
+  objekId: string | null;
+  objekTipe: string;
+  objekNama: string;
+  nilaiLama: string | null;
+  nilaiBaru: string | null;
+  satuan: "rupiah" | "persen" | "status" | "teks";
+};
+
+/** Jejak satu desa, terbaru dulu (RULE-09: hanya baca). q mencari nama objek atau pelaku. */
+export async function ambilJejak(desaId: string, o: { jenis?: string; q?: string; dari: number; jumlah: number }): Promise<{ baris: BarisJejak[]; total: number; sejak: string | null }> {
+  const db = supabasePublik();
+  let kueri = db
+    .from("jejak")
+    .select("id, waktu, pelaku_nama, pelaku_jabatan, aksi, jenis, objek_id, objek_tipe, objek_nama, nilai_lama, nilai_baru, satuan", { count: "exact" })
+    .eq("desa_id", desaId);
+  if (o.jenis) {
+    kueri = kueri.eq("jenis", o.jenis as BarisJejak["jenis"]);
+  }
+  if (o.q) {
+    // karakter pemisah filter PostgREST dan wildcard dibuang dari masukan
+    const aman = o.q.replace(/[%_,()*\\]/g, " ").trim();
+    kueri = kueri.or(`objek_nama.ilike.%${aman}%,pelaku_nama.ilike.%${aman}%`);
+  }
+  const [hasil, awal] = await Promise.all([
+    kueri.order("waktu", { ascending: false }).range(o.dari, o.dari + o.jumlah - 1),
+    db.from("jejak").select("waktu").eq("desa_id", desaId).order("waktu", { ascending: true }).limit(1).maybeSingle(),
+  ]);
+  if (hasil.error) {
+    throw hasil.error;
+  }
+  return {
+    baris: (hasil.data ?? []).map((r) => ({
+      id: r.id,
+      waktu: r.waktu,
+      pelaku: r.pelaku_nama,
+      jabatan: r.pelaku_jabatan,
+      aksi: r.aksi,
+      jenis: r.jenis,
+      objekId: r.objek_id,
+      objekTipe: r.objek_tipe,
+      objekNama: r.objek_nama,
+      nilaiLama: r.nilai_lama,
+      nilaiBaru: r.nilai_baru,
+      satuan: r.satuan,
+    })),
+    total: hasil.count ?? 0,
+    sejak: awal.data?.waktu ?? null,
+  };
+}
