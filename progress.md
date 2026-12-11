@@ -1085,7 +1085,7 @@
 - UI `/pengawas`: kartu Belanja/Serapan/Alarm, banner alarm (daftar proyek + alasan, terbanyak per desa) atau "Tidak ada alarm aktif di wilayah ini.", Peringkat desa (skor ring, tautan ke /desa/slug), Peta skor desa (komponen baru PetaDesa: pin berisi inisial + skor, legenda berlabel), daftar laporan semua desa; badge sidebar laporan + alarm; tanpa satu pun tombol ubah
 - Penyimpangan dari kanvas: frame punya 1 kartu alarm ringkas, kode menampilkan daftar semua alarm; kartu angka wilayah ditambah dari SRS FR-19; sidebar "Jejak" belum punya halaman (ikut langkah jejak internal)
 - MAP.md: Code path S-13 dan Peta kecamatan
-- **Commit**: —
+- **Commit**: `feat: add supervisor dashboard`
 - **Verification**: curl build produksi port 3100: pengawas → 200, wilayah Mekarsari belanja 3.409.500.000 serapan 61 (cocok API-SPEC), 3 desa, 5 alarm (Sukamaju 2, Sidoluhur 3 = FR-19 AC1), tanpa "whatsapp" di payload; tanpa sesi 401; admin 403; pengawas PATCH laporan 403 (FR-19 AC2). Browser 1440 dan 360: tanpa scroll horizontal, 3 pin, tanpa tombol di main, console tanpa error. typecheck, lint, build lulus
 - Belum diverifikasi: tampilan 1024, tile OSM dengan koneksi lambat, pembaca layar; baris peringkat 360 diperbaiki (panah disembunyikan) tapi tidak dicek ulang
 - Security: SEC-16/17 verified (cekApi pengawas + RLS wilayah), RULE-10/RULE-12 verified, SEC-20 verified
