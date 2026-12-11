@@ -72,7 +72,7 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Header kolom | Icon: Pengguna, Proyek, Status, Lokasi, Desa, Belanja, Serapan | 24623 | — |
 | Sel header | Urut: Tidak, Turun, Naik, Bisa | 24778 | — |
 | Nav item sidebar | Size: Expanded, Rail; State: Focus, Active, Hover, Default | 32327 | `src/components/internal/ShellInternal.tsx` |
-| Peta kecamatan | Size: Desktop, Mobile (judul Peta skor desa) | 38070 | — |
+| Peta kecamatan | Size: Desktop, Mobile (judul Peta skor desa) | 38070 | `src/components/pengawas/PetaDesa.tsx` |
 | Panel alarm | Size: Desktop, Mobile (ringkas: penjelasan + chip selisih, tanpa bar) | 38410 | `src/components/proyek/PanelAlarm.tsx` |
 | Papan proyek | — | 38563 | `src/components/beranda/CaraKerja.tsx (PapanProyek)` |
 | Langkah alur | — | 38596 | `src/components/beranda/CaraKerja.tsx (LangkahAlur)` |
@@ -111,7 +111,7 @@ Frame per ukuran: `<Chosen frame>/<size>` di page 02 Screens. Layer yang disembu
 | S-12 | S-12-laporan | 02 Screens | 360, 1024, 1440 | SCR-12 | /admin/laporan | S-12a, S-12b | Bottom bar internal, Button, Chip status, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
 | S-12a | S-12-laporan/detail | 02 Screens | 360, 1440 | SCR-12 | /admin/laporan | — | Bottom bar internal, Chip status, Input, Overlay, Segmented, Sidebar internal, Tabel, Top bar internal, Kartu ringkasan AI, Select |
 | S-12b | S-12-laporan/kosong | 02 Screens | 1440 | SCR-12 | /admin/laporan | — | Button, Feedback, Input, Segmented, Sidebar internal, Tabel, Top bar internal |
-| S-13 | S-13-pengawas | 02 Screens | 360, 1024, 1440 | SCR-13 | /pengawas | — | Alarm banner, Bottom bar internal, Kartu daftar, Perbandingan desa, Peta kecamatan, Sidebar internal, Top bar internal |
+| S-13 | S-13-pengawas | 02 Screens | 360, 1024, 1440 | SCR-13 | /pengawas | `src/app/pengawas/page.tsx` | Alarm banner, Bottom bar internal, Kartu daftar, Perbandingan desa, Peta kecamatan, Sidebar internal, Top bar internal |
 | S-14 | S-14-tentang | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-14 | /tentang | — | Footer publik, Header publik, Judul halaman |
 
 ## Catatan desain untuk kode
