@@ -7,7 +7,7 @@ import { MAKS_FOTO } from "@/lib/laporan";
 import { cx } from "@/lib/cx";
 
 /** Upload foto (State Kosong/Terisi/Error): pilih dari kamera atau galeri, pratinjau, hapus per foto. */
-export function UploadFoto({ foto, onUbah, error }: { foto: File[]; onUbah: (f: File[]) => void; error?: string }) {
+export function UploadFoto({ foto, onUbah, error, maks = MAKS_FOTO, label = "Foto bukti" }: { foto: File[]; onUbah: (f: File[]) => void; error?: string; maks?: number; label?: string }) {
   const input = useRef<HTMLInputElement>(null);
   const pratinjau = useMemo(() => foto.map((f) => URL.createObjectURL(f)), [foto]);
   useEffect(() => () => pratinjau.forEach((u) => URL.revokeObjectURL(u)), [pratinjau]);
@@ -15,7 +15,7 @@ export function UploadFoto({ foto, onUbah, error }: { foto: File[]; onUbah: (f: 
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor="foto" className="text-body-md font-semibold">
-        Foto bukti
+        {label}
       </label>
       {foto.length > 0 && (
         <ul className="flex flex-wrap gap-2">
@@ -34,7 +34,7 @@ export function UploadFoto({ foto, onUbah, error }: { foto: File[]; onUbah: (f: 
           ))}
         </ul>
       )}
-      {foto.length < MAKS_FOTO && (
+      {foto.length < maks && (
         <button
           type="button"
           onClick={() => input.current?.click()}
@@ -46,7 +46,7 @@ export function UploadFoto({ foto, onUbah, error }: { foto: File[]; onUbah: (f: 
         >
           <Camera className="mb-2 size-5" strokeWidth={1.75} aria-hidden />
           <span className="text-body-md font-semibold">Ambil foto atau pilih dari galeri</span>
-          <span className="text-label-sm font-normal text-text-secondary">JPG/PNG, maks 5 MB per foto, paling banyak {MAKS_FOTO} foto</span>
+          <span className="text-label-sm font-normal text-text-secondary">JPG/PNG, maks 5 MB per foto, paling banyak {maks} foto</span>
         </button>
       )}
       <input

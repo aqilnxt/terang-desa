@@ -80,10 +80,12 @@ export type BarisProyek = {
   kodePapan: string;
   sumberDana: string;
   updateTerakhir: string;
+  bidangId: number;
+  posId: string;
 };
 
 const KOLOM_PROYEK =
-  "id, desa_id, nama, lokasi, lat, lng, anggaran, realisasi, dana_terpakai, progres, status, alarm, selisih_poin, terlambat_hari, hari_tanpa_update, tanggal_mulai, target_selesai, pelaksana, kode_papan, sumber_dana, update_terakhir";
+  "id, desa_id, pos_id, bidang_id, nama, lokasi, lat, lng, anggaran, realisasi, dana_terpakai, progres, status, alarm, selisih_poin, terlambat_hari, hari_tanpa_update, tanggal_mulai, target_selesai, pelaksana, kode_papan, sumber_dana, update_terakhir";
 
 type Mentah = Record<string, unknown>;
 
@@ -110,6 +112,8 @@ function keProyek(r: Mentah): BarisProyek {
     kodePapan: r.kode_papan as string,
     sumberDana: r.sumber_dana as string,
     updateTerakhir: r.update_terakhir as string,
+    bidangId: r.bidang_id as number,
+    posId: r.pos_id as string,
   };
 }
 

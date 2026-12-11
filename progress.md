@@ -8,10 +8,10 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 14 SCR-10 Kelola anggaran selesai (branch feat/internal-auth, belum di-commit); berikutnya langkah 15 SCR-11 kelola proyek + progres + QR
-- **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
+- **Active task**: Langkah 15 SCR-11 Kelola proyek + progres + QR selesai (branch feat/internal-auth, belum di-commit); berikutnya langkah 16 SCR-12 kelola laporan
+- **Deadline**: 2026-12-18 (7 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
-- **Last updated**: 2026-12-10
+- **Last updated**: 2026-12-11
 
 ### Documentation Status
 
@@ -70,6 +70,9 @@
 | DEC-25 | 2026-12-10 | Foto diperkecil di browser sebelum dikirim (lapor + progres), server tetap batas 5 MB | Keputusan user; batas body Vercel ~4,5 MB | TDD 1.6 ADR-12 |
 | DEC-26 | 2026-12-11 | Ubah realisasi tanpa isian "Alasan perubahan" (kanvas S-10a); modal hanya anggaran + realisasi + pratinjau jejak | Keputusan user; SRS FR-13, API-14, dan tabel jejak tidak punya alasan | SRS FR-13 |
 | DEC-27 | 2026-12-11 | Kelola anggaran tanpa tab Pendapatan (kanvas S-10); total pendapatan di kartu angka atas | Keputusan user; pendapatan hanya satu angka total | S-10 |
+| DEC-28 | 2026-12-11 | Foto progres diunggah dengan sesi admin lewat policy Storage baru (`admin_unggah_progres`, `admin_hapus_progres`: folder pertama = proyek desa admin), bukan service role | Keputusan user; ADR-02 tetap utuh | migration 20261211000000, FR-15 |
+| DEC-29 | 2026-12-11 | Form proyek ikut SRS FR-14: isian Lokasi (teks) + Pelaksana ditambah, titik peta opsional, "Foto kondisi awal" kanvas S-11a tidak dipakai | Keputusan user; foto masuk lewat Update progres | SRS FR-14, API-17 |
+| DEC-30 | 2026-12-11 | QR papan berisi `${SITE_URL}/proyek/{id}` (API-20), bukan URL pendek `/p/RBT-03` di kanvas S-11c | Keputusan user; tanpa route baru | API-20, FR-16 |
 
 ---
 
@@ -1043,3 +1046,19 @@
 - **Verification**: curl di build produksi: GET 5 bidang; realisasi Rabat beton 120 jt → 157,25 jt → 200, 2 jejak baru "mengubah realisasi … oleh Sudarto", dana terpakai publik 85 (FR-13 AC1); 190 jt → 400 isian `realisasi` (FR-13 AC2); admin Sukamaju PATCH pos Mekarjaya → 403 FORBIDDEN dan nilai tetap (FR-11 AC2); hapus pos proyek → 409 POS_IN_USE; tambah lalu hapus → 201/204 + jejak tambah & hapus; validasi tambah → 400 tiga isian; pengawas → 403; tanpa sesi → 401. Firefox: buka-tutup bidang, error melebihi anggaran lalu hilang setelah dibetulkan, pratinjau jejak, toast + baris diperbarui, POS_IN_USE di dialog, Esc menutup dialog, tambah via `?tambah=1` → URL bersih, hapus → pos hilang, 360 kartu tanpa scroll horizontal, tanpa console error, log server bersih. `npm run db:reset` setelah tes (data seed kembali). typecheck, lint, build lulus
 - Security: SEC-10 verified (validasi server `validasiPos`); SEC-16/SEC-17 verified (cekApi + cek desa pemilik pos + RLS admin_tulis); SEC-20 verified (pesan umum per kode)
 - Catatan: dev server port 3000 milik user tidak berjalan saat tes (dites di build produksi port 3100 milik sesi ini, sudah dimatikan)
+
+### 2026-12-11 — Langkah 15: SCR-11 Kelola proyek + progres + QR (ref: FR-14, FR-15, FR-16, API-16–API-20, RULE-01, RULE-07, RULE-08, RULE-11, DEC-28–30)
+- `src/lib/proyek.ts`: `validasiProyek` (tambah semua wajib; ubah digabung nilai lama, anggaran ≥ realisasi, target ≥ mulai), `validasiProgres` (0–100, catatan 20–1000, foto 1–5 JPG/PNG ≤ 5 MB), `kodePapan` (huruf awal + konsonan kata pertama + nomor urut per desa, "Rabat…" → RBT-04); self-check assert lulus
+- Migration `20261211000000_foto_progres_admin.sql` (DEC-28): policy Storage insert/delete foto-progres untuk folder proyek milik desa admin; diterapkan dengan `supabase migration up`
+- Repository admin: `simpanProyekBaru` (pos realisasi 0 lalu proyek; pos dihapus lagi bila proyek gagal), `ubahProyekDb` (proyek + pos terhubung), `simpanProgres` (unggah foto sesi admin → progres → baris foto; unggahan dibersihkan bila gagal). `BarisProyek` ditambah `bidangId`, `posId`
+- Service `proyek.ts` (daftar, tambah, ubah, progres, QR, cek proyek milik desa → FORBIDDEN, `alarmDari` bentuk Alarm API-SPEC); route API-16 GET, API-17 POST, API-18 PATCH, API-19 POST multipart, API-20 GET png/svg
+- Helper dipindah ke `src/lib` supaya service tidak saling impor: `tahunIni` (format.ts), `tipeAsli` (laporan.ts); `kecilkan` di FormLapor diekspor untuk form progres
+- UI: halaman `/admin/proyek` (cari + Segmented status, `?status=` dan `?tambah=1` dari dasbor), KelolaProyek (tabel 768+, kartu 360, menu "…" Update progres / QR papan / Ubah, update terakhir > 30 hari ditandai kecuali proyek selesai), form drawer S-11a, update progres S-11b (dana terpakai baca-saja), QR S-11c (Unduh PNG, Cetak lewat CSS print), toast S-11d. Komponen baru KartuQr; Overlay dapat varian drawer + `className`; Toast dapat baris isi; UploadFoto dapat `maks`/`label`; PilihLokasi dapat `judul`/`pusat`
+- Bug ditemukan & diperbaiki: `key` pemasang ulang untuk `?tambah=1` menghapus toast setelah simpan → diganti penyesuaian state saat prop berubah; Talud selesai ikut ditandai "84 hari"
+- Penyimpangan: tanpa Foto kondisi awal (DEC-29), QR tanpa URL pendek (DEC-30), tanpa "Gunakan lokasi saya", tanpa ikon urut kolom, tanpa tombol tutup di toast; petunjuk "Maksimal 80 karakter" tidak dipakai (DEC-24). API-SPEC API-19 menulis `catatan?` opsional, kode ikut SRS 1.3 (wajib) — bagian dari API-SPEC yang stale
+- MAP.md: Code path Overlay (semua varian), Tabel (Proyek), Kartu QR
+- **Commit**: `feat: add project management, progress and QR`
+- **Verification**: curl di build produksi port 3100: API-16 urut alarm dulu + filter `status=alarm&q=lampu`; API-17 target < mulai → 400 `targetSelesai` (FR-14 AC2), kosong → 6 isian, valid → 201 RBT-04 realisasi 0; jejak di DB: menambah pos + menambah proyek (FR-14 AC1), ubah target + anggaran tercatat; API-18 anggaran < realisasi → 400; API-19 tanpa foto → 400 `foto` (FR-15 AC2), progres 120 + catatan pendek → 400, berkas bukan gambar → 415, RBT-03 25 → 40 dengan 1 foto → 201 + jejak 25 → 40 (FR-15 AC1), foto di Storage + baris foto, URL publik 200; API-20 png 720×720 + svg, QR dibaca zbarimg = `/proyek/{id}` (FR-16 AC1); proyek Mekarjaya → 403 untuk PATCH, progres, QR (FR-16 AC2, FR-11); pengawas → 403; tanpa sesi → 401; id acak → 404. Firefox 1440: tabel, error isian progres, simpan progres → toast "Progres tersimpan" + baris 70%, QR tampil + nama unduhan `qr-RBT-03.png`, Esc menutup, Tambah dari top bar → drawer, error target, simpan → toast + URL bersih; 360: kartu tanpa scroll horizontal, drawer Ubah penuh layar terisi data lama; console tanpa error, log server bersih. typecheck, lint, build lulus
+- Belum diverifikasi: hasil Cetak (dialog print), peta OSM (tile tidak termuat di browser tes), tampilan 1024, form lapor (SCR-05) setelah UploadFoto/PilihLokasi diberi prop baru (hanya typecheck/build)
+- Data tes masih di DB lokal: proyek "Rabat beton jalan RT 05", "Drainase gang Melati", "Sumur bor RT 04", progres RBT-03 40% dan Posyandu 70% (belum `npm run db:reset`)
+- Security: SEC-10 verified (validasi server + tipe dari isi berkas); SEC-11 n/a (QR lewat `<img>`); SEC-16/17/18 verified (cekApi + cek desa pemilik + RLS + policy Storage); SEC-20 verified (pesan umum); SEC-21 verified (policy Storage baru dibatasi folder proyek desa admin, tulis memakai sesi)

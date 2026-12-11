@@ -46,3 +46,8 @@ export function hariLalu(waktu: string | Date, sekarang: Date = new Date()): num
   const hari = (d: Date) => new Date(d.toLocaleDateString("en-CA", { timeZone: ZONA })).getTime();
   return Math.round((hari(sekarang) - hari(new Date(waktu))) / 86_400_000);
 }
+
+/** Tahun berjalan di zona Asia/Jakarta (APBDes aktif). */
+export function tahunIni(): number {
+  return Number(new Intl.DateTimeFormat("en", { year: "numeric", timeZone: ZONA }).format(new Date()));
+}

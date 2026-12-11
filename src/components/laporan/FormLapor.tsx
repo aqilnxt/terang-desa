@@ -45,7 +45,7 @@ type Banner = { judul: string; isi?: string };
 type Terkirim = { tiket: string; diterimaPada: string; nama: string };
 
 /** Foto yang lolos batas diperkecil di browser (sisi terpanjang 1600 px, JPEG) supaya total kiriman muat di batas body Vercel; EXIF ikut terbuang. */
-async function kecilkan(f: File): Promise<File> {
+export async function kecilkan(f: File): Promise<File> {
   if (!TIPE_FOTO.includes(f.type) || f.size > MAKS_UKURAN_FOTO) {
     return f;
   }

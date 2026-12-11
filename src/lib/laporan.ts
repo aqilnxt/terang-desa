@@ -68,3 +68,14 @@ export function validasiLaporan(x: IsianLaporan): Record<string, string> {
   }
   return e;
 }
+
+/** Tipe dari isi berkas, bukan dari nama atau tipe kiriman klien. */
+export function tipeAsli(b: Uint8Array): "image/jpeg" | "image/png" | null {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) {
+    return "image/jpeg";
+  }
+  if ([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((x, i) => b[i] === x)) {
+    return "image/png";
+  }
+  return null;
+}

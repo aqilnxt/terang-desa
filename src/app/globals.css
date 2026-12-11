@@ -215,3 +215,19 @@
 .popup-proyek .leaflet-popup-tip-container {
   display: none;
 }
+
+/* Cetak QR papan proyek (S-11c): hanya Kartu QR yang tercetak */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .cetak-qr,
+  .cetak-qr * {
+    visibility: visible;
+  }
+  .cetak-qr {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+  }
+}

@@ -1,9 +1,8 @@
 import "server-only";
 import { validasiPos, type IsianPos } from "@/lib/anggaran";
+import { tahunIni } from "@/lib/format";
 import { ambilAnggaranDesa, ambilPos, hapusPosDb, simpanPosBaru, ubahPosDb, type BarisPos } from "@/server/repositories/admin";
 import type { Pengguna } from "@/server/services/auth";
-
-const tahunIni = () => Number(new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date()));
 
 export type BidangAnggaran = { id: number; nama: string; anggaran: number; realisasi: number; pos: BarisPos[] };
 

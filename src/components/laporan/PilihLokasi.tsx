@@ -13,7 +13,22 @@ const IKON_PIN =
   '<svg viewBox="0 0 24 24" width="32" height="32" fill="#ffffff" stroke="#1a1c1f" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>';
 
 /** Pilih lokasi (State Kosong/Terpilih): peta kecil, pin bisa dipindah setelah "Ubah titik". */
-export function PilihLokasi({ titik, label, onUbah, error }: { titik: Titik | null; label: string | null; onUbah: (t: Titik) => void; error?: string }) {
+export function PilihLokasi({
+  titik,
+  label,
+  onUbah,
+  error,
+  judul = "Lokasi kejadian",
+  pusat,
+}: {
+  titik: Titik | null;
+  label: string | null;
+  onUbah: (t: Titik) => void;
+  error?: string;
+  judul?: string;
+  /** Pusat peta saat belum ada titik. */
+  pusat?: Titik | null;
+}) {
   const wadah = useRef<HTMLDivElement>(null);
   const peta = useRef<{ map: PetaLeaflet; pin: Marker } | null>(null);
   const [ubah, setUbah] = useState(false);
@@ -21,7 +36,7 @@ export function PilihLokasi({ titik, label, onUbah, error }: { titik: Titik | nu
   useEffect(() => {
     ubahRef.current = onUbah;
   });
-  const awal = useRef(titik);
+  const awal = useRef(titik ?? pusat ?? null);
 
   useEffect(() => {
     let batal = false;
@@ -78,7 +93,7 @@ export function PilihLokasi({ titik, label, onUbah, error }: { titik: Titik | nu
   return (
     <div className="flex flex-col gap-2">
       <p id="lokasi-label" className="text-body-md font-semibold">
-        Lokasi kejadian
+        {judul}
       </p>
       {/* kelas dinamis di pembungkus: Leaflet menambah kelas sendiri ke div peta, jangan ditimpa React */}
       <div className={cx("isolate overflow-hidden rounded-lg border", error ? "border-error" : "border-border", ubah && "cursor-crosshair")}>

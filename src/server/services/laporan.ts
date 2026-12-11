@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { rapikanWa, validasiLaporan, type Kategori } from "@/lib/laporan";
+import { rapikanWa, tipeAsli, validasiLaporan, type Kategori } from "@/lib/laporan";
 import { ambilDesaRingkas, ambilFotoTerbaru, ambilProyek, type BarisProyek } from "@/server/repositories/publik";
 import {
   ambilLaporanTiket,
@@ -21,17 +21,6 @@ export type HasilKirim =
   | { ok: true; tiket: string; diterimaPada: string }
   | { ok: false; code: "VALIDATION_ERROR" | "FILE_TOO_LARGE" | "UNSUPPORTED_FILE"; fields: Record<string, string> }
   | { ok: false; code: "RATE_LIMITED" | "NOT_FOUND" };
-
-/** Tipe dari isi berkas, bukan dari nama atau tipe kiriman klien. */
-function tipeAsli(b: Uint8Array): "image/jpeg" | "image/png" | null {
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) {
-    return "image/jpeg";
-  }
-  if ([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((x, i) => b[i] === x)) {
-    return "image/png";
-  }
-  return null;
-}
 
 function hashIp(ip: string): string {
   const garam = process.env.IP_HASH_SALT;

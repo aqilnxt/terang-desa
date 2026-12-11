@@ -158,3 +158,87 @@ export async function hapusPosDb(id: string): Promise<"ok" | "dipakai" | "ditola
   }
   return data?.length ? "ok" : "ditolak";
 }
+
+export type ProyekBaru = {
+  desa_id: string;
+  nama: string;
+  lokasi: string;
+  lat: number | null;
+  lng: number | null;
+  tanggal_mulai: string;
+  target_selesai: string;
+  pelaksana: string | null;
+  kode_papan: string;
+};
+
+/** Pos proyek (realisasi 0) lalu proyeknya (FR-14 Behavior 1); jejak keduanya ditulis trigger (RULE-08). */
+export async function simpanProyekBaru(pos: { apbdes_id: string; bidang_id: number; nama: string; keterangan: string; anggaran: number }, proyek: ProyekBaru): Promise<string> {
+  const db = await supabaseSesi();
+  const { data: p, error } = await db.from("pos_anggaran").insert({ ...pos, realisasi: 0 }).select("id").single();
+  if (error) {
+    throw error;
+  }
+  const { data, error: e } = await db.from("proyek").insert({ ...proyek, pos_id: p.id }).select("id").single();
+  if (e) {
+    // shortcut: dua insert tanpa transaksi, pos dihapus lagi bila proyek gagal (jejak tambah + hapus pos tetap ada); pindah ke fungsi SQL bila ini sering terjadi
+    await db.from("pos_anggaran").delete().eq("id", p.id);
+    throw e;
+  }
+  return data.id as string;
+}
+
+/** Ubah proyek + pos terhubungnya; 0 = ditolak RLS. */
+export async function ubahProyekDb(id: string, posId: string, proyek: Partial<Omit<ProyekBaru, "desa_id" | "kode_papan">>, pos: { nama?: string; keterangan?: string; bidang_id?: number; anggaran?: number }): Promise<number> {
+  const db = await supabaseSesi();
+  if (Object.keys(proyek).length > 0) {
+    const { data, error } = await db.from("proyek").update(proyek).eq("id", id).select("id");
+    if (error) {
+      throw error;
+    }
+    if (!data?.length) {
+      return 0;
+    }
+  }
+  if (Object.keys(pos).length > 0) {
+    const { data, error } = await db.from("pos_anggaran").update(pos).eq("id", posId).select("id");
+    if (error) {
+      throw error;
+    }
+    return data?.length ?? 0;
+  }
+  return 1;
+}
+
+/** Foto ke bucket foto-progres (policy admin_unggah_progres), lalu entri progres + baris foto. Trigger memperbarui proyek dan jejak (RULE-08). */
+export async function simpanProgres(
+  proyekId: string,
+  g: { progres: number; catatan: string; dibuat_oleh: string; oleh_nama: string },
+  foto: { path: string; isi: Uint8Array; mime: string }[],
+): Promise<void> {
+  const db = await supabaseSesi();
+  const simpan = db.storage.from("foto-progres");
+  const terunggah: string[] = [];
+  try {
+    for (const f of foto) {
+      const { error } = await simpan.upload(f.path, f.isi, { contentType: f.mime });
+      if (error) {
+        throw error;
+      }
+      terunggah.push(f.path);
+    }
+    const { data, error } = await db.from("progres").insert({ proyek_id: proyekId, ...g }).select("id").single();
+    if (error) {
+      throw error;
+    }
+    // shortcut: bila insert foto gagal, entri progres tetap ada tanpa foto (tidak ada policy hapus progres); pindah ke fungsi SQL bila perlu atomik
+    const { error: e } = await db.from("foto").insert(foto.map((f) => ({ progres_id: data.id, path: f.path, mime: f.mime, ukuran: f.isi.byteLength })));
+    if (e) {
+      throw e;
+    }
+  } catch (err) {
+    if (terunggah.length > 0) {
+      await simpan.remove(terunggah);
+    }
+    throw err;
+  }
+}
