@@ -26,8 +26,8 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Chip status | Status: Diterima, Ditinjau, Ditanggapi, Selesai, Berjalan, Terlambat, Alarm | 729 | `src/components/ui/ChipStatus.tsx` |
 | Segmented item | State: Selected, Unselected, Focus | 744 | `src/components/ui/Segmented.tsx` |
 | Segmented | — | 747 | `src/components/ui/Segmented.tsx` |
-| Toast | Type: Sukses, Gagal | 778 | — |
-| Overlay | Type: Modal, Drawer, Konfirmasi | 836 | — |
+| Toast | Type: Sukses, Gagal | 778 | `src/components/ui/Toast.tsx (Sukses)` |
+| Overlay | Type: Modal, Drawer, Konfirmasi | 836 | `src/components/ui/Overlay.tsx (Modal, Konfirmasi)` |
 | Feedback | Type: Empty, Skeleton kartu, Skeleton baris | 862 | `src/components/ui/Feedback.tsx` |
 | Skor ring | Level: Tinggi, Sedang, Rendah | 877 | `src/components/ui/SkorRing.tsx` |
 | Progress ganda | Variant: Normal, Alarm | 928 | `src/components/ui/ProgressGanda.tsx` |
@@ -47,7 +47,7 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Slider sebelum-sesudah | — | 1237 | `src/components/proyek/SliderSebelumSesudah.tsx` |
 | Stepper tiket | Current: Diterima, Ditinjau, Ditanggapi, Selesai; Layout: Horizontal, Vertical | 1424 | `src/components/laporan/StepperTiket.tsx (Horizontal)` |
 | Baris jejak | Type: Angka, Status; Size: Desktop, Mobile | 1457 | — |
-| Tabel | Jenis: Proyek, Anggaran, Laporan; Type: Header, Row Default, Row Hover, Row Terbuka (Anggaran), Row Pos (Anggaran); Jenis Proyek punya kolom Update terakhir (disembunyikan di S-09) | 1518 | — |
+| Tabel | Jenis: Proyek, Anggaran, Laporan; Type: Header, Row Default, Row Hover, Row Terbuka (Anggaran), Row Pos (Anggaran); Jenis Proyek punya kolom Update terakhir (disembunyikan di S-09) | 1518 | `src/components/admin/TabelAnggaran.tsx (Anggaran); src/app/admin/page.tsx (Proyek ringkas)` |
 | Kartu QR | — | 1521 | — |
 | Kartu ringkasan AI | — | 1550 | — |
 | Header publik | Size: Desktop, Tablet, Mobile, Mobile menu | 1670 | `src/components/publik/HeaderPublik.tsx` |

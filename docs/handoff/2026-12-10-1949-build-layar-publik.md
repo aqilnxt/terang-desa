@@ -86,3 +86,9 @@ Menyelesaikan aplikasi Terang Desa sesuai urutan 29 langkah di bawah sampai subm
 - [x] `launch.json` ada dengan nama `terang-desa`, port 3000.
 - Perubahan sejak handoff: tidak ada commit baru.
 - Sync check: commit langkah 1–5 (389e2a7, 9753b7b) ada di `chore/scaffold`, belum di `main`. Docs stale menurut Derived from: TDD 1.2, API-SPEC 1.0, UI-UX 1.0 (diturunkan dari SRS 1.0, SRS sekarang 1.1).
+
+## Hasil pengecekan (pickup ulang 2026-12-11)
+- [x] Handoff sudah `picked-up` 2026-12-10 19:51; status dibiarkan, tujuan (langkah 1–29) belum selesai.
+- [ ] Branch `feat/beranda` sudah tidak aktif: sekarang `feat/internal-auth`.
+- Perubahan sejak handoff: langkah 6–13 sudah di-commit (e3472f0 … 633d932, plus 1dabdcc docs Q-SRS-1/2). Langkah 14 SCR-10 Kelola anggaran selesai dan terverifikasi menurut progress.md, belum di-commit. Berikutnya langkah 15 SCR-11.
+- Sync check: commit langkah 6–14 belum ada di `main` (merge ditunda). Stale: 06-API-SPEC dan 05-UI-UX (diturunkan dari SRS 1.0 / TDD 1.0; sekarang SRS 1.3, TDD 1.6).

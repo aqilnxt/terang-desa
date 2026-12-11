@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 13 SCR-09 Dasbor admin selesai (branch feat/internal-auth); berikutnya langkah 14 SCR-10 kelola anggaran
+- **Active task**: Langkah 14 SCR-10 Kelola anggaran selesai (branch feat/internal-auth, belum di-commit); berikutnya langkah 15 SCR-11 kelola proyek + progres + QR
 - **Deadline**: 2026-12-18 (8 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-10
@@ -68,6 +68,8 @@
 | DEC-23 | 2026-12-10 | Form Tambah proyek punya pilihan bidang, bawaan Bidang 2 | Keputusan user, Q-SRS-2 Closed | SRS 1.3 FR-14 |
 | DEC-24 | 2026-12-10 | Nama proyek tetap 3–120 karakter (SRS + DB); petunjuk "Maksimal 80 karakter" di kanvas S-11a tidak dipakai | Keputusan user | SRS FR-14 |
 | DEC-25 | 2026-12-10 | Foto diperkecil di browser sebelum dikirim (lapor + progres), server tetap batas 5 MB | Keputusan user; batas body Vercel ~4,5 MB | TDD 1.6 ADR-12 |
+| DEC-26 | 2026-12-11 | Ubah realisasi tanpa isian "Alasan perubahan" (kanvas S-10a); modal hanya anggaran + realisasi + pratinjau jejak | Keputusan user; SRS FR-13, API-14, dan tabel jejak tidak punya alasan | SRS FR-13 |
+| DEC-27 | 2026-12-11 | Kelola anggaran tanpa tab Pendapatan (kanvas S-10); total pendapatan di kartu angka atas | Keputusan user; pendapatan hanya satu angka total | S-10 |
 
 ---
 
@@ -1029,3 +1031,15 @@
 - MAP.md: Code path KPI card, Grafik serapan bulanan, Kartu daftar, Alarm banner
 - **Commit**: `feat: add admin dashboard`
 - **Verification**: API-11: admin Sukamaju → 2 alarm Rabat beton + Lampu jalan, serapan 64% 843,6 jt / 1.318 jt, 12 bulan, laporanBaru kosong, target terdekat Lampu jalan; pengawas → 403; tanpa sesi → 401. Firefox di build produksi: banner menyebut 2 alarm dengan dana/fisik (FR-12 AC1), tab Baru → "Belum ada laporan baru." (FR-12 AC2), 168 titik = Σ realisasi / Rp5 jt, menu Tambah data terbuka, 1024 dan 360 tanpa scroll horizontal, tabel tersembunyi di 360, tanpa console error, log server tanpa error di 9 rute; typecheck, lint, build lulus
+
+### 2026-12-11 — Langkah 14: SCR-10 Kelola anggaran (ref: FR-13, FR-11, API-12–API-15, RULE-07, RULE-08, RULE-11, DEC-26, DEC-27)
+- `src/lib/anggaran.ts` validasi pos bersama form + server (tambah semua isian; ubah minimal satu angka, realisasi ≤ anggaran); self-check assert lulus (menangkap bug: realisasi ikut ditandai saat anggaran sendiri tidak valid)
+- Repository (sesi + RLS): anggaran desa tahun berjalan, pos + proyek terhubung, ambil pos + desa pemilik, insert/update/delete; service `anggaran.ts` (cek pos milik desa admin → FORBIDDEN eksplisit, RLS lapisan kedua; pos milik proyek → POS_IN_USE); route API-12 GET, API-13 POST, API-14 PATCH, API-15 DELETE; penjaga bersama `cekApi(peran)` di service auth. Jejak ditulis trigger DB (RULE-08)
+- UI: halaman `/admin/anggaran` (kartu Pendapatan/Belanja/Realisasi, banner info, `?tambah=1` membuka form), TabelAnggaran (tabel bertingkat 768+, kartu 360, menu "…" lewat `<details>`, modal Ubah realisasi dengan pratinjau jejak, form Tambah pos, konfirmasi hapus), komponen baru Overlay (`<dialog>` bawaan: Esc, penahan fokus) dan Toast
+- Bug ditemukan & diperbaiki: `router.replace` + `router.refresh` bersamaan saling menimpa (URL tetap `?tambah=1`); error isian tetap tampil setelah nilai dibetulkan; urutan pos disamakan dengan kanvas (pos proyek dulu)
+- Penyimpangan: tanpa "Alasan perubahan" (DEC-26), tanpa tab Pendapatan (DEC-27), tanpa ikon urut kolom; Tambah pos tidak digambar di kanvas, memakai gaya modal S-10a
+- MAP.md: Code path Overlay, Toast, Tabel
+- **Commit**: `feat: add budget management`
+- **Verification**: curl di build produksi: GET 5 bidang; realisasi Rabat beton 120 jt → 157,25 jt → 200, 2 jejak baru "mengubah realisasi … oleh Sudarto", dana terpakai publik 85 (FR-13 AC1); 190 jt → 400 isian `realisasi` (FR-13 AC2); admin Sukamaju PATCH pos Mekarjaya → 403 FORBIDDEN dan nilai tetap (FR-11 AC2); hapus pos proyek → 409 POS_IN_USE; tambah lalu hapus → 201/204 + jejak tambah & hapus; validasi tambah → 400 tiga isian; pengawas → 403; tanpa sesi → 401. Firefox: buka-tutup bidang, error melebihi anggaran lalu hilang setelah dibetulkan, pratinjau jejak, toast + baris diperbarui, POS_IN_USE di dialog, Esc menutup dialog, tambah via `?tambah=1` → URL bersih, hapus → pos hilang, 360 kartu tanpa scroll horizontal, tanpa console error, log server bersih. `npm run db:reset` setelah tes (data seed kembali). typecheck, lint, build lulus
+- Security: SEC-10 verified (validasi server `validasiPos`); SEC-16/SEC-17 verified (cekApi + cek desa pemilik pos + RLS admin_tulis); SEC-20 verified (pesan umum per kode)
+- Catatan: dev server port 3000 milik user tidak berjalan saat tes (dites di build produksi port 3100 milik sesi ini, sudah dimatikan)

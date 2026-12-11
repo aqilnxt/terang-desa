@@ -354,3 +354,9 @@ export async function ambilNamaLingkup(desaId: string | null, wilayahId: string 
     : await db.from("wilayah").select("nama").eq("id", wilayahId ?? "").maybeSingle();
   return data ? (desaId ? `Desa ${data.nama}` : data.nama) : "";
 }
+
+/** Waktu update proyek terbaru satu desa. */
+export async function ambilUpdateTerakhirDesa(desaId: string): Promise<string | null> {
+  const { data } = await supabasePublik().from("proyek").select("update_terakhir").eq("desa_id", desaId).order("update_terakhir", { ascending: false }).limit(1).maybeSingle();
+  return data?.update_terakhir ?? null;
+}

@@ -62,3 +62,17 @@ export async function sesiInternal(peran: Pengguna["peran"]): Promise<Pengguna &
   const p = await wajibPeran(peran);
   return { ...p, lingkup: await ambilNamaLingkup(p.desaId, p.wilayahId) };
 }
+
+export type CekApi = { ok: true; pengguna: Pengguna } | { ok: false; status: 401 | 403; code: "UNAUTHORIZED" | "FORBIDDEN"; message: string };
+
+/** Penjaga route handler internal (FR-11): sesi wajib, peran harus cocok. */
+export async function cekApi(peran: Pengguna["peran"]): Promise<CekApi> {
+  const p = await penggunaSesi();
+  if (!p) {
+    return { ok: false, status: 401, code: "UNAUTHORIZED", message: "Sesi kamu sudah berakhir. Silakan masuk lagi." };
+  }
+  if (p.peran !== peran) {
+    return { ok: false, status: 403, code: "FORBIDDEN", message: "Kamu tidak punya akses ke data ini." };
+  }
+  return { ok: true, pengguna: p };
+}
