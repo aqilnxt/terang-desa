@@ -21,10 +21,10 @@
 | DESIGN | Approved | 3.3 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.0 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
-| 03-SRS | Approved | 1.3 | PRD 1.0, DESIGN 3.3 | 0 |
-| 04-TDD | Approved | 1.7 | SRS 1.3, PROMPT-AWAL 1.0 | 0 |
+| 03-SRS | Approved | 1.4 | PRD 1.0, DESIGN 3.3 | 0 |
+| 04-TDD | Approved | 1.8 | SRS 1.4, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.1 | SRS 1.3, TDD 1.7 | 0 |
-| 05-UI-UX | Approved | 1.1 | PRD 1.0, SRS 1.3, API-SPEC 1.1, DESIGN 3.3 | 0 |
+| 05-UI-UX | Approved | 1.2 | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.3 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
@@ -1104,7 +1104,8 @@
 ### 2026-12-11 — Langkah 19: SCR-14 Tentang + kredit (ref: FR-25, US-20)
 - `/tentang` statis: daftar isi sticky di 1024+ (tab geser horizontal di 360/768), kartu bagian dengan id `apa-itu`, `cara-melapor`, `panduan`, `pengelola`, `privasi`, `kredit` (tujuan tautan footer yang sudah ada). Isi dari SRS/TDD: privasi = RULE-10, ADR-08, ADR-09; batas foto dan keterangan dibaca dari `src/lib/laporan.ts`
 - Penyimpangan: daftar isi tanpa sorotan item aktif saat gulir (tautan jangkar saja); bagian Cara melapor dan Panduan pakai ditambah karena footer sudah menautkannya
-- **Belum terisi (butuh user)**: kredit fotografer Unsplash per foto (Q-UIUX-1; array `FOTO_UNSPLASH` di page kosong, tidak diisi tebakan, halaman baru menyebut "Unsplash" umum, padahal FR-25 AC2 minta kredit tiap fotografer); kontak (email/WhatsApp tim) tidak ada di docs sehingga tidak ditampilkan; peran anggota tim (Q-BRD-1) tidak ditulis
+- Keputusan user (opsi 1): kredit foto cukup menyebut Unsplash. SRS 1.3 → 1.4 (FR-25 AC2), TDD 1.7 → 1.8, UI-UX 1.1 → 1.2 (Q-UIUX-1 Closed), README; array `FOTO_UNSPLASH` dihapus dari page
+- **Belum terisi (butuh user)**: kontak (email/WhatsApp tim) tidak ada di docs sehingga tidak ditampilkan; peran anggota tim (Q-BRD-1) tidak ditulis
 - MAP.md: Code path S-14
 - **Commit**: `feat: add about page`
 - **Verification**: curl `/tentang` 200; Firefox: klik "Kebijakan privasi" di footer beranda → `/tentang#privasi` dan bagian terlihat di bawah header, 1440 dan 360 tanpa scroll horizontal, daftar isi sticky di 1440, console bersih. typecheck, lint, build lulus

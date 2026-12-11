@@ -80,4 +80,4 @@ Tim freelabs.id:
 
 ## Credits
 
-Foto contoh dari Unsplash (kredit lengkap di halaman Tentang aplikasi), ikon Lucide (ISC), font Inter (OFL), peta © OpenStreetMap contributors. Semua data desa adalah data fiktif.
+Foto contoh dari Unsplash (sumber dicantumkan di halaman Tentang aplikasi), ikon Lucide (ISC), font Inter (OFL), peta © OpenStreetMap contributors. Semua data desa adalah data fiktif.

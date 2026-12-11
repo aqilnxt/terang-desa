@@ -11,9 +11,9 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.1 |
-| Updated | 2026-12-10 |
-| Derived from | PRD 1.0, SRS 1.3, API-SPEC 1.1, DESIGN 3.3 |
+| Version | 1.2 |
+| Updated | 2026-12-11 |
+| Derived from | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.3 |
 
 ### Change Log
 
@@ -22,6 +22,7 @@
 | 0.1 | 2026-12-10 | Initial draft dari desain FIXED V1 Hangat |
 | 1.0 | 2026-12-10 | Approved by user |
 | 1.1 | 2026-12-11 | Derived from SRS 1.3 / API-SPEC 1.1; §5.1 pesan batas keterangan, catatan, dan jumlah foto |
+| 1.2 | 2026-12-11 | Derived from SRS 1.4; Q-UIUX-1 Closed (SCR-14: teks ditulis saat kode, kredit foto = sumber Unsplash) |
 
 ---
 
@@ -347,4 +348,4 @@
 
 | ID | Question | Blocking | Status | Answer |
 |---|---|---|---|---|
-| Q-UIUX-1 | Teks persis halaman Tentang (kebijakan privasi, kredit tiap foto) diambil dari frame S-14 atau ditulis ulang saat kode? Daftar kredit foto Unsplash belum dikumpulkan | No | Open | — |
+| Q-UIUX-1 | Teks persis halaman Tentang (kebijakan privasi, kredit tiap foto) diambil dari frame S-14 atau ditulis ulang saat kode? | No | Closed | Ditulis saat kode dari SRS/TDD; kredit foto cukup menyebut sumber Unsplash (SRS 1.4, keputusan user) |

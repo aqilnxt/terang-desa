@@ -9,8 +9,8 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.3 |
-| Updated | 2026-12-10 |
+| Version | 1.4 |
+| Updated | 2026-12-11 |
 | Derived from | PRD 1.0, DESIGN 3.3 |
 
 ### Change Log
@@ -22,6 +22,7 @@
 | 1.1 | 2026-12-10 | RULE-02 diperjelas: kelengkapan dihitung dari proyek + pos non-proyek; isian wajib ditambah pelaksana (proyek) dan keterangan (pos) |
 | 1.2 | 2026-12-10 | FR-06: keterangan maks 1000 karakter, maks 3 foto per laporan (keputusan user, Q-SRS-1 bagian laporan) |
 | 1.3 | 2026-12-10 | FR-14 pilihan bidang (Q-SRS-2 Closed); FR-15 foto 1–5 + catatan wajib 20–1000 (Q-SRS-1 Closed), keputusan user |
+| 1.4 | 2026-12-11 | FR-25 AC2: kredit foto cukup menyebut sumber Unsplash, tanpa kredit per fotografer (keputusan user) |
 
 ---
 
@@ -398,10 +399,10 @@
 - **Source:** US-20 (F-19)
 - **Roles:** semua
 - **Priority:** Should
-- **Description:** The system shall menampilkan apa itu Terang Desa, pengelola dan kontak, kebijakan privasi (data apa yang disimpan, siapa yang melihat), serta kredit foto dan sumber data.
+- **Description:** The system shall menampilkan apa itu Terang Desa, pengelola dan kontak, kebijakan privasi (data apa yang disimpan, siapa yang melihat), serta sumber foto dan sumber data.
 - **Acceptance Criteria:**
   - Given footer, when Kebijakan privasi diklik, then halaman tentang terbuka di bagian kebijakan privasi.
-  - Given foto Unsplash dipakai, when halaman dibuka, then kredit tiap fotografer tercantum.
+  - Given foto Unsplash dipakai, when halaman dibuka, then sumber foto (Unsplash) tercantum.
 
 ## 4. Non-Functional Requirements
 

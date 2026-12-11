@@ -9,9 +9,9 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.7 |
-| Updated | 2026-12-10 |
-| Derived from | SRS 1.3, PROMPT-AWAL 1.0 |
+| Version | 1.8 |
+| Updated | 2026-12-11 |
+| Derived from | SRS 1.4, PROMPT-AWAL 1.0 |
 
 ### Change Log
 
@@ -26,6 +26,7 @@
 | 1.4 | 2026-12-10 | ADR-02 dan env var: service role juga untuk lacak tiket (baca kolom publik satu laporan + signed URL foto), keputusan user |
 | 1.5 | 2026-12-10 | ADR-07 dan §4: fungsi kunci akun security definer (tanpa service role), keputusan user |
 | 1.6 | 2026-12-10 | ADR-12 pengecilan foto di browser untuk batas body Vercel, keputusan user |
+| 1.8 | 2026-12-11 | Derived from SRS 1.4; §8 foto seed: sumber Unsplash dicantumkan di halaman Tentang (tanpa kredit per fotografer) |
 | 1.7 | 2026-12-11 | Derived from SRS 1.3; §4 policy Storage (admin unggah/hapus foto progres, DEC-28; admin baca foto laporan desanya, DEC-31); ADR-09 signed URL foto laporan di area admin dibuat dengan sesi admin, keputusan user |
 
 ---
@@ -254,7 +255,7 @@ erDiagram
 | Data desa | 3 desa fiktif Kecamatan Mekarsari dari seed (`00-INVENTORY` §C) | Tidak ada akses data resmi | Integrasi Siskeudes / input perangkat desa |
 | Kabar WhatsApp | Nomor pelapor hanya disimpan, tidak ada pesan terkirim | Waktu dan biaya gateway | Kirim status lewat WhatsApp Business API |
 | Akun | Dibuat lewat seed; tanpa daftar mandiri, lupa kata sandi, kelola pengguna | Scope lomba | Undangan akun oleh kecamatan |
-| Foto | Foto seed dari Unsplash dengan kredit di halaman Tentang | Tidak ada foto proyek sungguhan | Foto bukti lapangan dari perangkat desa |
+| Foto | Foto seed dari Unsplash dengan sumber dicantumkan di halaman Tentang | Tidak ada foto proyek sungguhan | Foto bukti lapangan dari perangkat desa |
 | Koordinat | Titik proyek dan desa fiktif di sekitar satu kecamatan | Data fiktif | Titik GPS dari lapangan |
 | Tanggal | Tanggal seed relatif ke hari seed dijalankan (ADR-06) | Cerita demo tetap benar | Tanggal asli |
 | Grafik serapan bulanan | Realisasi per bulan dari seed | Tidak ada transaksi bulanan | Dihitung dari transaksi realisasi |

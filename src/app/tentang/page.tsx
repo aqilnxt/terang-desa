@@ -8,8 +8,6 @@ export const metadata: Metadata = { title: "Tentang Terang Desa · Terang Desa" 
 
 const PERBARUI = "11 Des 2026";
 const TIM = ["Laode Aqila Rafif Alkhumaini", "Alan Mifza Ibrahim", "Arfa Ghazi Amr Arumi"];
-// Isi per foto Unsplash: { berkas, fotografer, url }. Kosong sampai daftar kredit dikumpulkan (UI-UX Q-UIUX-1); jangan diisi tebakan.
-const FOTO_UNSPLASH: { berkas: string; fotografer: string; url: string }[] = [];
 
 const DAFTAR_ISI = [
   { id: "apa-itu", label: "Apa itu Terang Desa" },
@@ -139,18 +137,6 @@ export default function HalamanTentang() {
                 </li>
                 <li>Ikon Lucide (lisensi ISC), font Inter (lisensi OFL).</li>
               </ul>
-              {FOTO_UNSPLASH.length > 0 && (
-                <ul className="flex flex-col gap-1 border-t border-border pt-4 text-body-md">
-                  {FOTO_UNSPLASH.map((f) => (
-                    <li key={f.berkas}>
-                      {f.berkas}: foto oleh{" "}
-                      <a href={f.url} className="font-semibold underline underline-offset-2" rel="noreferrer">
-                        {f.fotografer}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </section>
           </div>
         </div>
