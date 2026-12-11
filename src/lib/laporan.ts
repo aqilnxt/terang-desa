@@ -79,3 +79,35 @@ export function tipeAsli(b: Uint8Array): "image/jpeg" | "image/png" | null {
   }
   return null;
 }
+
+// Status laporan hanya maju (RULE-04, FR-18).
+export const STATUS_LAPORAN = ["diterima", "ditinjau", "ditanggapi", "selesai"] as const;
+export type StatusLaporan = (typeof STATUS_LAPORAN)[number];
+export const LABEL_STATUS: Record<StatusLaporan, string> = { diterima: "Diterima", ditinjau: "Ditinjau", ditanggapi: "Ditanggapi", selesai: "Selesai" };
+export const MIN_BALASAN = 10;
+export const MAKS_BALASAN = 1000;
+
+/** Status sesudah `lama` yang boleh dipilih (boleh melompat maju). */
+export function statusBerikut(lama: StatusLaporan): StatusLaporan[] {
+  return STATUS_LAPORAN.slice(STATUS_LAPORAN.indexOf(lama) + 1);
+}
+
+/** Validasi ubah status + balasan (FR-18). `mundur` = status bukan sesudah status sekarang. */
+export function validasiStatusLaporan(lama: StatusLaporan, x: { status?: unknown; balasan?: unknown }): { mundur: true } | { mundur: false; fields: Record<string, string> } {
+  if (typeof x.status !== "string" || !(STATUS_LAPORAN as readonly string[]).includes(x.status)) {
+    return { mundur: false, fields: { status: "Pilih status laporan" } };
+  }
+  if (!statusBerikut(lama).includes(x.status as StatusLaporan)) {
+    return { mundur: true };
+  }
+  const fields: Record<string, string> = {};
+  if (x.status === "ditanggapi" || x.status === "selesai") {
+    const b = typeof x.balasan === "string" ? x.balasan.trim() : "";
+    if (b.length < MIN_BALASAN) {
+      fields.balasan = `Balasan minimal ${MIN_BALASAN} karakter`;
+    } else if (b.length > MAKS_BALASAN) {
+      fields.balasan = `Balasan maksimal ${MAKS_BALASAN} karakter`;
+    }
+  }
+  return { mundur: false, fields };
+}

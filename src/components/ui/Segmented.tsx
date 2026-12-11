@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
-type Pilihan<T extends string> = { nilai: T; label: string; ikon?: ReactNode };
+type Pilihan<T extends string> = { nilai: T; label: ReactNode; ikon?: ReactNode };
 
 /** Segmented (Segmented item Selected/Unselected): tombol pil berdampingan, satu aktif. */
 export function Segmented<T extends string>({ label, pilihan, nilai, onPilih }: { label: string; pilihan: Pilihan<T>[]; nilai: T; onPilih: (v: T) => void }) {

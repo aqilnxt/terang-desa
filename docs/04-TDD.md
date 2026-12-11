@@ -9,9 +9,9 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.6 |
+| Version | 1.7 |
 | Updated | 2026-12-10 |
-| Derived from | SRS 1.0, PROMPT-AWAL 1.0 |
+| Derived from | SRS 1.3, PROMPT-AWAL 1.0 |
 
 ### Change Log
 
@@ -26,6 +26,7 @@
 | 1.4 | 2026-12-10 | ADR-02 dan env var: service role juga untuk lacak tiket (baca kolom publik satu laporan + signed URL foto), keputusan user |
 | 1.5 | 2026-12-10 | ADR-07 dan §4: fungsi kunci akun security definer (tanpa service role), keputusan user |
 | 1.6 | 2026-12-10 | ADR-12 pengecilan foto di browser untuk batas body Vercel, keputusan user |
+| 1.7 | 2026-12-11 | Derived from SRS 1.3; §4 policy Storage (admin unggah/hapus foto progres, DEC-28; admin baca foto laporan desanya, DEC-31); ADR-09 signed URL foto laporan di area admin dibuat dengan sesi admin, keputusan user |
 
 ---
 
@@ -209,6 +210,7 @@ erDiagram
 
 - **Views:** `v_proyek_status` (dana terpakai, alarm + alasan per RULE-01, keterlambatan), `v_desa_skor` (tiga komponen + skor + tingkat per RULE-02), `v_desa_ringkasan` (belanja, realisasi, serapan, sisa, rata-rata progres), `v_laporan_publik` (tiket, desa, proyek, kategori, status, tanggal tiap langkah, penanda pelapor anonim/bernama; tanpa nama, WhatsApp, keterangan, lokasi, balasan, ringkasan AI, RULE-10).
 - **Functions (RULE-05, ADR-07):** `cek_kunci(email)` → jam terkunci atau null (email tak dikenal = null), `catat_gagal_masuk(email)`, `reset_gagal_masuk()`.
+- **Storage policy:** bucket `foto-progres` publik baca; `admin_unggah_progres` (INSERT) dan `admin_hapus_progres` (DELETE) hanya untuk admin desa pemilik proyek (folder pertama = id proyek, DEC-28). Bucket `foto-laporan` privat; `admin_baca_foto_laporan` (SELECT) hanya untuk admin desa yang laporannya memuat foto itu (DEC-31). Lacak tiket publik tetap lewat service role (ADR-02).
 - **Relations:** proyek 1–1 pos_anggaran (dana terpakai = realisasi pos, RULE-07); laporan opsional ke proyek.
 - **Migrations:** Supabase CLI, folder `supabase/migrations/`; seed di `supabase/seed.sql`.
 
@@ -224,7 +226,7 @@ erDiagram
 | ADR-06 | Seed menghitung tanggal relatif terhadap hari seed dijalankan (hari ini = hari "8 Des 2026" di sampel) | Cerita demo (lewat 8 hari, 43 hari tanpa update) tetap benar kapan pun demo direkam | Tanggal tetap |
 | ADR-07 | Kunci akun disimpan di `pengguna` dan dicek di route handler sebelum memanggil Supabase Auth, lewat fungsi security definer `cek_kunci(email)`, `catat_gagal_masuk(email)` (anon) dan `reset_gagal_masuk()` (sesi sendiri); setelah kunci habis hitungan mulai dari nol | Supabase Auth tidak punya kunci per akun dengan durasi 15 menit (RULE-05) | Rate limit bawaan saja |
 | ADR-08 | Batas laporan memakai hash SHA-256 dari IP + `IP_HASH_SALT`, data > 24 jam dihapus saat insert | Tidak menyimpan IP mentah (NFR-08) | Simpan IP |
-| ADR-09 | Foto progres di bucket publik; foto laporan di bucket privat, dikirim sebagai signed URL 60 menit di lacak tiket dan area admin | Foto laporan bisa memuat hal pribadi | Semua publik |
+| ADR-09 | Foto progres di bucket publik; foto laporan di bucket privat, dikirim sebagai signed URL 60 menit di lacak tiket (service role) dan area admin (sesi admin lewat policy `admin_baca_foto_laporan`) | Foto laporan bisa memuat hal pribadi | Semua publik |
 | ADR-10 | Ringkasan AI lewat Claude API, model dari `ANTHROPIC_MODEL` (default `claude-opus-5-5`); hasil disimpan di `laporan.ringkasan_ai`; gagal → pakai yang tersimpan atau pesan tidak tersedia. Dikerjakan setelah Must dan Should | F-18 Could, ditunda (PRD Q-PRD-1) | Teks tetap (mock) |
 | ADR-11 | Pengembangan memakai Supabase lokal (Supabase CLI + Docker); project Supabase cloud baru dibuat menjelang submit (target 16–17 Des) lalu diisi dari migrations dan seed yang sama | Project cloud gratis bisa di-pause bila lama tidak dipakai; lokal tidak berbatas dan semua skema tetap di `supabase/` | Pakai cloud sejak awal |
 | ADR-12 | Foto yang lolos batas 5 MB diperkecil di browser (sisi terpanjang 1600 px, JPEG 0,85) sebelum dikirim, di form lapor dan update progres; server tetap memeriksa tipe dari isi berkas dan menolak > 5 MB | Batas body fungsi Vercel ~4,5 MB, sedangkan form mengizinkan beberapa foto 5 MB; EXIF/GPS kamera ikut terbuang | Unggah langsung ke Storage dengan signed upload URL (lebih banyak kode) |

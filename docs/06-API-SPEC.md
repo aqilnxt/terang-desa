@@ -10,9 +10,9 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.0 |
+| Version | 1.1 |
 | Updated | 2026-12-10 |
-| Derived from | SRS 1.0, TDD 1.0 |
+| Derived from | SRS 1.3, TDD 1.7 |
 
 ### Change Log
 
@@ -20,6 +20,7 @@
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft |
 | 1.0 | 2026-12-10 | Approved by user |
+| 1.1 | 2026-12-11 | Disinkronkan ke SRS 1.3 / TDD 1.7: API-05 batas keterangan dan foto, API-19 catatan wajib dan foto 1–5, API-22 signed URL foto dengan sesi admin |
 
 ---
 
@@ -121,7 +122,7 @@
 - **Demo:** ✓
 - **Auth / Roles:** publik
 - **Description:** Kirim laporan warga (`multipart/form-data`).
-- **Request body:** `proyekId?`, `kategori`, `keterangan`, `lat`, `lng`, `nama?`, `whatsapp?`, `foto[]?`
+- **Request body:** `proyekId?`, `kategori`, `keterangan` (20–1000 karakter), `lat`, `lng`, `nama?`, `whatsapp?`, `foto[]?` (0–3, JPG/PNG ≤ 5 MB)
 - **Response `201`:**
   ```json
   { "data": { "tiket": "TD-2612-0418", "status": "diterima", "diterimaPada": "2026-12-08T10:05:00+07:00" } }
@@ -276,7 +277,7 @@
 - **Ref:** FR-15
 - **Demo:** ✓
 - **Auth / Roles:** `admin_desa`
-- **Request body:** `multipart/form-data`: `progres`, `catatan?`, `foto[]` (min 1)
+- **Request body:** `multipart/form-data`: `progres`, `catatan` (20–1000 karakter), `foto[]` (1–5, JPG/PNG ≤ 5 MB)
 - **Response `201`:** `{ "data": { "progres": 40, "updateTerakhir": "2026-12-08T09:30:00+07:00", "alarm": "Alarm" } }`
 - **Errors:** `VALIDATION_ERROR`, `FILE_TOO_LARGE`, `UNSUPPORTED_FILE`, `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`
 - **Notes:** dana terpakai tidak bisa diubah di sini (RULE-07); menulis jejak.
@@ -306,6 +307,7 @@
 - **Auth / Roles:** `admin_desa`
 - **Response `200`:** `{ "data": "LaporanDetail" }`
 - **Errors:** `UNAUTHORIZED`, `FORBIDDEN`, `NOT_FOUND`
+- **Notes:** foto = signed URL 60 menit dibuat dengan sesi admin (policy `admin_baca_foto_laporan`, TDD ADR-09); `nama` dan `whatsapp` hanya untuk admin desa laporan itu (RULE-10).
 
 ### API-23 — `PATCH /api/v1/admin/laporan/{id}`
 

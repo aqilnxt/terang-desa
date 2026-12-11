@@ -11,9 +11,9 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.0 |
+| Version | 1.1 |
 | Updated | 2026-12-10 |
-| Derived from | PRD 1.0, SRS 1.0, API-SPEC 1.0, DESIGN 3.3 |
+| Derived from | PRD 1.0, SRS 1.3, API-SPEC 1.1, DESIGN 3.3 |
 
 ### Change Log
 
@@ -21,6 +21,7 @@
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft dari desain FIXED V1 Hangat |
 | 1.0 | 2026-12-10 | Approved by user |
+| 1.1 | 2026-12-11 | Derived from SRS 1.3 / API-SPEC 1.1; §5.1 pesan batas keterangan, catatan, dan jumlah foto |
 
 ---
 
@@ -83,8 +84,8 @@
 
 | Code (API-SPEC §3) | User text | Placement |
 |---|---|---|
-| `VALIDATION_ERROR` (lapor) | Banner: "Laporan belum bisa dikirim" · "Periksa {n} isian yang ditandai merah di bawah." Isian: "Keterangan minimal 20 karakter", "Pilih kategori laporan", "Tandai titik lokasi di peta", "Nomor WhatsApp belum benar, contoh 0812 3456 7890" | Banner di atas form + inline di bawah isian |
-| `VALIDATION_ERROR` (admin) | "Periksa isian yang ditandai merah." Isian: "Realisasi tidak boleh lebih dari anggaran", "Target selesai harus sesudah tanggal mulai", "Tambahkan minimal 1 foto bukti" | Inline di bawah isian |
+| `VALIDATION_ERROR` (lapor) | Banner: "Laporan belum bisa dikirim" · "Periksa {n} isian yang ditandai merah di bawah." Isian: "Keterangan minimal 20 karakter", "Keterangan maksimal 1000 karakter", "Maksimal 3 foto", "Pilih kategori laporan", "Tandai titik lokasi di peta", "Nomor WhatsApp belum benar, contoh 0812 3456 7890" | Banner di atas form + inline di bawah isian |
+| `VALIDATION_ERROR` (admin) | "Periksa isian yang ditandai merah." Isian: "Realisasi tidak boleh lebih dari anggaran", "Target selesai harus sesudah tanggal mulai", "Tambahkan minimal 1 foto bukti", "Maksimal 5 foto", "Catatan minimal 20 karakter", "Catatan maksimal 1000 karakter" | Inline di bawah isian |
 | `VALIDATION_ERROR` (lacak) | "Nomor tiket belum lengkap. Contoh: TD-2612-0417" | Inline di bawah isian |
 | `FILE_TOO_LARGE` | "Ukuran foto {x} MB melebihi batas 5 MB" | Inline di bawah kotak foto |
 | `UNSUPPORTED_FILE` | "Foto harus berformat JPG atau PNG" | Inline di bawah kotak foto |

@@ -47,7 +47,7 @@ Canvas page: 01 Components. Canvas node = id komponen / component set. Code path
 | Slider sebelum-sesudah | — | 1237 | `src/components/proyek/SliderSebelumSesudah.tsx` |
 | Stepper tiket | Current: Diterima, Ditinjau, Ditanggapi, Selesai; Layout: Horizontal, Vertical | 1424 | `src/components/laporan/StepperTiket.tsx (Horizontal)` |
 | Baris jejak | Type: Angka, Status; Size: Desktop, Mobile | 1457 | — |
-| Tabel | Jenis: Proyek, Anggaran, Laporan; Type: Header, Row Default, Row Hover, Row Terbuka (Anggaran), Row Pos (Anggaran); Jenis Proyek punya kolom Update terakhir (disembunyikan di S-09) | 1518 | `src/components/admin/TabelAnggaran.tsx (Anggaran); src/components/admin/KelolaProyek.tsx (Proyek); src/app/admin/page.tsx (Proyek ringkas)` |
+| Tabel | Jenis: Proyek, Anggaran, Laporan; Type: Header, Row Default, Row Hover, Row Terbuka (Anggaran), Row Pos (Anggaran); Jenis Proyek punya kolom Update terakhir (disembunyikan di S-09) | 1518 | `src/components/admin/TabelAnggaran.tsx (Anggaran); src/components/admin/KelolaProyek.tsx (Proyek); src/components/admin/KelolaLaporan.tsx (Laporan); src/app/admin/page.tsx (Proyek ringkas)` |
 | Kartu QR | — | 1521 | `src/components/admin/KartuQr.tsx` |
 | Kartu ringkasan AI | — | 1550 | — |
 | Header publik | Size: Desktop, Tablet, Mobile, Mobile menu | 1670 | `src/components/publik/HeaderPublik.tsx` |

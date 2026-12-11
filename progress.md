@@ -8,7 +8,7 @@
 ## Current Status
 
 - **Phase**: Build (docs ditulis, siap scaffold)
-- **Active task**: Langkah 15 SCR-11 Kelola proyek + progres + QR selesai (branch feat/internal-auth, belum di-commit); berikutnya langkah 16 SCR-12 kelola laporan
+- **Active task**: Langkah 16 SCR-12 Kelola laporan selesai (branch feat/internal-auth, belum di-commit); berikutnya langkah 17 SCR-13 dasbor pengawas
 - **Deadline**: 2026-12-18 (7 days left) — mirror of BRD §7
 - **Feature freeze**: 2026-12-16 23:59 — mirror of 99-LOMBA §1
 - **Last updated**: 2026-12-11
@@ -22,9 +22,9 @@
 | 01-BRD | Approved | 1.0 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.3 | PRD 1.0, DESIGN 3.3 | 0 |
-| 04-TDD | Approved | 1.6 | SRS 1.0, PROMPT-AWAL 1.0 | 0 |
-| 06-API-SPEC | Approved | 1.0 | SRS 1.0, TDD 1.0 | 0 |
-| 05-UI-UX | Approved | 1.0 | PRD 1.0, SRS 1.0, API-SPEC 1.0, DESIGN 3.3 | 0 |
+| 04-TDD | Approved | 1.7 | SRS 1.3, PROMPT-AWAL 1.0 | 0 |
+| 06-API-SPEC | Approved | 1.1 | SRS 1.3, TDD 1.7 | 0 |
+| 05-UI-UX | Approved | 1.1 | PRD 1.0, SRS 1.3, API-SPEC 1.1, DESIGN 3.3 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
@@ -73,6 +73,7 @@
 | DEC-28 | 2026-12-11 | Foto progres diunggah dengan sesi admin lewat policy Storage baru (`admin_unggah_progres`, `admin_hapus_progres`: folder pertama = proyek desa admin), bukan service role | Keputusan user; ADR-02 tetap utuh | migration 20261211000000, FR-15 |
 | DEC-29 | 2026-12-11 | Form proyek ikut SRS FR-14: isian Lokasi (teks) + Pelaksana ditambah, titik peta opsional, "Foto kondisi awal" kanvas S-11a tidak dipakai | Keputusan user; foto masuk lewat Update progres | SRS FR-14, API-17 |
 | DEC-30 | 2026-12-11 | QR papan berisi `${SITE_URL}/proyek/{id}` (API-20), bukan URL pendek `/p/RBT-03` di kanvas S-11c | Keputusan user; tanpa route baru | API-20, FR-16 |
+| DEC-31 | 2026-12-11 | Foto laporan di area admin dibaca dengan sesi admin lewat policy Storage `admin_baca_foto_laporan`, bukan service role | Keputusan user; ADR-02 tetap utuh | TDD 1.7 ADR-09, API-22 |
 
 ---
 
@@ -1062,3 +1063,18 @@
 - Belum diverifikasi: hasil Cetak (dialog print), peta OSM (tile tidak termuat di browser tes), tampilan 1024, form lapor (SCR-05) setelah UploadFoto/PilihLokasi diberi prop baru (hanya typecheck/build)
 - Data tes masih di DB lokal: proyek "Rabat beton jalan RT 05", "Drainase gang Melati", "Sumur bor RT 04", progres RBT-03 40% dan Posyandu 70% (belum `npm run db:reset`)
 - Security: SEC-10 verified (validasi server + tipe dari isi berkas); SEC-11 n/a (QR lewat `<img>`); SEC-16/17/18 verified (cekApi + cek desa pemilik + RLS + policy Storage); SEC-20 verified (pesan umum); SEC-21 verified (policy Storage baru dibatasi folder proyek desa admin, tulis memakai sesi)
+
+### 2026-12-11 — Langkah 16: SCR-12 Kelola laporan (ref: FR-17, FR-18, API-21–API-23, RULE-04, RULE-08, RULE-10, RULE-11, DEC-31)
+- Pickup handoff `docs/handoff/2026-12-11-0813-langkah-16-kelola-laporan.md`: asumsi cocok kecuali Storage (belum ada policy baca foto-laporan untuk admin)
+- Migration `20261211010000_foto_laporan_admin.sql` (DEC-31): policy `admin_baca_foto_laporan` (select foto-laporan bila laporan milik desa admin); diterapkan dengan `supabase migration up`
+- Docs disinkronkan (disetujui user): TDD 1.6 → 1.7 (§4 policy Storage, ADR-09 signed URL sesi admin), API-SPEC 1.0 → 1.1 (API-05 batas, API-19 catatan wajib + foto 1–5, catatan API-22), UI-UX 1.0 → 1.1 (pesan §5.1 keterangan/foto/catatan)
+- `src/lib/laporan.ts`: `STATUS_LAPORAN`, `LABEL_STATUS`, `statusBerikut`, `validasiStatusLaporan` (status harus sesudah status sekarang, boleh melompat; balasan 10–1000 wajib untuk ditanggapi/selesai)
+- Repository admin: `ambilLaporanDesaAdmin` ditambah `id`, `kategori`; `ambilLaporanAdmin` (sesi admin, data pelapor, data proyek dari `v_proyek_status`, signed URL foto 60 menit lewat policy baru); `ubahLaporanDb` (P0001 `INVALID_TRANSITION` dari trigger → "mundur", 0 baris → ditolak)
+- Service baru `kelolaLaporan.ts` (daftar + jumlah per status + saring status/kategori/q, detail, ubah status); route API-21 GET (page/limit, `meta.jumlah`), API-22 GET, API-23 PATCH (409 `INVALID_TRANSITION`), `_jawab.ts` laporan
+- UI: halaman `/admin/laporan` (badge sidebar = diterima + ditinjau), KelolaLaporan: cari tiket/proyek, select Kategori, Segmented status dengan angka di 768+, tabel 768+, kartu 360, drawer detail S-12a (Proyek/Kategori/Lokasi/Pelapor + WhatsApp, data proyek, keterangan, foto, Ubah status hanya pilihan maju, balasan terisi balasan lama, tombol "Simpan & kirim balasan"/"Simpan status", laporan selesai tanpa form), `?tiket=` dari dasbor membuka detail, kosong S-12b, toast "Status laporan diperbarui". Segmented: `label` boleh ReactNode
+- Penyimpangan dari kanvas: tab Diterima ditambah (kanvas hanya Semua/Ditinjau/Ditanggapi/Selesai; laporan baru masuk sebagai Diterima); Kartu ringkasan AI disembunyikan (F-18 ditunda); tanpa ikon urut kolom; tombol baris ">" bukan "…" (satu aksi: buka detail). Laporan desa lain → 404 (RLS menyembunyikan barisnya), bukan 403
+- MAP.md: Code path Tabel (Laporan)
+- **Commit**: —
+- **Verification**: curl di build produksi port 3100: API-21 3 laporan Sukamaju + `meta.jumlah` 0/1/1/1, filter `status=selesai&q=posyandu` → 1, tanpa sesi → 401; API-22 0389 nama + WhatsApp + data proyek + balasan, foto 0417 2 signed URL → 200 image/jpeg; admin Mekarjaya → 404 untuk GET dan PATCH; API-23 mundur → 409 (FR-18 AC2), balasan pendek → 400 `balasan`, ditinjau → ditanggapi + balasan → 200, lacak publik menampilkan balasan, jejak "mengubah status laporan ditinjau → ditanggapi" (FR-18 AC1), `dibalas_nama` "Sudarto, Sekretaris Desa". Browser pane 1440: `?tiket=TD-2612-0417` membuka drawer + 2 foto, balasan kosong → error + fokus, simpan → toast, chip Ditanggapi, badge hilang, angka tab ikut; tab Diterima → state kosong. 360: tanpa scroll horizontal, kartu, drawer penuh layar tanpa elemen keluar, footer sticky terlihat, 0389 nama + WhatsApp, 0352 selesai tanpa form; console tanpa error. typecheck, lint, build lulus. DB di-reset ke seed bersih setelah tes
+- Belum diverifikasi: tampilan 1024, pembaca layar pada drawer, sisa dari langkah 15 (Cetak QR, tile OSM, SCR-05 setelah prop baru)
+- Security: SEC-10 verified (validasi status/balasan di server); SEC-16/17/18 verified (cekApi admin_desa + cek desa + RLS, policy Storage baca dibatasi desa admin, WhatsApp hanya di API admin, RULE-10); SEC-20 verified (pesan umum)

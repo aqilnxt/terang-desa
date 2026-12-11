@@ -26,7 +26,9 @@ export async function ambilSerapanBulanan(desaId: string, tahun: number): Promis
 }
 
 export type BarisLaporanAdmin = {
+  id: string;
   tiket: string;
+  kategori: "pekerjaan_mangkrak" | "barang_tidak_sesuai" | "lainnya";
   status: "diterima" | "ditinjau" | "ditanggapi" | "selesai";
   nama: string | null;
   proyek: string | null;
@@ -38,19 +40,94 @@ export async function ambilLaporanDesaAdmin(desaId: string): Promise<BarisLapora
   const db = await supabaseSesi();
   const { data, error } = await db
     .from("laporan")
-    .select("tiket, status, nama, diterima_pada, proyek:proyek_id(nama)")
+    .select("id, tiket, kategori, status, nama, diterima_pada, proyek:proyek_id(nama)")
     .eq("desa_id", desaId)
     .order("diterima_pada", { ascending: false });
   if (error) {
     throw error;
   }
   return (data ?? []).map((r) => ({
+    id: r.id,
     tiket: r.tiket,
+    kategori: r.kategori,
     status: r.status,
     nama: r.nama,
     proyek: (r.proyek as unknown as { nama: string } | null)?.nama ?? null,
     diterimaPada: r.diterima_pada,
   }));
+}
+
+export type DetailLaporanAdmin = BarisLaporanAdmin & {
+  desaId: string;
+  keterangan: string;
+  lokasi: { lat: number; lng: number; label: string | null };
+  whatsapp: string | null;
+  langkah: { diterima: string; ditinjau: string | null; ditanggapi: string | null; selesai: string | null };
+  balasan: { isi: string; oleh: string | null } | null;
+  foto: string[];
+  proyekData: { id: string; danaTerpakai: number; progres: number; targetSelesai: string; alarm: boolean } | null;
+};
+
+/** Satu laporan untuk admin desa (RLS admin_baca): data pelapor lengkap + signed URL foto 60 menit lewat policy admin_baca_foto_laporan (ADR-09, DEC-31). */
+export async function ambilLaporanAdmin(id: string): Promise<DetailLaporanAdmin | null> {
+  const db = await supabaseSesi();
+  const { data: r, error } = await db
+    .from("laporan")
+    .select(
+      "id, tiket, desa_id, kategori, status, nama, whatsapp, keterangan, lat, lng, lokasi_label, diterima_pada, ditinjau_pada, ditanggapi_pada, selesai_pada, balasan, dibalas_nama, proyek_id, proyek:proyek_id(nama), foto(path)",
+    )
+    .eq("id", id)
+    .maybeSingle();
+  if (error) {
+    throw error;
+  }
+  if (!r) {
+    return null;
+  }
+  const paths = (r.foto as { path: string }[]).map((f) => f.path).sort();
+  let foto: string[] = [];
+  if (paths.length > 0) {
+    const { data: tanda, error: e } = await db.storage.from("foto-laporan").createSignedUrls(paths, 60 * 60);
+    if (e) {
+      throw e;
+    }
+    foto = tanda.flatMap((t) => (t.signedUrl ? [t.signedUrl] : []));
+  }
+  let proyekData: DetailLaporanAdmin["proyekData"] = null;
+  if (r.proyek_id) {
+    const { data: p } = await db.from("v_proyek_status").select("id, dana_terpakai, progres, target_selesai, alarm").eq("id", r.proyek_id).maybeSingle();
+    proyekData = p ? { id: p.id, danaTerpakai: p.dana_terpakai, progres: p.progres, targetSelesai: p.target_selesai, alarm: p.alarm } : null;
+  }
+  return {
+    id: r.id,
+    tiket: r.tiket,
+    desaId: r.desa_id,
+    kategori: r.kategori,
+    status: r.status,
+    nama: r.nama,
+    whatsapp: r.whatsapp,
+    proyek: (r.proyek as unknown as { nama: string } | null)?.nama ?? null,
+    diterimaPada: r.diterima_pada,
+    keterangan: r.keterangan,
+    lokasi: { lat: Number(r.lat), lng: Number(r.lng), label: r.lokasi_label },
+    langkah: { diterima: r.diterima_pada, ditinjau: r.ditinjau_pada, ditanggapi: r.ditanggapi_pada, selesai: r.selesai_pada },
+    balasan: r.balasan ? { isi: r.balasan, oleh: r.dibalas_nama } : null,
+    foto,
+    proyekData,
+  };
+}
+
+/** Ubah status (+ balasan) lewat sesi admin; trigger laporan_status_maju menolak status mundur, jejak_laporan menulis jejak (RULE-04, RULE-08). */
+export async function ubahLaporanDb(id: string, patch: { status: string; balasan?: string; dibalas_oleh?: string; dibalas_nama?: string }): Promise<"ok" | "mundur" | "ditolak"> {
+  const db = await supabaseSesi();
+  const { data, error } = await db.from("laporan").update(patch).eq("id", id).select("id");
+  if (error) {
+    if (error.message.includes("INVALID_TRANSITION")) {
+      return "mundur";
+    }
+    throw error;
+  }
+  return data.length > 0 ? "ok" : "ditolak";
 }
 
 export type BarisPos = {
