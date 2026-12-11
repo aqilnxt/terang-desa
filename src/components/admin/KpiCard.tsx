@@ -12,7 +12,7 @@ export function KpiCard({ judul, href, tren, nilai, ket, viz }: Props) {
     <section className="flex flex-col gap-3 rounded-xl bg-surface p-5">
       <div className="flex items-center gap-2">
         <h2 className="flex-1 text-h3">{judul}</h2>
-        <Link href={href} className="flex size-9 items-center justify-center rounded-md border border-border hover:bg-surface-muted" aria-label={`Buka ${judul.toLowerCase()}`}>
+        <Link href={href} className="flex size-11 items-center justify-center rounded-md border border-border hover:bg-surface-muted" aria-label={`Buka ${judul.toLowerCase()}`}>
           <ArrowUpRight className="size-4" strokeWidth={1.75} aria-hidden />
         </Link>
       </div>

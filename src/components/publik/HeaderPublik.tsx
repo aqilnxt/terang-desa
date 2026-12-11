@@ -68,7 +68,7 @@ export function HeaderPublik({ desa, aktif = null }: Props) {
         </ButtonLink>
         <button
           type="button"
-          className="flex size-10 items-center justify-center rounded-md lg:hidden"
+          className="flex size-11 items-center justify-center rounded-md lg:hidden"
           aria-expanded={buka}
           aria-controls="menu-publik"
           aria-label={buka ? "Tutup menu" : "Buka menu"}

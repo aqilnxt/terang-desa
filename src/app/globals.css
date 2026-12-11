@@ -176,6 +176,10 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+    /* deretan yang berputar tanpa henti harus berhenti, bukan berkedip */
+    [class*="animate-geser"] {
+      animation: none !important;
+    }
   }
 }
 

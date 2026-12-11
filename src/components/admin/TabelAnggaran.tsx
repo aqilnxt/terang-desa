@@ -35,7 +35,7 @@ type Aksi = { jenis: "ubah"; pos: BarisPos; bidang: string } | { jenis: "hapus";
 function MenuPos({ onUbah, onHapus, nama }: { onUbah: () => void; onHapus: () => void; nama: string }) {
   return (
     <details className="relative">
-      <summary className="flex size-9 cursor-pointer list-none items-center justify-center rounded-md hover:bg-surface-muted" aria-label={`Aksi untuk ${nama}`}>
+      <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-md hover:bg-surface-muted" aria-label={`Aksi untuk ${nama}`}>
         <Ellipsis className="size-5" strokeWidth={1.75} aria-hidden />
       </summary>
       <div className="absolute right-0 top-full z-20 mt-1 flex w-44 flex-col rounded-lg bg-surface p-1.5 shadow-lg">
@@ -46,7 +46,7 @@ function MenuPos({ onUbah, onHapus, nama }: { onUbah: () => void; onHapus: () =>
           <button
             key={label as string}
             type="button"
-            className="rounded-md px-3 py-2.5 text-left text-body-md hover:bg-surface-muted"
+            className="flex min-h-11 items-center rounded-md px-3 py-2.5 text-left text-body-md hover:bg-surface-muted"
             onClick={(e) => {
               e.currentTarget.closest("details")?.removeAttribute("open");
               (fn as () => void)();

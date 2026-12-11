@@ -74,15 +74,15 @@ async function Isi() {
           APBDes {desa.tahun} {rupiahPenuh(desa.belanja).replace(/\.000\.000$/, " jt")} · {d.proyekBerjalan.length} proyek berjalan, {d.alarm.length} ditandai alarm. Setiap perubahan data otomatis tercatat di jejak publik.
         </p>
         <details className="relative self-start">
-          <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-body-md hover:bg-surface-muted">
+          <summary className="flex cursor-pointer list-none items-center gap-2 min-h-11 rounded-md border border-border bg-surface px-4 py-2.5 text-body-md hover:bg-surface-muted">
             Tambah data
             <ChevronDown className="size-4" strokeWidth={1.75} aria-hidden />
           </summary>
           <div className="absolute left-0 top-full z-20 mt-2 flex w-56 flex-col rounded-lg bg-surface p-1.5 shadow-lg">
-            <Link href="/admin/anggaran?tambah=1" className="rounded-md px-3 py-2.5 text-body-md hover:bg-surface-muted">
+            <Link href="/admin/anggaran?tambah=1" className="flex min-h-11 items-center rounded-md px-3 py-2.5 text-body-md hover:bg-surface-muted">
               Tambah pos anggaran
             </Link>
-            <Link href="/admin/proyek?tambah=1" className="rounded-md px-3 py-2.5 text-body-md hover:bg-surface-muted">
+            <Link href="/admin/proyek?tambah=1" className="flex min-h-11 items-center rounded-md px-3 py-2.5 text-body-md hover:bg-surface-muted">
               Tambah proyek
             </Link>
           </div>
@@ -98,7 +98,7 @@ async function Isi() {
             </h2>
             <p className="text-body-md">{d.alarm.map((x) => `${x.nama} (dana ${x.danaTerpakai}%, fisik ${x.progres}%)`).join(" · ")}</p>
           </div>
-          <Link href="/admin/proyek?status=alarm" className="flex items-center gap-1 text-body-md font-semibold">
+          <Link href="/admin/proyek?status=alarm" className="flex min-h-11 items-center gap-1 text-body-md font-semibold">
             Lihat proyek
             <ArrowRight className="size-4 text-secondary" strokeWidth={1.75} aria-hidden />
           </Link>

@@ -18,7 +18,7 @@ export function FilterStatus({ nilai, jumlah, onPilih }: { nilai: Nilai; jumlah:
             aria-pressed={aktif}
             onClick={() => onPilih(s)}
             className={cx(
-              "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2.5 text-body-md font-semibold",
+              "inline-flex shrink-0 items-center gap-1.5 rounded-full min-h-11 px-3.5 py-2.5 text-body-md font-semibold",
               aktif ? "bg-primary text-on-primary" : "border border-border bg-surface text-text-primary hover:bg-surface-muted",
             )}
           >

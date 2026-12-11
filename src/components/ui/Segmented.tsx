@@ -14,7 +14,7 @@ export function Segmented<T extends string>({ label, pilihan, nilai, onPilih }: 
           aria-pressed={p.nilai === nilai}
           onClick={() => onPilih(p.nilai)}
           className={cx(
-            "inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-body-md font-semibold",
+            "inline-flex items-center gap-1.5 rounded-md min-h-11 px-4 py-2.5 text-body-md font-semibold",
             p.nilai === nilai ? "bg-surface text-text-primary" : "text-text-secondary hover:text-text-primary",
           )}
         >

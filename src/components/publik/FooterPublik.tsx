@@ -73,7 +73,7 @@ export function FooterPublik({ ajakan = true, desaSlug }: Props) {
               <div key={k.judul} className="flex flex-col gap-2">
                 <p className="text-body-md font-semibold">{k.judul}</p>
                 {k.tautan.map((t) => (
-                  <Link key={t.label} href={t.href} className="text-body-md text-text-secondary hover:text-text-primary">
+                  <Link key={t.label} href={t.href} className="flex min-h-11 items-center text-body-md text-text-secondary hover:text-text-primary">
                     {t.label}
                   </Link>
                 ))}

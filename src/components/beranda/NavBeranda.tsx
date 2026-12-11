@@ -75,7 +75,7 @@ function Isi({ melayang }: { melayang: boolean }) {
           <button
             type="button"
             onClick={() => setBuka((v) => !v)}
-            className="flex size-10 items-center justify-center rounded-full text-on-primary lg:hidden"
+            className="flex size-11 items-center justify-center rounded-full text-on-primary lg:hidden"
             aria-expanded={buka}
             aria-label={buka ? "Tutup menu" : "Buka menu"}
           >

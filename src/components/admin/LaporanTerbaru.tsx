@@ -27,7 +27,7 @@ export function LaporanTerbaru({ laporan }: { laporan: BarisLaporanAdmin[] }) {
               type="button"
               aria-pressed={tab === t}
               onClick={() => setTab(t)}
-              className={cx("rounded-full px-3.5 py-1.5 text-body-md", tab === t ? "bg-primary text-on-primary" : "border border-border hover:bg-surface-muted")}
+              className={cx("min-h-11 rounded-full px-3.5 py-1.5 text-body-md", tab === t ? "bg-primary text-on-primary" : "border border-border hover:bg-surface-muted")}
             >
               {t === "semua" ? "Semua" : "Baru"}
             </button>

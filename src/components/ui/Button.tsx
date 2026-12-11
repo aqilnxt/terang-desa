@@ -18,7 +18,7 @@ const VARIAN: Record<Varian, string> = {
 
 const UKURAN: Record<Ukuran, string> = {
   md: "min-h-11 px-5 py-3 gap-3 text-body-md",
-  sm: "min-h-9 px-3.5 py-2 gap-2 text-body-md",
+  sm: "min-h-11 px-3.5 py-2 gap-2 text-body-md md:min-h-9",
 };
 
 type Dasar = {

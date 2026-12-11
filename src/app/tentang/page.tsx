@@ -40,7 +40,7 @@ export default function HalamanTentang() {
             <ul className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible">
               {DAFTAR_ISI.map((d) => (
                 <li key={d.id} className="shrink-0">
-                  <a href={`#${d.id}`} className="block rounded-md px-3 py-2.5 text-body-md hover:bg-secondary-subtle">
+                  <a href={`#${d.id}`} className="block rounded-md px-3 py-3 text-body-md hover:bg-secondary-subtle">
                     {d.label}
                   </a>
                 </li>

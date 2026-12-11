@@ -258,7 +258,7 @@ export function KelolaLaporan({ laporan, jumlah, desa, tiketAwal }: Props) {
                           e.stopPropagation();
                           buka(l.id);
                         }}
-                        className="flex size-9 items-center justify-center rounded-md hover:bg-surface"
+                        className="flex size-11 items-center justify-center rounded-md hover:bg-surface"
                         aria-label={`Buka laporan ${l.tiket}`}
                       >
                         <ChevronRight className="size-5" strokeWidth={1.75} aria-hidden />

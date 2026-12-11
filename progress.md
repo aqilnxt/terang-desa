@@ -1110,3 +1110,11 @@
 - **Commit**: `feat: add about page`
 - **Verification**: curl `/tentang` 200; Firefox: klik "Kebijakan privasi" di footer beranda → `/tentang#privasi` dan bagian terlihat di bawah header, 1440 dan 360 tanpa scroll horizontal, daftar isi sticky di 1440, console bersih. typecheck, lint, build lulus
 - Belum diverifikasi: tampilan 768/1024/1920, pembaca layar
+
+### 2026-12-11 — Langkah 20: cek responsif, aksesibilitas, motion (ref: NFR-02, UI-UX §3 Motion, §4 Accessibility)
+- Audit otomatis (Firefox, build produksi) 14 halaman: publik 360/768/1024/1440/1920, internal 360/768/1024/1440. Hasil: tanpa scroll horizontal di semua kombinasi (NFR-02); tanpa gambar tanpa `alt`, tombol/tautan tanpa nama, isian tanpa label, loncatan heading, atau `lang` kosong (dicek di 1440); satu `h1` per halaman; cincin fokus muncul untuk Tab di semua halaman yang dicoba
+- Temuan dan perbaikan: target sentuh < 44 px di 360 (UI-UX §4). Dinaikkan ke ≥ 44: tombol menu/keluar (Header, NavBeranda, ShellInternal), Button `sm` di bawah md, tautan kolom footer, daftar isi Tentang, menu aksi tabel (3 komponen) + itemnya, kartu KPI, Segmented, FilterStatus, tab Laporan terbaru, item "Tambah data", tautan "Lihat proyek"
+- Motion: `prefers-reduced-motion` sudah mematikan transisi/animasi (globals.css); deretan nama desa di hero (animasi tanpa henti) sekarang `animation: none` saat reduced-motion (sebelumnya hanya durasi 0.01 ms yang berkedip). Diverifikasi: 0 animasi berulang yang berjalan
+- Penyimpangan / belum ada: Count-up angka 600 ms dan grafik muncul bertahap (UI-UX §3 Motion) belum diimplementasi; hover kartu naik 2 px sudah. Tautan sebaris dalam kalimat (kredit, alarm pengawas, tautan nama proyek di kartu) dan kontrol bawaan Leaflet (zoom 30 px) tidak dinaikkan (dikecualikan WCAG 2.5.8 untuk inline, pihak ketiga)
+- **Commit**: `fix: raise touch targets and stop looping motion`
+- Belum diverifikasi: pembaca layar sungguhan (NVDA/VoiceOver), kontras dengan alat ukur (tidak ada perubahan warna), tab Laporan terbaru setelah perubahan terakhir (hanya typecheck/lint), audit label di 360/768/1024

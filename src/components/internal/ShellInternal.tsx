@@ -109,7 +109,7 @@ export function ShellInternal({ peran, aktif, pengguna, lingkup, judul, aksi, ba
               <Bell className="size-5" strokeWidth={1.75} />
             </span>
             <form action="/api/v1/auth/logout" method="post">
-              <button type="submit" className="flex size-10 items-center justify-center rounded-md text-text-secondary hover:bg-surface-muted" aria-label="Keluar">
+              <button type="submit" className="flex size-11 items-center justify-center rounded-md text-text-secondary hover:bg-surface-muted" aria-label="Keluar">
                 <LogOut className="size-5" strokeWidth={1.75} />
               </button>
             </form>
