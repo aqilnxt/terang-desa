@@ -13,7 +13,7 @@ type Props = {
   updateTerakhir: string | null;
 };
 
-/** Hero beranda (komponen Hero beranda, 5 ukuran): kartu foto + scrim + navbar transparan. */
+/** Hero beranda (komponen Hero beranda, 5 ukuran): foto penuh + scrim + navbar transparan. */
 export function HeroBeranda({ wilayah, tahun, jumlahDesa, namaDesa, updateTerakhir }: Props) {
   const deret: { ikon: LucideIcon; teks: string }[] = [
     ...namaDesa.map((n) => ({ ikon: Landmark, teks: `Desa ${n}` })),
@@ -23,8 +23,8 @@ export function HeroBeranda({ wilayah, tahun, jumlahDesa, namaDesa, updateTerakh
   ];
 
   return (
-    <section className="flex flex-col gap-4 p-2 md:p-3 lg:p-4">
-      <div className="relative isolate flex min-h-[600px] flex-col overflow-hidden rounded-[20px] md:min-h-[560px] md:rounded-[24px] lg:min-h-[600px] lg:rounded-[28px] xl:min-h-[640px]">
+    <section className="flex flex-col gap-4 pb-2 md:pb-3 lg:pb-4">
+      <div className="relative isolate flex min-h-[608px] flex-col overflow-hidden md:min-h-[572px] lg:min-h-[616px] xl:min-h-[656px]">
         <Image src="/foto/hero-desa.jpg" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
         {/* scrim foto: satu-satunya gradien yang diizinkan (DESIGN.md Elevation) */}
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-primary-hover/35 to-primary-hover/85" aria-hidden />

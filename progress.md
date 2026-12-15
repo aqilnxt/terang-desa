@@ -18,7 +18,7 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 3.3 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 3.4 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.4 | PRD 1.0, DESIGN 3.3 | 0 |
@@ -1136,3 +1136,12 @@
 - **Verification**: typecheck, lint, build lulus; Firefox build produksi `/tentang#pengelola` di 360 dan 1440: tanpa scroll horizontal, tautan email tinggi 44 px, console 0 error
 - Belum diverifikasi: 768/1024/1920, pembaca layar
 - Security: n/a (konten statis); Launch: LCH-09 tetap verified
+
+### 2026-12-15 — Polish: wordmark footer dan Hero beranda foto penuh (ref: SCR-01, DESIGN 3.4)
+- Footer publik: wordmark "Terang Desa" dipotong tepi bawah (`h-[0.8em]` + overflow hidden) supaya terlihat sengaja, bukan ekor g yang terpotong (pilihan user A)
+- Canvas: komponen Hero beranda (5 ukuran) jadi foto penuh tanpa jarak tepi dan tanpa sudut; navbar hero 24 dari tepi (16 di 360). DESIGN.md 3.3 → 3.4 (permintaan user)
+- Kode: `HeroBeranda.tsx` tanpa padding/radius, tinggi 608/572/616/656; `NavBeranda.tsx` padding atas navbar hero 20/24/32
+- Doc stale secara versi: BRD, PRD, SRS, UI-UX (Derived from DESIGN 3.3); isinya tidak bergantung pada bentuk hero
+- **Commit**: `fix: crop footer wordmark at the bottom edge`, `docs: make home hero full-bleed in design`, `feat: make home hero full-bleed`
+- **Verification**: typecheck, lint, build lulus; Firefox build produksi 360: hero 360×608 di 0,0, radius 0, tanpa scroll horizontal; 512: logo 16 dari kiri, kanan 16; canvas dirender di 1440/1920/360
+- Belum diverifikasi: 768/1024/1440/1920 di browser (resize Playwright macet; iframe diblokir X-Frame-Options), footer di 360

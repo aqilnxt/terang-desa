@@ -22,7 +22,7 @@ function Isi({ melayang }: { melayang: boolean }) {
   const [buka, setBuka] = useState(false);
   return (
     <div className="relative">
-      <div className={cx("flex items-center gap-2 md:gap-4", melayang ? "px-3 py-2 md:px-4" : "px-4 py-4 md:px-6")}>
+      <div className={cx("flex items-center gap-2 md:gap-4", melayang ? "px-3 py-2 md:px-4" : "px-4 pb-3 pt-5 md:px-6 md:pt-6 lg:pb-4 lg:pt-8")}>
         <Link href="/" aria-label="Terang Desa, beranda" className="shrink-0">
           <Logo size={melayang ? 24 : 36} diAtasGelap denganNama />
         </Link>
