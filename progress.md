@@ -1175,3 +1175,9 @@
 - **Commit**: `docs: keep the footer below the first screen`, `fix: keep the footer below the first screen`
 - **Verification**: typecheck, lint, build lulus; Firefox build produksi 512×799: footer mulai di y 868 (tidak terlihat) di `/lacak`, `/lacak?tiket=TD-0000-0000` (tidak ditemukan), 404; `/desa/mekarjaya` tinggi dokumen 3425, tanpa scroll horizontal
 - Belum diverifikasi: lebar desktop, skeleton loading halaman desa (sekilas)
+
+### 2026-12-15 — Rapikan canvas state Lacak (ref: SCR-06, DESIGN 3.8)
+- S-06b dipindah ke baris S-06a (kanan frame 1440) dengan label bergaya label baris (22 SemiBold) dan garis batas layar 900 ikut pindah
+- S-06a ikut aturan tinggi halaman: Isi 1440 → 835 (header 65 = 900), Isi 360 → 731 (header 69 = 800); footer di bawah layar pertama
+- **Commit**: `docs: tidy Lacak state frames on the canvas`
+- **Verification**: canvas dirender (baris S-06a + S-06b); baris tidak menimpa S-07 (berakhir y 32409, S-07 mulai 32508)
