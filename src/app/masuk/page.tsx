@@ -13,9 +13,9 @@ export const metadata: Metadata = { title: "Masuk perangkat desa · Terang Desa"
 /** SCR-08 MASUK (S-08-masuk, gagal S-08a). */
 export default function HalamanMasuk() {
   return (
-    <main className="flex min-h-screen bg-background p-4 lg:p-8 xl:p-16">
-      {/* 1024+: satu kartu putih berisi panel foto (kiri) dan form (kanan), sama lebar */}
-      <div className="flex flex-1 gap-6 lg:grid lg:grid-cols-2 lg:rounded-xl lg:bg-surface lg:p-6">
+    <main className="flex min-h-screen bg-background p-4 lg:bg-surface lg:p-6">
+      {/* 1024+: halaman putih, panel foto (kiri) dan form (kanan) sama lebar */}
+      <div className="flex flex-1 gap-6 lg:grid lg:grid-cols-2">
         <section className="relative isolate hidden flex-col justify-end overflow-hidden rounded-lg p-12 lg:flex">
           <Image src="/foto/masuk.jpg" alt="" fill priority sizes="50vw" className="-z-20 object-cover" />
           {/* scrim foto: satu-satunya gradien yang boleh (DESIGN.md Elevation) */}

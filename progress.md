@@ -18,7 +18,7 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 3.6 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 3.7 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.4 | PRD 1.0, DESIGN 3.3 | 0 |
@@ -1159,3 +1159,10 @@
 - **Commit**: `docs: put login photo and form in one card`, `feat: put login photo and form in one card`
 - **Verification**: typecheck, lint, build lulus; canvas dirender di 1440/error 1440/1024; Firefox lebar 512: hanya kartu form seperti sebelumnya, tanpa scroll horizontal
 - Belum diverifikasi: tampilan di browser lebar ≥ 1024 (resize Playwright macet)
+
+### 2026-12-15 — S-08 Masuk: halaman putih penuh, bukan kartu mengambang (ref: SCR-08, DESIGN 3.7)
+- Permintaan user: jangan jadi kartu besar. Canvas S-08 1440/error 1440/1024: padding frame 0, "Kartu masuk ganda" radius 0 (padding 24 tetap)
+- Kode: `src/app/masuk/page.tsx` 1024+ `lg:bg-surface lg:p-6`, pembungkus tanpa radius/bg/padding. DESIGN 3.6 → 3.7
+- **Commit**: —
+- **Verification**: typecheck, lint, build lulus; canvas dirender di 1440/1024
+- Belum diverifikasi: tampilan ≥ 1024 di browser
