@@ -1156,6 +1156,6 @@
 ### 2026-12-15 — S-08 Masuk: satu kartu, panel foto dan form sama lebar (ref: SCR-08, DESIGN 3.6)
 - Permintaan user: halaman masuk setengah-setengah, lalu tata letak mengikuti referensi kartu tunggal. Canvas S-08-masuk/1440, error/1440, 1024: frame baru "Kartu masuk ganda" (surface, radius xl, padding 24, gap 24) membungkus Panel brand (radius lg) dan Kolom form (sama lebar); Kartu masuk tanpa fill/padding, lebar 400; jarak tepi 64 (1440) / 32 (1024). 360 tidak berubah
 - Kode: `src/app/masuk/page.tsx` pembungkus `lg:grid lg:grid-cols-2 lg:rounded-xl lg:bg-surface lg:p-6`, kartu form `lg:max-w-100 lg:p-0`, padding halaman `lg:p-8 xl:p-16`; sebelumnya flex membuat panel +96 px lebih lebar. `sizes` foto 55vw → 50vw. DESIGN.md 3.5 → 3.6
-- **Commit**: —
+- **Commit**: `docs: put login photo and form in one card`, `feat: put login photo and form in one card`
 - **Verification**: typecheck, lint, build lulus; canvas dirender di 1440/error 1440/1024; Firefox lebar 512: hanya kartu form seperti sebelumnya, tanpa scroll horizontal
 - Belum diverifikasi: tampilan di browser lebar ≥ 1024 (resize Playwright macet)
