@@ -18,7 +18,7 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 3.5 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 3.6 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.4 | PRD 1.0, DESIGN 3.3 | 0 |
@@ -1152,3 +1152,10 @@
 - **Commit**: `docs: show floating nav on first scroll`, `feat: switch home nav mode on first scroll`
 - **Verification**: typecheck, lint, build lulus; Firefox build produksi lebar 512: scroll 0/8 → navbar hero, 20/30/40 → kapsul tampil + navbar hero opacity 0, kembali ke 0 → navbar hero; screenshot tanpa navbar bertumpuk
 - Belum diverifikasi: lebar desktop (resize Playwright macet), menu mobile yang sedang terbuka saat mulai scroll
+
+### 2026-12-15 — S-08 Masuk: satu kartu, panel foto dan form sama lebar (ref: SCR-08, DESIGN 3.6)
+- Permintaan user: halaman masuk setengah-setengah, lalu tata letak mengikuti referensi kartu tunggal. Canvas S-08-masuk/1440, error/1440, 1024: frame baru "Kartu masuk ganda" (surface, radius xl, padding 24, gap 24) membungkus Panel brand (radius lg) dan Kolom form (sama lebar); Kartu masuk tanpa fill/padding, lebar 400; jarak tepi 64 (1440) / 32 (1024). 360 tidak berubah
+- Kode: `src/app/masuk/page.tsx` pembungkus `lg:grid lg:grid-cols-2 lg:rounded-xl lg:bg-surface lg:p-6`, kartu form `lg:max-w-100 lg:p-0`, padding halaman `lg:p-8 xl:p-16`; sebelumnya flex membuat panel +96 px lebih lebar. `sizes` foto 55vw → 50vw. DESIGN.md 3.5 → 3.6
+- **Commit**: —
+- **Verification**: typecheck, lint, build lulus; canvas dirender di 1440/error 1440/1024; Firefox lebar 512: hanya kartu form seperti sebelumnya, tanpa scroll horizontal
+- Belum diverifikasi: tampilan di browser lebar ≥ 1024 (resize Playwright macet)
