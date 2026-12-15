@@ -328,7 +328,7 @@ Satu pengecualian gradien: **scrim foto** di Hero Footer publik (dan foto hero l
 - **Sidebar internal**: badge angka hanya untuk hal yang perlu ditindak (Laporan = jumlah belum ditanggapi / laporan terbuka, Alarm = alarm aktif); Proyek dan Desa tanpa badge. Navigasi selalu sesuai peran: pengawas memakai Rail Pengawas di 1024 (Dasbor, Desa, Laporan, Alarm, Jejak) dan Bottom bar Aktif=Wilayah di 360 (Dasbor, Desa, Laporan, Alarm).
 - **Halaman dasbor pengawas (S-13)**: avatar desa memakai inisial nama desa (MJ, SM, SL). Kartu peta berjudul "Peta skor desa" (h3) tanpa angka total, karena total belanja sudah ada di kartu angka.
 - **Input Type=Password**: field dengan ikon eye 20 text-secondary di kanan (tombol tampil/sembunyi kata sandi, di kode wajib aria-label dan berganti eye-off saat terlihat).
-- **Halaman masuk (S-08)**: logo hanya di kartu form; panel foto 1024+ hanya berisi judul + deskripsi di bagian bawah (di atas scrim). Gagal masuk ditampilkan sebagai satu banner "Email atau kata sandi salah" di atas field, tanpa error per kolom, supaya tidak membocorkan kolom mana yang salah.
+- **Halaman masuk (S-08)**: di 1024 ke atas satu kartu surface radius xl (padding 24, jarak tepi 64 di 1440 / 32 di 1024) berisi panel foto radius lg di kiri dan form tanpa kartu sendiri (lebar 400) di kanan, dua kolom sama lebar; di bawah 1024 hanya kartu form. Logo hanya di bagian form; panel foto 1024+ hanya berisi judul + deskripsi di bagian bawah (di atas scrim). Gagal masuk ditampilkan sebagai satu banner "Email atau kata sandi salah" di atas field, tanpa error per kolom, supaya tidak membocorkan kolom mana yang salah.
 - **Tabel**: header body-md SemiBold text-secondary, baris 56px, pemisah border.
 - **Dropdown, toast**: shadow-sm. **Modal, drawer, sheet**: shadow-lg.
 
@@ -372,7 +372,7 @@ Satu pengecualian gradien: **scrim foto** di Hero Footer publik (dan foto hero l
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 3.5 |
+| Version | 3.6 |
 | Updated | 2026-12-15 |
 | Derived from | docs/design/versions/V1-hangat.md 1.0 (variables kanvas koleksi V1, terang-desa.figcraft) |
 | Source | vibe skill + canvas (figcraft) + reference image (R-01) |
@@ -407,3 +407,4 @@ Satu pengecualian gradien: **scrim foto** di Hero Footer publik (dan foto hero l
 | 3.3 | 2026-12-10 | Layar baru S-14 Tentang Terang Desa (pengelola & kontak, kebijakan privasi, kredit); tautan Kebijakan privasi di Footer publik |
 | 3.4 | 2026-12-15 | Hero beranda jadi foto penuh tanpa jarak tepi dan tanpa sudut; navbar hero ke pojok (24 dari tepi, 16 di 360) (permintaan user, canvas diubah) |
 | 3.5 | 2026-12-15 | Navbar melayang muncul begitu halaman di-scroll (bukan setelah hero terlewat); navbar hero memudar bersamaan (permintaan user) |
+| 3.6 | 2026-12-15 | S-08 Masuk: satu kartu putih berisi panel foto + form, dua kolom sama lebar (permintaan user, canvas diubah) |
