@@ -1163,6 +1163,6 @@
 ### 2026-12-15 — S-08 Masuk: halaman putih penuh, bukan kartu mengambang (ref: SCR-08, DESIGN 3.7)
 - Permintaan user: jangan jadi kartu besar. Canvas S-08 1440/error 1440/1024: padding frame 0, "Kartu masuk ganda" radius 0 (padding 24 tetap)
 - Kode: `src/app/masuk/page.tsx` 1024+ `lg:bg-surface lg:p-6`, pembungkus tanpa radius/bg/padding. DESIGN 3.6 → 3.7
-- **Commit**: —
+- **Commit**: `docs: drop the floating card on the login page`, `fix: drop the floating card on the login page`
 - **Verification**: typecheck, lint, build lulus; canvas dirender di 1440/1024
 - Belum diverifikasi: tampilan ≥ 1024 di browser
