@@ -11,9 +11,9 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.2 |
-| Updated | 2026-12-11 |
-| Derived from | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.3 |
+| Version | 1.3 |
+| Updated | 2026-12-15 |
+| Derived from | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.5 |
 
 ### Change Log
 
@@ -23,6 +23,7 @@
 | 1.0 | 2026-12-10 | Approved by user |
 | 1.1 | 2026-12-11 | Derived from SRS 1.3 / API-SPEC 1.1; §5.1 pesan batas keterangan, catatan, dan jumlah foto |
 | 1.2 | 2026-12-11 | Derived from SRS 1.4; Q-UIUX-1 Closed (SCR-14: teks ditulis saat kode, kredit foto = sumber Unsplash) |
+| 1.3 | 2026-12-15 | Derived from DESIGN 3.5; §3 Sticky: Navbar melayang muncul begitu halaman di-scroll (permintaan user) |
 
 ---
 
@@ -66,7 +67,7 @@
 | Alarm | Chip Alarm + alasan dalam kata ("Selisih 60 poin", "Lewat 8 hari", "43 hari tanpa update"), tidak pernah warna saja |
 | Uang | Layar publik dan kartu 360: format pendek (Rp185 jt, Rp157,25 jt, Rp1,32 M). Tabel admin (S-10, S-11 desktop) dan Papan proyek: angka penuh (Rp185.000.000) |
 | Tanggal | "8 Des 2026"; waktu "14.12"; relatif hanya untuk umur update ("43 hari") |
-| Sticky | Navbar melayang setelah hero (SCR-01), peta di samping daftar (SCR-03), kolom samping SCR-04 dan SCR-05, bar Lapor di SCR-04 360 |
+| Sticky | Navbar melayang begitu halaman di-scroll, menggantikan navbar hero (SCR-01), peta di samping daftar (SCR-03), kolom samping SCR-04 dan SCR-05, bar Lapor di SCR-04 360 |
 | Motion | Count-up angka 600 ms, grafik muncul bertahap, kartu naik 2 px saat hover; semua mati saat `prefers-reduced-motion` |
 
 ## 4. Accessibility
