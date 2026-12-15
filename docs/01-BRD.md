@@ -9,8 +9,8 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.0 |
-| Updated | 2026-12-10 |
+| Version | 1.1 |
+| Updated | 2026-12-15 |
 | Derived from | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 |
 
 ### Change Log
@@ -19,6 +19,7 @@
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft |
 | 1.0 | 2026-12-10 | Approved by user |
+| 1.1 | 2026-12-15 | Peran tim diisi, Q-BRD-1 Closed (keputusan user) |
 
 ---
 
@@ -90,9 +91,9 @@ Tim **freelabs.id** (3 orang).
 
 | Name | Role | Responsibility |
 |---|---|---|
-| Laode Aqila Rafif Alkhumaini | — (Q-BRD-1) | — |
-| Alan Mifza Ibrahim | — (Q-BRD-1) | — |
-| Arfa Ghazi Amr Arumi | — (Q-BRD-1) | — |
+| Laode Aqila Rafif Alkhumaini | Team Leader | — |
+| Alan Mifza Ibrahim | Frontend Developer | — |
+| Arfa Ghazi Amr Arumi | UI/UX Designer | — |
 
 ## 7. Timeline
 
@@ -125,5 +126,5 @@ Tim **freelabs.id** (3 orang).
 
 | ID | Question | Blocking | Status | Answer |
 |---|---|---|---|---|
-| Q-BRD-1 | Peran tiap anggota tim (ketua, frontend, backend, video/pitch)? | No | Open | — |
+| Q-BRD-1 | Peran tiap anggota tim (ketua, frontend, backend, video/pitch)? | No | Closed | Team Leader: Laode Aqila Rafif Alkhumaini; Frontend Developer: Alan Mifza Ibrahim; UI/UX Designer: Arfa Ghazi Amr Arumi |
 | Q-BRD-2 | Apakah data dummy/fiktif desa diperbolehkan lomba? (sama dengan Q-LOMBA-1) | No | Open | — |

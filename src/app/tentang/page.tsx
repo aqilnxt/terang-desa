@@ -6,8 +6,12 @@ import { MAKS_FOTO, MAKS_KETERANGAN, MIN_KETERANGAN } from "@/lib/laporan";
 
 export const metadata: Metadata = { title: "Tentang Terang Desa · Terang Desa" };
 
-const PERBARUI = "11 Des 2026";
-const TIM = ["Laode Aqila Rafif Alkhumaini", "Alan Mifza Ibrahim", "Arfa Ghazi Amr Arumi"];
+const PERBARUI = "15 Des 2026";
+const TIM = [
+  { nama: "Laode Aqila Rafif Alkhumaini", peran: "Team Leader", email: "aqilnxt@gmail.com" },
+  { nama: "Alan Mifza Ibrahim", peran: "Frontend Developer", email: "mfzaalan@gmail.com" },
+  { nama: "Arfa Ghazi Amr Arumi", peran: "UI/UX Designer", email: "arfaghazi13@gmail.com" },
+];
 
 const DAFTAR_ISI = [
   { id: "apa-itu", label: "Apa itu Terang Desa" },
@@ -94,7 +98,19 @@ export default function HalamanTentang() {
                 <dt className="text-text-secondary">Pengelola</dt>
                 <dd className="font-semibold">Tim freelabs.id</dd>
                 <dt className="text-text-secondary">Anggota</dt>
-                <dd className="font-semibold">{TIM.join(", ")}</dd>
+                <dd>
+                  <ul className="flex flex-col gap-2">
+                    {TIM.map((t) => (
+                      <li key={t.email} className="flex flex-col">
+                        <span className="font-semibold">{t.nama}</span>
+                        <span className="text-text-secondary">{t.peran}</span>
+                        <a href={`mailto:${t.email}`} className="inline-flex min-h-11 w-fit items-center font-semibold underline underline-offset-2">
+                          {t.email}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
                 <dt className="text-text-secondary">Dibuat untuk</dt>
                 <dd className="font-semibold">Techcomfest 2027, Web Application, Sub-tema Smart Governance &amp; Public Service</dd>
               </dl>
