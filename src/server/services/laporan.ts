@@ -36,6 +36,10 @@ export async function kirimLaporan(form: FormData, desaSlug: string | null, ip: 
     const v = form.get(k);
     return typeof v === "string" ? v : "";
   };
+  // honeypot (LCH-28): kolom tersembunyi yang tidak pernah diisi manusia
+  if (teks("website") !== "") {
+    return { ok: false, code: "VALIDATION_ERROR", fields: {} };
+  }
   const angka = (k: string) => (teks(k) === "" ? null : Number(teks(k)));
   const berkas = form.getAll("foto").filter((f): f is File => f instanceof File && f.size > 0);
   // tipe dibaca dari 8 byte awal; isi penuh baru dibaca setelah lolos validasi ukuran

@@ -21,7 +21,10 @@ export async function POST(req: NextRequest) {
   // IP dari proxy (Vercel mengisi x-forwarded-for); hanya disimpan sebagai hash (RULE-06)
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "tanpa-ip";
   try {
-    const form = await req.formData();
+    const form = await req.formData().catch(() => null);
+    if (!form) {
+      return NextResponse.json({ error: { code: "VALIDATION_ERROR", message: PESAN.VALIDATION_ERROR } }, { status: 400 });
+    }
     const h = await kirimLaporan(form, req.nextUrl.searchParams.get("desa"), ip);
     if (h.ok) {
       return NextResponse.json({ data: { tiket: h.tiket, status: "diterima", diterimaPada: h.diterimaPada } }, { status: 201 });
