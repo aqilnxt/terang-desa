@@ -85,7 +85,7 @@ export function FooterPublik({ ajakan = true, desaSlug }: Props) {
           Data contoh untuk lomba Techcomfest 2027 · bukan data resmi desa.
         </p>
       </div>
-      <p className="select-none overflow-hidden text-center text-[clamp(64px,14vw,200px)] font-bold leading-none tracking-tight text-background" aria-hidden>
+      <p className="h-[0.8em] select-none overflow-hidden text-center text-[clamp(64px,14vw,200px)] font-bold leading-none tracking-tight text-background" aria-hidden>
         Terang Desa
       </p>
     </footer>
