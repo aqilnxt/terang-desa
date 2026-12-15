@@ -22,7 +22,7 @@ export default function HalamanLapor({ searchParams }: PageProps<"/lapor">) {
   );
 }
 
-const KELAS_ISI = "mx-auto flex w-full max-w-260 flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:px-8 lg:pb-18 lg:pt-12 xl:px-0";
+const KELAS_ISI = "mx-auto flex min-h-dvh w-full max-w-260 flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:px-8 lg:pb-18 lg:pt-12 xl:px-0";
 
 function Judul() {
   return (

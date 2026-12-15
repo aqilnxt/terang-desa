@@ -47,7 +47,7 @@ async function Isi({ params }: Pick<PageProps<"/proyek/[id]">, "params">) {
   return (
     <>
       <HeaderPublik desa={{ nama: p.desaNama, slug: p.desaSlug }} aktif="proyek" />
-      <main className="flex flex-col">
+      <main className="flex min-h-dvh flex-col">
         <JudulProyek proyek={p} foto={riwayat.find((r) => r.foto.length > 0)?.foto[0] ?? null} />
         <div className={KELAS_ISI}>
           {p.alarm && <PanelAlarm proyek={p} />}
@@ -105,7 +105,7 @@ function IsiMemuat() {
   return (
     <>
       <HeaderPublik aktif="proyek" />
-      <main className="flex flex-col" aria-busy>
+      <main className="flex min-h-dvh flex-col" aria-busy>
         <div className="m-2 h-75 animate-pulse rounded-[20px] bg-surface md:m-3 md:h-65 lg:m-4 lg:h-67.5 xl:m-6 xl:h-72.5" />
         <div className={`${KELAS_ISI} lg:flex-row`}>
           <div className="grid flex-1 gap-6">

@@ -28,7 +28,7 @@ export default function HalamanProyekDesa({ params }: PageProps<"/desa/[slug]/pr
   );
 }
 
-const KELAS_ISI = "flex flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:px-8 lg:pb-16 lg:pt-8 xl:px-30 2xl:px-40";
+const KELAS_ISI = "flex min-h-dvh flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:px-8 lg:pb-16 lg:pt-8 xl:px-30 2xl:px-40";
 
 async function Isi({ params }: Pick<PageProps<"/desa/[slug]/proyek">, "params">) {
   const h = await dataProyekDesa((await params).slug);

@@ -26,7 +26,7 @@ export default function HalamanJejak({ params }: PageProps<"/desa/[slug]/jejak">
   );
 }
 
-const KELAS_ISI = "mx-auto flex w-full max-w-content flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:px-8 lg:pb-16 lg:pt-8";
+const KELAS_ISI = "mx-auto flex min-h-dvh w-full max-w-content flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:px-8 lg:pb-16 lg:pt-8";
 
 async function Isi({ params }: Pick<PageProps<"/desa/[slug]/jejak">, "params">) {
   const { slug } = await params;

@@ -37,7 +37,7 @@ export default function HalamanTentang() {
   return (
     <>
       <HeaderPublik aktif={null} />
-      <main className="mx-auto flex w-full max-w-content flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:px-8 lg:pb-16 lg:pt-8">
+      <main className="mx-auto flex min-h-dvh w-full max-w-content flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:px-8 lg:pb-16 lg:pt-8">
         <JudulHalaman judul="Tentang Terang Desa" deskripsi="Siapa yang mengelola, cara menghubungi, dan bagaimana data laporanmu dijaga." />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
           <nav aria-label="Daftar isi" className="lg:sticky lg:top-24 lg:w-60 lg:shrink-0">

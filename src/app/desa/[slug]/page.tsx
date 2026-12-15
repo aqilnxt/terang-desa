@@ -31,7 +31,7 @@ async function Isi({ params }: Pick<PageProps<"/desa/[slug]">, "params">) {
   return (
     <>
       <HeaderPublik desa={{ nama: h.desa.nama, slug: h.desa.slug }} aktif="beranda" />
-      <main className="flex flex-col">
+      <main className="flex min-h-dvh flex-col">
         <JudulDesa desa={h.desa} jumlahBerjalan={h.jumlahBerjalan} updateTerakhir={h.updateTerakhir} />
         <IsiDesa h={h} />
       </main>
@@ -44,7 +44,7 @@ function IsiMemuat() {
   return (
     <>
       <HeaderPublik aktif="beranda" />
-      <main className="mx-auto grid w-full max-w-content gap-6 px-4 py-section-sm md:grid-cols-2 lg:grid-cols-3" aria-busy>
+      <main className="mx-auto grid min-h-dvh w-full content-start max-w-content gap-6 px-4 py-section-sm md:grid-cols-2 lg:grid-cols-3" aria-busy>
         <SkeletonKartu />
         <SkeletonKartu />
         <SkeletonKartu />

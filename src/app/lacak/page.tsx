@@ -49,7 +49,7 @@ function Kerangka({ masukan = "", hasil, desa }: { masukan?: string; hasil?: Has
   return (
     <>
       <HeaderPublik desa={desa} aktif="lacak" />
-      <main className="mx-auto flex w-full max-w-200 flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:pb-16 lg:pt-12 xl:px-0">
+      <main className="mx-auto flex min-h-dvh w-full max-w-200 flex-col gap-6 px-4 pb-10 pt-6 md:px-6 lg:pb-16 lg:pt-12 xl:px-0">
         <div className="flex flex-col gap-2">
           <h1 className="text-h1 font-bold">Lacak tiket laporan</h1>
           <p className="text-body-lg text-text-secondary">Masukkan nomor tiket yang kamu terima setelah mengirim laporan.</p>

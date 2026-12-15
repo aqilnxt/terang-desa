@@ -18,13 +18,13 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 3.7 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 3.8 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.4 | PRD 1.0, DESIGN 3.3 | 0 |
 | 04-TDD | Approved | 1.8 | SRS 1.4, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.1 | SRS 1.3, TDD 1.7 | 0 |
-| 05-UI-UX | Approved | 1.3 | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.5 | 0 |
+| 05-UI-UX | Approved | 1.4 | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.8 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
@@ -1166,3 +1166,12 @@
 - **Commit**: `docs: drop the floating card on the login page`, `fix: drop the floating card on the login page`
 - **Verification**: typecheck, lint, build lulus; canvas dirender di 1440/1024
 - Belum diverifikasi: tampilan ≥ 1024 di browser
+
+### 2026-12-15 — Footer publik di bawah layar pertama (ref: SCR-02–SCR-07, SCR-14, DESIGN 3.8, UI-UX 1.4)
+- Permintaan user: navbar dan footer tidak tampil bersamaan di satu layar laptop. Saran Claude (disetujui): berlaku untuk semua halaman publik
+- Canvas: frame baru `S-06-lacak/kosong/1440` (S-06b, Lacak sebelum mencari; isi 835 + header 65 = 900) + garis penanda batas layar 900 di luar frame; MAP.md baris S-06b
+- Docs: DESIGN 3.7 → 3.8 (Layout: isi halaman publik minimal setinggi layar), UI-UX 1.3 → 1.4 (§3 Tinggi halaman, SCR-06 design ref)
+- Kode: `min-h-dvh` di `<main>` halaman publik (desa, proyek desa, jejak, proyek, lapor, lacak, tentang, 404) termasuk kerangka loading; skeleton grid desa `content-start` supaya baris tidak melar. Beranda tidak diubah (hero di atas isi)
+- **Commit**: —
+- **Verification**: typecheck, lint, build lulus; Firefox build produksi 512×799: footer mulai di y 868 (tidak terlihat) di `/lacak`, `/lacak?tiket=TD-0000-0000` (tidak ditemukan), 404; `/desa/mekarjaya` tinggi dokumen 3425, tanpa scroll horizontal
+- Belum diverifikasi: lebar desktop, skeleton loading halaman desa (sekilas)
