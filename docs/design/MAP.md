@@ -94,8 +94,9 @@ Frame per ukuran: `<Chosen frame>/<size>` di page 02 Screens. Layer yang disembu
 | S-05 | S-05-lapor | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-05 | /lapor | S-05a, S-05b | Button, Footer publik, Header publik, Input, Langkah alur, Pilih lokasi, Proyek terpilih, Select, Setelah kirim, Upload foto |
 | S-05a | S-05-lapor/error | 02 Screens | 360, 1440 | SCR-05 | /lapor | — | Button, Footer publik, Header publik, Input, Langkah alur, Pilih lokasi, Proyek terpilih, Select, Setelah kirim, Upload foto |
 | S-05b | S-05-lapor/terkirim | 02 Screens | 360, 1440 | SCR-05 | /lapor | — | Button, Chip status, Footer publik, Header publik, Stepper tiket |
-| S-06 | S-06-lacak | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-06 | /lacak | S-06a | Avatar, Button, Chip status, Footer publik, Header publik, Input, Isi laporan, Proyek terpilih, Stepper tiket |
+| S-06 | S-06-lacak | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-06 | /lacak | S-06a, S-06b | Avatar, Button, Chip status, Footer publik, Header publik, Input, Isi laporan, Proyek terpilih, Stepper tiket |
 | S-06a | S-06-lacak/tidak-ditemukan | 02 Screens | 360, 1440 | SCR-06 | /lacak | — | Button, Feedback, Footer publik, Header publik, Input |
+| S-06b | S-06-lacak/kosong | 02 Screens | 1440 | SCR-06 | /lacak | — | Footer publik, Header publik, Input |
 | S-07 | S-07-jejak | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-07 | /desa/[slug]/jejak | `src/app/desa/[slug]/jejak/page.tsx`, `src/components/desa/DaftarJejak.tsx` | Baris jejak, Button, Footer publik, Header publik, Input, Judul halaman, Segmented |
 | S-08 | S-08-masuk | 02 Screens | 360, 1024, 1440 | SCR-08 | /masuk | S-08a | Button, Input, Logo |
 | S-08a | S-08-masuk/error | 02 Screens | 360, 1440 | SCR-08 | /masuk | — | Button, Input, Logo |

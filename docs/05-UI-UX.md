@@ -11,9 +11,9 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.3 |
+| Version | 1.4 |
 | Updated | 2026-12-15 |
-| Derived from | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.5 |
+| Derived from | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.8 |
 
 ### Change Log
 
@@ -24,6 +24,7 @@
 | 1.1 | 2026-12-11 | Derived from SRS 1.3 / API-SPEC 1.1; §5.1 pesan batas keterangan, catatan, dan jumlah foto |
 | 1.2 | 2026-12-11 | Derived from SRS 1.4; Q-UIUX-1 Closed (SCR-14: teks ditulis saat kode, kredit foto = sumber Unsplash) |
 | 1.3 | 2026-12-15 | Derived from DESIGN 3.5; §3 Sticky: Navbar melayang muncul begitu halaman di-scroll (permintaan user) |
+| 1.4 | 2026-12-15 | Derived from DESIGN 3.8; §3 Tinggi halaman; SCR-06 design ref S-06b (permintaan user) |
 
 ---
 
@@ -68,6 +69,7 @@
 | Uang | Layar publik dan kartu 360: format pendek (Rp185 jt, Rp157,25 jt, Rp1,32 M). Tabel admin (S-10, S-11 desktop) dan Papan proyek: angka penuh (Rp185.000.000) |
 | Tanggal | "8 Des 2026"; waktu "14.12"; relatif hanya untuk umur update ("43 hari") |
 | Sticky | Navbar melayang begitu halaman di-scroll, menggantikan navbar hero (SCR-01), peta di samping daftar (SCR-03), kolom samping SCR-04 dan SCR-05, bar Lapor di SCR-04 360 |
+| Tinggi halaman | Isi halaman publik minimal setinggi layar; navbar dan footer tidak tampil bersamaan di layar pertama (S-06b) |
 | Motion | Count-up angka 600 ms, grafik muncul bertahap, kartu naik 2 px saat hover; semua mati saat `prefers-reduced-motion` |
 
 ## 4. Accessibility
@@ -229,7 +231,7 @@
 - **States:** belum dicari (hanya isian); loading; tidak ditemukan (S-06a) + "Lapor kejanggalan baru"; belum dibalas → bagian balasan "Belum ada balasan dari perangkat desa."
 - **Interactions:** "Lihat proyek" → SCR-04
 - **Errors:** `VALIDATION_ERROR`, `NOT_FOUND`
-- **Design ref:** `S-06-lacak`, `S-06-lacak/tidak-ditemukan`
+- **Design ref:** `S-06-lacak`, `S-06-lacak/tidak-ditemukan`, `S-06-lacak/kosong`
 
 ### SCR-07 — `JEJAK_PERUBAHAN`
 

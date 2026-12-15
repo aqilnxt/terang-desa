@@ -292,7 +292,7 @@ Satu keluarga: Inter (SIL OFL), tersedia Regular, Medium, SemiBold, Bold. Skala 
 
 ## Spacing & Layout
 
-Grid dasar 4px, skala utama 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 (xs–4xl), ditambah langkah halus 2 · 6 · 10 · 14 · 20 (token space/2, space/6, space/10, space/14, space/20 = Tailwind 0.5 · 1.5 · 2.5 · 3.5 · 5) untuk padding dalam komponen kecil (chip, tombol, input, item menu). Jarak antar section halaman memakai token layout section/sm 40 · section/md 56 · section/lg 72 · section/xl 120 (padding atas/bawah blok di halaman publik dan internal). Semua padding dan gap di komponen dan screen terikat ke token space/* atau section/*; margin 320/400/560/640 di 1440/1920 adalah hasil konten maksimal 1280 di tengah, bukan token. nilai di luar skala (1, 3, 7, 18, 22, 80, dan gap −10 tumpukan avatar) sengaja dibiarkan karena bagian dari bentuk komponen. Padding kartu 24px (16px di 360), jarak antar kartu 16–24px, jarak antar section 48px.
+Isi halaman publik minimal setinggi layar, supaya di layar pertama tidak tampil navbar dan footer bersamaan; footer baru terlihat setelah di-scroll (contoh S-06b). Grid dasar 4px, skala utama 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 (xs–4xl), ditambah langkah halus 2 · 6 · 10 · 14 · 20 (token space/2, space/6, space/10, space/14, space/20 = Tailwind 0.5 · 1.5 · 2.5 · 3.5 · 5) untuk padding dalam komponen kecil (chip, tombol, input, item menu). Jarak antar section halaman memakai token layout section/sm 40 · section/md 56 · section/lg 72 · section/xl 120 (padding atas/bawah blok di halaman publik dan internal). Semua padding dan gap di komponen dan screen terikat ke token space/* atau section/*; margin 320/400/560/640 di 1440/1920 adalah hasil konten maksimal 1280 di tengah, bukan token. nilai di luar skala (1, 3, 7, 18, 22, 80, dan gap −10 tumpukan avatar) sengaja dibiarkan karena bagian dari bentuk komponen. Padding kartu 24px (16px di 360), jarak antar kartu 16–24px, jarak antar section 48px.
 - 360 (Mobile): 4 kolom, gutter 16, margin 16. Publik: header ringkas + menu drawer. Internal: bottom bar.
 - 768 (Tablet): 8 kolom, gutter 16, margin 24. Publik saja.
 - 1024 (Desktop): 12 kolom, gutter 24, margin 32. Internal: sidebar jadi icon rail 72px.
@@ -372,7 +372,7 @@ Satu pengecualian gradien: **scrim foto** di Hero Footer publik (dan foto hero l
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 3.7 |
+| Version | 3.8 |
 | Updated | 2026-12-15 |
 | Derived from | docs/design/versions/V1-hangat.md 1.0 (variables kanvas koleksi V1, terang-desa.figcraft) |
 | Source | vibe skill + canvas (figcraft) + reference image (R-01) |
@@ -409,3 +409,4 @@ Satu pengecualian gradien: **scrim foto** di Hero Footer publik (dan foto hero l
 | 3.5 | 2026-12-15 | Navbar melayang muncul begitu halaman di-scroll (bukan setelah hero terlewat); navbar hero memudar bersamaan (permintaan user) |
 | 3.6 | 2026-12-15 | S-08 Masuk: satu kartu putih berisi panel foto + form, dua kolom sama lebar (permintaan user, canvas diubah) |
 | 3.7 | 2026-12-15 | S-08 Masuk: bukan kartu mengambang lagi; halaman surface penuh, padding 24 (permintaan user) |
+| 3.8 | 2026-12-15 | Isi halaman publik minimal setinggi layar (footer di bawah layar pertama); frame S-06b Lacak sebelum mencari (permintaan user) |
