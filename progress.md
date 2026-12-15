@@ -1172,6 +1172,6 @@
 - Canvas: frame baru `S-06-lacak/kosong/1440` (S-06b, Lacak sebelum mencari; isi 835 + header 65 = 900) + garis penanda batas layar 900 di luar frame; MAP.md baris S-06b
 - Docs: DESIGN 3.7 → 3.8 (Layout: isi halaman publik minimal setinggi layar), UI-UX 1.3 → 1.4 (§3 Tinggi halaman, SCR-06 design ref)
 - Kode: `min-h-dvh` di `<main>` halaman publik (desa, proyek desa, jejak, proyek, lapor, lacak, tentang, 404) termasuk kerangka loading; skeleton grid desa `content-start` supaya baris tidak melar. Beranda tidak diubah (hero di atas isi)
-- **Commit**: —
+- **Commit**: `docs: keep the footer below the first screen`, `fix: keep the footer below the first screen`
 - **Verification**: typecheck, lint, build lulus; Firefox build produksi 512×799: footer mulai di y 868 (tidak terlihat) di `/lacak`, `/lacak?tiket=TD-0000-0000` (tidak ditemukan), 404; `/desa/mekarjaya` tinggi dokumen 3425, tanpa scroll horizontal
 - Belum diverifikasi: lebar desktop, skeleton loading halaman desa (sekilas)
