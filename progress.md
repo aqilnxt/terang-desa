@@ -1126,4 +1126,4 @@
 - not verified — LCH-12 (belum ada Lighthouse/pengukur kontras), LCH-15 dan LCH-21 (butuh URL deploy), LCH-39 (hanya Firefox desktop + emulasi lebar), LCH-40 (cadangan Supabase cloud, tanya user)
 - n/a — LCH-01/05/06/08/16/17/20/30–36 (profil), LCH-02/03/07/10/22–26/29 (tanpa WhatsApp, testimoni, peta alamat, analitik)
 - Result: Security 21 verified · 0 not verified · 0 fail (SEC-08 sempat fail, sudah diperbaiki) · Launch: 12 verified · 4 not verified · 0 fail
-- **Commit**: —
+- **Commit**: `feat: add security headers and launch checks`
