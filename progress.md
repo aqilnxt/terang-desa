@@ -1149,6 +1149,6 @@
 ### 2026-12-15 — Navbar beranda berganti mode begitu di-scroll (ref: SCR-01, DESIGN 3.5, UI-UX 1.3)
 - Permintaan user: Navbar melayang muncul begitu halaman di-scroll, bukan setelah hero terlewat. Penanda `#awal-beranda` (16 px, absolut di puncak) menggantikan `#akhir-hero`; hook `useSudahScroll` dipakai Navbar melayang dan navbar hero, navbar hero memudar (opacity 0, `inert`) saat kapsul tampil
 - Docs: DESIGN 3.4 → 3.5 (Hero beranda), UI-UX 1.2 → 1.3 (§3 Sticky)
-- **Commit**: —
+- **Commit**: `docs: show floating nav on first scroll`, `feat: switch home nav mode on first scroll`
 - **Verification**: typecheck, lint, build lulus; Firefox build produksi lebar 512: scroll 0/8 → navbar hero, 20/30/40 → kapsul tampil + navbar hero opacity 0, kembali ke 0 → navbar hero; screenshot tanpa navbar bertumpuk
 - Belum diverifikasi: lebar desktop (resize Playwright macet), menu mobile yang sedang terbuka saat mulai scroll
