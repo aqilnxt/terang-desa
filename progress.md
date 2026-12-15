@@ -30,7 +30,7 @@
 ### Unfinished
 
 - 06-API-SPEC dan 05-UI-UX: Derived from TDD 1.0 / SRS 1.0, sekarang TDD 1.6 dan SRS 1.3 (stale, belum dicek isinya)
-- Merge `feat/beranda` dan `feat/internal-auth` ke main ditunda (sudah di-push ke remote private `twinenginedq/terang-desa`, 2026-12-15)
+- Merge `feat/beranda` dan `feat/internal-auth` ke main ditunda (sudah di-push ke remote private `aqilnxt/terang-desa`, 2026-12-15)
 
 ### Blockers
 
