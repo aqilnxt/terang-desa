@@ -96,24 +96,38 @@ function Isi({ melayang }: { melayang: boolean }) {
   );
 }
 
-/** Navbar transparan di dalam kartu hero. */
-export function NavHero() {
-  return <Isi melayang={false} />;
-}
+/** Id penanda di puncak beranda (src/app/page.tsx); begitu terlewat, navbar hero berganti ke Navbar melayang. */
+const SENTINEL_BERANDA = "awal-beranda";
 
-/** Navbar melayang (DESIGN.md Hero beranda): muncul setelah hero terlewat, fade + turun 8 px 200 ms. */
-export function NavMelayang({ sentinelId }: { sentinelId: string }) {
-  const [tampil, setTampil] = useState(false);
+function useSudahScroll() {
+  const [lewat, setLewat] = useState(false);
 
   useEffect(() => {
-    const el = document.getElementById(sentinelId);
+    const el = document.getElementById(SENTINEL_BERANDA);
     if (!el) {
       return;
     }
-    const obs = new IntersectionObserver(([e]) => setTampil(!e.isIntersecting));
+    const obs = new IntersectionObserver(([e]) => setLewat(!e.isIntersecting));
     obs.observe(el);
     return () => obs.disconnect();
-  }, [sentinelId]);
+  }, []);
+
+  return lewat;
+}
+
+/** Navbar transparan di dalam foto hero; memudar saat Navbar melayang muncul. */
+export function NavHero() {
+  const lewat = useSudahScroll();
+  return (
+    <div className={cx("transition duration-200", lewat && "pointer-events-none opacity-0")} aria-hidden={lewat || undefined} inert={lewat}>
+      <Isi melayang={false} />
+    </div>
+  );
+}
+
+/** Navbar melayang (DESIGN.md Hero beranda): muncul begitu halaman di-scroll, fade + turun 8 px 200 ms. */
+export function NavMelayang() {
+  const tampil = useSudahScroll();
 
   return (
     <div

@@ -18,13 +18,13 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 3.4 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 3.5 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.4 | PRD 1.0, DESIGN 3.3 | 0 |
 | 04-TDD | Approved | 1.8 | SRS 1.4, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.1 | SRS 1.3, TDD 1.7 | 0 |
-| 05-UI-UX | Approved | 1.2 | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.3 | 0 |
+| 05-UI-UX | Approved | 1.3 | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.5 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
@@ -1145,3 +1145,10 @@
 - **Commit**: `fix: crop footer wordmark at the bottom edge`, `docs: make home hero full-bleed in design`, `feat: make home hero full-bleed`
 - **Verification**: typecheck, lint, build lulus; Firefox build produksi 360: hero 360×608 di 0,0, radius 0, tanpa scroll horizontal; 512: logo 16 dari kiri, kanan 16; canvas dirender di 1440/1920/360
 - Belum diverifikasi: 768/1024/1440/1920 di browser (resize Playwright macet; iframe diblokir X-Frame-Options), footer di 360
+
+### 2026-12-15 — Navbar beranda berganti mode begitu di-scroll (ref: SCR-01, DESIGN 3.5, UI-UX 1.3)
+- Permintaan user: Navbar melayang muncul begitu halaman di-scroll, bukan setelah hero terlewat. Penanda `#awal-beranda` (16 px, absolut di puncak) menggantikan `#akhir-hero`; hook `useSudahScroll` dipakai Navbar melayang dan navbar hero, navbar hero memudar (opacity 0, `inert`) saat kapsul tampil
+- Docs: DESIGN 3.4 → 3.5 (Hero beranda), UI-UX 1.2 → 1.3 (§3 Sticky)
+- **Commit**: —
+- **Verification**: typecheck, lint, build lulus; Firefox build produksi lebar 512: scroll 0/8 → navbar hero, 20/30/40 → kapsul tampil + navbar hero opacity 0, kembali ke 0 → navbar hero; screenshot tanpa navbar bertumpuk
+- Belum diverifikasi: lebar desktop (resize Playwright macet), menu mobile yang sedang terbuka saat mulai scroll

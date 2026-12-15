@@ -26,9 +26,9 @@ async function IsiBeranda() {
   const jumlah = b.perluDiperhatikan.length;
   return (
     <>
-      <NavMelayang sentinelId="akhir-hero" />
+      <NavMelayang />
+      <div id="awal-beranda" className="pointer-events-none absolute inset-x-0 top-0 h-4" aria-hidden />
       <HeroBeranda wilayah={b.wilayah} tahun={b.tahun} jumlahDesa={b.desa.length} namaDesa={b.desa.map((d) => d.nama)} updateTerakhir={b.updateTerakhir} />
-      <div id="akhir-hero" aria-hidden />
       <main className="flex flex-col">
         <CaraKerja papan={b.papan} />
 
