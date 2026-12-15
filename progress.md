@@ -1132,7 +1132,7 @@
 - Keputusan user: langkah 22 (ringkasan AI, F-18) dipindah ke paling akhir; count-up dan grafik bertahap ditunda sampai deploy selesai (polish, boleh setelah freeze)
 - `/tentang` bagian Pengelola dan kontak: tiap anggota tampil nama, peran, dan tautan `mailto:` (data dari user); tanggal diperbarui 15 Des 2026
 - BRD 1.0 → 1.1: kolom Role tim diisi, Q-BRD-1 Closed. PRD (Derived from BRD 1.0) jadi stale secara versi; isi PRD tidak bergantung pada peran tim
-- **Commit**: —
+- **Commit**: `feat: add team contacts to about page`
 - **Verification**: typecheck, lint, build lulus; Firefox build produksi `/tentang#pengelola` di 360 dan 1440: tanpa scroll horizontal, tautan email tinggi 44 px, console 0 error
 - Belum diverifikasi: 768/1024/1920, pembaca layar
 - Security: n/a (konten statis); Launch: LCH-09 tetap verified
