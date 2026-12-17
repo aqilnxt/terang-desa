@@ -18,13 +18,13 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 3.8 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 4.2 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
-| 02-PRD | Approved | 1.0 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
+| 02-PRD | Approved | 1.1 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.4 | PRD 1.0, DESIGN 3.3 | 0 |
 | 04-TDD | Approved | 1.8 | SRS 1.4, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.1 | SRS 1.3, TDD 1.7 | 0 |
-| 05-UI-UX | Approved | 1.4 | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.8 | 0 |
+| 05-UI-UX | Approved | 1.8 | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.9 | 0 |
 | 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
@@ -1181,3 +1181,63 @@
 - S-06a ikut aturan tinggi halaman: Isi 1440 → 835 (header 65 = 900), Isi 360 → 731 (header 69 = 800); footer di bawah layar pertama
 - **Commit**: `docs: tidy Lacak state frames on the canvas`
 - **Verification**: canvas dirender (baris S-06a + S-06b); baris tidak menimpa S-07 (berakhir y 32409, S-07 mulai 32508)
+
+### 2026-12-15 — Beranda: angka kecamatan + latar berselang (ref: SCR-01, FR-01, DESIGN 3.9, UI-UX 1.5)
+- Permintaan user: bagian bawah hero terasa kosong. Draft di canvas disetujui ("udh lumayan"), diterapkan ke S-01 360/768/1024/1440/1920; draft dihapus; baris S-02 ke bawah digeser 766 karena S-01/360 bertambah tinggi
+- Canvas: bagian "Angka kecamatan" (4 KPI card None, pil tren dan tombol panah disembunyikan) setelah hero; Cara kerja surface; padding atas Perlu diperhatikan 56 (1024+) / 40
+- Kode: `ambilStatusProyek` (repo) + `angka` di `dataBeranda` (service; API-01 tetap, route memilih field); KpiCard `href` opsional; beranda: section angka (`grid md:2 lg:4`), Cara kerja dibungkus `bg-surface`, Perlu diperhatikan `lg:pt-section-md`
+- **Commit**: `docs: add district numbers and polish the home page`, `feat: add district numbers and demo polish`
+- **Verification**: typecheck, lint, build lulus; HTML produksi memuat Rp3,41 M · 61% · 11 berjalan · 1 selesai · Di 2 dari 3 desa; Firefox 512: 4 kartu bertumpuk 480 px tanpa overflow, Cara kerja putih; API-01 tetap hanya `desa` + `perluDiperhatikan`
+- Belum diverifikasi: lebar 768/1024/1440 di browser; S-01s (scroll) tidak diubah; judul KPI card tetap h2 di bawah h2 section (heading level)
+
+### 2026-12-15 — Menu Lainnya beranda kaca gelap (ref: SCR-01, DESIGN 4.0)
+- Permintaan user: dropdown putih di atas foto hero kurang cocok
+- Kode: dropdown Lainnya di `NavBeranda.tsx` memakai kaca gelap Navbar melayang (`bg-primary-hover/88 backdrop-blur-xl`, garis `on-primary/10`, teks `on-primary/85`, hover `on-primary/10`); DESIGN 3.9 → 4.0
+- Canvas: tidak ada frame dropdown terbuka, jadi tidak ada frame yang diubah
+- **Commit**: `docs: add district numbers and polish the home page`, `feat: add district numbers and demo polish`
+- **Verification**: typecheck, lint, build lulus; kontras teks 85% di atas kaca (kasus terburuk foto putih) 9,09:1
+- Belum diverifikasi: tampilan di browser (menu hanya muncul ≥1024, viewport Playwright 512)
+
+### 2026-12-15 — Count-up angka kecamatan (ref: SCR-01, UI-UX §3 Motion)
+- Permintaan user: angka di "dalam angka" menghitung dari 0
+- Kode: komponen `src/components/ui/AngkaNaik.tsx` (client; 1500 ms ease-out (awalnya 600, user minta lebih lama; UI-UX 1.5 → 1.6) saat terlihat via IntersectionObserver; mati saat `prefers-reduced-motion`; server tetap merender nilai akhir); KpiCard `nilai` menerima ReactNode; beranda memakai AngkaNaik untuk 4 angka
+- **Commit**: `docs: add district numbers and polish the home page`, `feat: add district numbers and demo polish`
+- **Verification**: typecheck, lint, build lulus; HTML server berisi nilai akhir; Firefox 512: sebelum terlihat "Rp0 | 0% | 0 | 0", setelah di-scroll berhenti di "Rp3,41 M | 61% | 12 | 5"
+- Belum diverifikasi: kehalusan animasi frame per frame (rAF tertahan saat evaluate Playwright), mode reduced-motion
+
+### 2026-12-17 — Deretan nama desa berhenti saat di-hover (ref: SCR-01)
+- Permintaan user: marquee di bawah hero berhenti begitu kursor di atasnya
+- Kode: `HeroBeranda.tsx` deretan `hover:[animation-play-state:paused]`
+- **Commit**: `docs: add district numbers and polish the home page`, `feat: add district numbers and demo polish`
+- **Verification**: lint lulus; HTML dev server memuat kelasnya
+- Belum diverifikasi: hover langsung di browser
+
+### 2026-12-17 — Animasi scroll: kartu muncul (ref: SCR-01, UI-UX 1.7)
+- Permintaan user: riset animasi scroll yang cocok, langsung pakai kalau cocok
+- Pilihan: CSS scroll-driven (`animation-timeline: view()`, Baseline: Chrome 115, Safari 26, Firefox 159) tanpa dependensi dan tanpa JS, sehingga isi tidak pernah tersembunyi bila browser tak mendukung atau JS gagal; mati saat prefers-reduced-motion
+- Kode: `@keyframes muncul` + `@utility muncul-gulir` di `globals.css` (opacity 0 + 16 px → posisi, rentang entry 0–70%, pakai `transform` agar tak bentrok hover `translate`); dipasang `*:muncul-gulir` di grid KPI, Perlu diperhatikan, Peringkat, dan dua kolom Cara kerja
+- **Commit**: `docs: add district numbers and polish the home page`, `feat: add district numbers and demo polish`
+- **Verification**: lint lulus; CSS dev memuat aturan; Firefox 156 (Playwright, tanpa dukungan) kartu tetap opacity 1 sebelum & sesudah scroll
+- Belum diverifikasi: efeknya di browser yang mendukung (Firefox 160 user) — perlu dilihat manual
+
+### 2026-12-17 — Terapkan hasil audit UI/UX (ref: SCR-01, SCR-06, SCR-07, F-06, F-15, DESIGN 4.1)
+- Permintaan user: implementasikan laporan audit
+- Beranda: strip sumber data + deretan nama desa dihapus (kode, `animate-geser` di globals.css, canvas 5 ukuran + 2 frame scroll; draft dihapus); subjudul "dalam angka" jadi "Data APBDes {tahun} dari {n} desa, diisi perangkat desa · Diperbarui {tanggal}"; judul KPI card beranda h3 (KpiCard `judulH3`)
+- Lacak: tautan "Coba tiket contoh" → `/lacak?tiket=TD-2611-0389` (hanya sebelum mencari)
+- Footer: "Proyek desa" ke `/desa/{slug}/proyek` bila desa diketahui
+- Seed: 18 catatan jejak baru (Sukamaju 11, Mekarjaya 6, Sidoluhur 7 total), nilai akhir sama dengan data proyek/laporan; `npm run db:reset` lokal dijalankan
+- README: tabel akun demo (tanpa kata sandi) + tiket contoh
+- **Commit**: `docs: add district numbers and polish the home page`, `feat: add district numbers and demo polish`
+- **Verification**: typecheck, lint lulus; db:reset + 4 akun ok; API jejak total 11/6/7; beranda tanpa `animate-geser`, subjudul "Diperbarui 15 Des 2026"; /lacak memuat "Coba tiket contoh"; TD-2611-0389 status Ditanggapi
+- Belum: PRD Demo Script langkah 6 (TD-2612-0417 "Ditanggapi") tidak cocok dengan seed (Ditinjau) → keputusan user; deploy; cek responsif desktop
+
+### 2026-12-17 — Kembalikan deretan nama desa berjalan (ref: SCR-01, DESIGN 4.2)
+- Permintaan user: strip nama desa yang bergeser dikembalikan
+- Kode: `HeroBeranda.tsx` seperti sebelum audit + berhenti saat hover; `animate-geser` di globals.css kembali; subjudul "dalam angka" kembali ke teks semula
+- Canvas: strip di 5 frame S-01 + 2 frame scroll ditampilkan lagi, tinggi hero kembali
+- **Commit**: `docs: add district numbers and polish the home page`, `feat: add district numbers and demo polish`
+
+### 2026-12-17 — Naskah demo selaras dengan data (ref: PRD §6, F-06, F-11)
+- Keputusan user: langkah 6 pakai TD-2611-0389 (sudah dibalas), TD-2612-0417 dibalas di langkah 10. PRD 1.0 → 1.1; UI-UX 1.7 → 1.8 (SCR-06 tautan tiket contoh)
+- Catatan: SRS 1.4 dan UI-UX menyebut "PRD 1.0" di Derived from (perubahan ini hanya Demo Script)
+- **Commit**: `docs: add district numbers and polish the home page`, `feat: add district numbers and demo polish`
