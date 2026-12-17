@@ -15,7 +15,9 @@ Web transparansi Dana Desa (APBDes): warga bisa melihat anggaran dan proyek desa
 - Jejak perubahan publik yang tidak bisa diubah atau dihapus
 - Area admin desa: dasbor, kelola anggaran, kelola proyek + update progres, kelola laporan
 - Dasbor pengawas baca-saja per kecamatan
-- Ringkasan AI laporan (direncanakan, dikerjakan setelah fitur utama)
+- Halaman tentang, panduan, dan kebijakan privasi
+
+Belum dikerjakan (rencana lanjutan): ringkasan AI laporan untuk admin, notifikasi WhatsApp ke pelapor, dan data resmi desa.
 
 ## Akun demo
 
@@ -35,8 +37,7 @@ Tiket contoh untuk Lacak: `TD-2611-0389` (sudah dibalas) dan `TD-2612-0417` (sed
 - TypeScript, Next.js App Router, Tailwind CSS
 - Supabase (Postgres, Auth, Storage)
 - Leaflet + OpenStreetMap, Recharts
-- Claude API (ringkasan AI, opsional)
-- Vercel
+- Vercel (region Singapura, dekat database)
 
 ## Getting Started
 
@@ -47,16 +48,19 @@ Tiket contoh untuk Lacak: `TD-2611-0389` (sudah dibalas) dan `TD-2612-0417` (sed
 
 ### Setup & Run
 
-Perintah persis ditetapkan saat scaffold (lihat `docs/04-TDD.md` §9.3 dan `AGENTS.md` §1 Commands).
-
 ```bash
-git clone <repo-url>
+git clone https://github.com/aqilnxt/terang-desa.git
 cd terang-desa
-# install dependency
-cp .env.example .env.local   # isi nilai yang dibutuhkan
-supabase db reset            # migrations + seed 3 desa
-# jalankan dev server, buka http://localhost:3000
+npm install
+cp .env.example .env.local   # isi URL + key dari `supabase status`, IP_HASH_SALT, SEED_PASSWORD
+supabase start
+npm run db:reset             # migrasi + data contoh 3 desa + 4 akun demo
+npm run dev                  # buka http://localhost:3000
 ```
+
+`ANTHROPIC_API_KEY` dan `ANTHROPIC_MODEL` boleh dikosongkan; fitur yang memakainya belum dibuat.
+
+Cek sebelum deploy: `npm run typecheck`, `npm run lint`, `npm run build`.
 
 ## Project Structure
 
@@ -64,7 +68,7 @@ supabase db reset            # migrations + seed 3 desa
 src/app/                halaman (publik, admin, pengawas) dan route handler /api/v1
 src/components/         komponen UI buatan sendiri sesuai docs/DESIGN.md
 src/server/services/    business logic (aturan RULE-xx di SRS)
-src/server/repositories/ akses Supabase, Storage, Claude API
+src/server/repositories/ akses Supabase dan Storage
 supabase/               migrations dan seed
 docs/                   engineering docs (00–06, 99) + desain
 .agent/                 aturan dan skill agent AI
@@ -91,6 +95,10 @@ Tim freelabs.id:
 - Alan Mifza Ibrahim
 - Arfa Ghazi Amr Arumi
 
+## Penggunaan AI
+
+Pengembangan dibantu agen AI (Claude Code) untuk menulis kode dan dokumen, mengikuti aturan di `AGENTS.md` dan `.agent/`. Arah desain dan keputusan produk dipilih dan diperiksa tim; seluruh kode dapat kami tunjukkan dan jelaskan (Rulebook Web App §G.6).
+
 ## Credits
 
-Foto contoh dari Unsplash (sumber dicantumkan di halaman Tentang aplikasi), ikon Lucide (ISC), font Inter (OFL), peta © OpenStreetMap contributors. Semua data desa adalah data fiktif.
+Foto contoh dari Unsplash (sumber di halaman Tentang dan `supabase/seed-foto/KREDIT.md`), ikon Lucide (ISC), font Inter (OFL), peta © OpenStreetMap contributors. Semua data desa adalah data fiktif.

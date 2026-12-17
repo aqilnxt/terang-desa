@@ -1258,3 +1258,9 @@
 - Canvas: komponen Hero beranda 5 ukuran + 5 panel Angka kecamatan
 - **Commit**: `docs: left-align the hero and merge district numbers`, `feat: left-align the hero and merge district numbers`
 - **Verification**: typecheck, lint, build lulus; screenshot canvas 1440, 768, 360 dicek; tampilan web di browser belum dicek ulang (browser uji ditolak user)
+
+### 2026-12-17 — Repo public + README dirapikan (ref: 99-LOMBA §4)
+- Persetujuan user: "ya gas public in repo terus rapiin readme"
+- Riwayat git dicek sebelum public: tidak ada file `.env` selain `.env.example`, tidak ada pola key/token, kata sandi seed/DB dan service role key tidak muncul di riwayat
+- README: ringkasan AI ditandai belum dikerjakan (rencana lanjutan), Claude API keluar dari stack, setup memakai perintah nyata (`npm install`, `supabase start`, `npm run db:reset`), bagian Penggunaan AI (§G.6)
+- **Commit**: `docs: tidy the README for judges`
