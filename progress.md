@@ -18,7 +18,7 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 4.2 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 4.3 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.1 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.4 | PRD 1.0, DESIGN 3.3 | 0 |
@@ -1241,3 +1241,20 @@
 - Keputusan user: langkah 6 pakai TD-2611-0389 (sudah dibalas), TD-2612-0417 dibalas di langkah 10. PRD 1.0 → 1.1; UI-UX 1.7 → 1.8 (SCR-06 tautan tiket contoh)
 - Catatan: SRS 1.4 dan UI-UX menyebut "PRD 1.0" di Derived from (perubahan ini hanya Demo Script)
 - **Commit**: `docs: add district numbers and polish the home page`, `feat: add district numbers and demo polish`
+
+### 2026-12-17 — Deploy: Supabase cloud + Vercel (langkah 23)
+- Persetujuan user: "gas deploy sekarang"
+- Supabase: project `terang-desa` (ref ioyvimmwsthjqejowrvu, ap-southeast-1, org Aqil Enterprise); `db push --include-seed` 5 migrasi + seed; `seed buckets` 2 bucket + 14 foto; 4 akun demo via `seed-akun.mjs`. Kata sandi DB di `.env.local` (`SUPABASE_DB_PASSWORD`), env cloud di `.env.cloud` (keduanya di-ignore)
+- Vercel: project `terang-desa` (aqilnxt-4374), repo GitHub tersambung; env production: URL + anon key (config), service role + IP_HASH_SALT (secret), NEXT_PUBLIC_SITE_URL; `vercel.json` region `sin1` (dekat database); `.gitignore` yang diubah CLI dikembalikan
+- README: link demo
+- **Commit**: `chore: pin Vercel to Singapore and link the demo`
+- **Verification**: https://terang-desa.vercel.app 200; 9 halaman publik 200, /admin & /pengawas 307 tanpa login; TTFB setelah sin1 0,3–1,9 s (sebelumnya 1,2–7 s); lacak TD-2611-0389 Ditanggapi + balasan; jejak Sukamaju 11; QR beranda mengarah ke terang-desa.vercel.app/proyek/…; foto storage 200; login admin Sukamaju 200 → /admin 200 → dasbor 2 alarm → logout 204; header CSP/HSTS/X-Frame-Options aktif; security cepat: SEC-01 grep bersih, SEC-02 ok, SEC-04 0 vulnerability, SEC-11 hanya SVG QR dari pustaka qrcode, SEC-21 RLS di migrasi awal
+- Belum: form lapor tidak dikirim di produksi (supaya nomor tiket demo tidak bergeser); pengawas, upload foto, tampilan desktop di browser; Lighthouse
+
+### 2026-12-17 — Poles beranda agar tidak terkesan template (ref: SCR-01, DESIGN 4.3)
+- Permintaan user: riset UI/UX polish lalu terapkan; footer tetap seperti semula (permintaan user)
+- Hero: eyebrow wilayah dihapus (isinya masuk subjudul), teks rata kiri di bawah foto, tombol tanpa ikon (`HeroBeranda.tsx`)
+- Angka kecamatan: satu panel `<dl>` bergaris (grid gap-px di atas border), bukan empat KPI card (`page.tsx`); prop `judulH3` di KpiCard dihapus lagi
+- Canvas: komponen Hero beranda 5 ukuran + 5 panel Angka kecamatan
+- **Commit**: `docs: left-align the hero and merge district numbers`, `feat: left-align the hero and merge district numbers`
+- **Verification**: typecheck, lint, build lulus; screenshot canvas 1440, 768, 360 dicek; tampilan web di browser belum dicek ulang (browser uji ditolak user)
