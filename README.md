@@ -2,7 +2,7 @@
 
 Web transparansi Dana Desa (APBDes): warga bisa melihat anggaran dan proyek desa, menerima alarm otomatis saat ada yang janggal, lalu melapor dan melacak tindak lanjutnya. Perangkat desa mengelola datanya, pengawas wilayah memantau semua desa. Karya Web Application Techcomfest 2027, Sub-tema Smart Governance & Public Service (SDG 16).
 
-**Demo:** — (belum di-deploy) · **Video:** — (belum direkam)
+**Demo:** https://terang-desa.vercel.app · **Video:** — (belum direkam)
 
 ## Features
 
