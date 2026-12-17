@@ -64,7 +64,7 @@ export function HeroBeranda({ wilayah, tahun, jumlahDesa, namaDesa, updateTerakh
       </p>
 
       <div className="overflow-hidden" aria-hidden>
-        <div className="flex w-max animate-geser gap-10 py-1">
+        <div className="flex w-max animate-geser gap-10 py-1 hover:[animation-play-state:paused]">
           {[...deret, ...deret].map((d, i) => {
             const Ikon = d.ikon;
             return (

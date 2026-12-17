@@ -7,6 +7,8 @@ import { NavMelayang } from "@/components/beranda/NavBeranda";
 import { CaraKerja } from "@/components/beranda/CaraKerja";
 import { KartuDesa } from "@/components/beranda/KartuDesa";
 import { KartuProyek } from "@/components/proyek/KartuProyek";
+import { KpiCard } from "@/components/admin/KpiCard";
+import { AngkaNaik } from "@/components/ui/AngkaNaik";
 import { dataBeranda } from "@/server/services/portal";
 
 /** SCR-01 BERANDA (S-01-beranda). */
@@ -24,16 +26,34 @@ export default function Beranda() {
 async function IsiBeranda() {
   const b = await dataBeranda();
   const jumlah = b.perluDiperhatikan.length;
+  const a = b.angka;
   return (
     <>
       <NavMelayang />
       <div id="awal-beranda" className="pointer-events-none absolute inset-x-0 top-0 h-4" aria-hidden />
       <HeroBeranda wilayah={b.wilayah} tahun={b.tahun} jumlahDesa={b.desa.length} namaDesa={b.desa.map((d) => d.nama)} updateTerakhir={b.updateTerakhir} />
       <main className="flex flex-col">
-        <CaraKerja papan={b.papan} />
+        <section className="mx-auto flex w-full max-w-content flex-col gap-5 px-4 py-section-sm md:px-6 lg:px-8 lg:py-section-md">
+          <div>
+            <h2 className="text-display">{b.wilayah} dalam angka</h2>
+            <p className="text-body-lg text-text-secondary">
+              Ringkasan APBDes {b.tahun} dari {b.desa.length} desa, dihitung dari data yang diisi perangkat desa.
+            </p>
+          </div>
+          <div className="grid gap-4 *:muncul-gulir md:grid-cols-2 lg:grid-cols-4">
+            <KpiCard judulH3 judul={`Belanja ${b.tahun}`} nilai={<AngkaNaik nilai={a.belanja} format="rupiah" />} ket={`Gabungan APBDes ${b.desa.length} desa`} />
+            <KpiCard judulH3 judul="Rata-rata serapan" nilai={<AngkaNaik nilai={a.serapan} format="persen" />} ket="Dana terpakai dari anggaran" />
+            <KpiCard judulH3 judul="Proyek dipantau" nilai={<AngkaNaik nilai={a.berjalan + a.selesai} format="angka" />} ket={`${a.berjalan} berjalan · ${a.selesai} selesai`} />
+            <KpiCard judulH3 judul="Proyek beralarm" nilai={<AngkaNaik nilai={a.alarm} format="angka" />} ket={`Di ${a.desaAlarm} dari ${b.desa.length} desa`} />
+          </div>
+        </section>
+
+        <div className="bg-surface">
+          <CaraKerja papan={b.papan} />
+        </div>
 
         {jumlah > 0 && (
-          <section id="perlu-diperhatikan" className="mx-auto flex w-full max-w-content flex-col gap-6 px-4 py-section-sm md:px-6 lg:px-8">
+          <section id="perlu-diperhatikan" className="mx-auto flex w-full max-w-content flex-col gap-6 px-4 py-section-sm md:px-6 lg:px-8 lg:pt-section-md">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <h2 className="text-display">Perlu diperhatikan</h2>
@@ -47,7 +67,7 @@ async function IsiBeranda() {
                 </ButtonLink>
               </div>
             </div>
-            <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+            <div className="grid gap-4 *:muncul-gulir lg:grid-cols-2 lg:gap-6">
               {b.perluDiperhatikan.map((p) => (
                 <KartuProyek key={p.id} proyek={p} lebar />
               ))}
@@ -67,7 +87,7 @@ async function IsiBeranda() {
               Skor dihitung dari kelengkapan data anggaran, ketepatan update proyek, dan tindak lanjut laporan warga.
             </p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className="grid gap-4 *:muncul-gulir md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {b.desa.map((d) => (
               <KartuDesa key={d.id} desa={d} tahun={b.tahun} />
             ))}

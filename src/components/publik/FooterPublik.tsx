@@ -14,7 +14,7 @@ const kolom = (desaSlug?: string) => [
   {
     judul: "Untuk warga",
     tautan: [
-      { label: "Proyek desa", href: "/#peringkat" },
+      { label: "Proyek desa", href: desaSlug ? `/desa/${desaSlug}/proyek` : "/#peringkat" },
       { label: "Jejak perubahan", href: desaSlug ? `/desa/${desaSlug}/jejak` : "/#peringkat" },
       { label: "Lacak tiket", href: "/lacak" },
       { label: "Cara melapor", href: "/tentang#cara-melapor" },

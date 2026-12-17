@@ -11,6 +11,7 @@ import {
   ambilProyekDesa,
   ambilRiwayat,
   ambilProyekPapan,
+  ambilStatusProyek,
   ambilTahunApbdes,
   ambilUpdateTerakhir,
   type BarisBidang,
@@ -31,6 +32,7 @@ export type Beranda = {
   desa: BarisDesa[];
   perluDiperhatikan: ProyekKartu[];
   papan: (BarisProyek & { desaNama: string }) | null;
+  angka: { belanja: number; serapan: number; berjalan: number; selesai: number; alarm: number; desaAlarm: number };
 };
 
 const MAKS_PERLU_DIPERHATIKAN = 2;
@@ -42,13 +44,14 @@ function urutAlarm(a: BarisProyek, b: BarisProyek) {
 
 /** Data beranda portal (FR-01, API-01). */
 export async function dataBeranda(): Promise<Beranda> {
-  const [desa, alarm, papan, updateTerakhir, tahun] = await Promise.all([
+  const [desa, alarm, papan, updateTerakhir, tahun, status] = await Promise.all([
     ambilDaftarDesa(),
     ambilProyekAlarm(),
     // Papan contoh di "Cara kerja" memakai proyek Rabat beton Sukamaju (sama dengan kanvas S-01)
     ambilProyekPapan("sukamaju", "RBT-03"),
     ambilUpdateTerakhir(),
     ambilTahunApbdes(),
+    ambilStatusProyek(),
   ]);
   const pilihan = alarm.sort(urutAlarm).slice(0, MAKS_PERLU_DIPERHATIKAN);
   const foto = await ambilFotoTerbaru(pilihan.map((p) => p.id));
@@ -59,6 +62,14 @@ export async function dataBeranda(): Promise<Beranda> {
     desa,
     perluDiperhatikan: pilihan.map((p) => ({ ...p, foto: foto[p.id] ?? null })),
     papan,
+    angka: {
+      belanja: desa.reduce((n, d) => n + d.belanja, 0),
+      serapan: desa.length ? Math.round(desa.reduce((n, d) => n + d.serapan, 0) / desa.length) : 0,
+      berjalan: status.filter((s) => s === "berjalan").length,
+      selesai: status.filter((s) => s === "selesai").length,
+      alarm: alarm.length,
+      desaAlarm: desa.filter((d) => d.alarmAktif > 0).length,
+    },
   };
 }
 

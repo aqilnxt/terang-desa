@@ -3,18 +3,21 @@ import type { ReactNode } from "react";
 import { ArrowUpRight, TrendingDown, TrendingUp } from "lucide-react";
 import { cx } from "@/lib/cx";
 
-type Props = { judul: string; href: string; tren?: { naik: boolean; teks: string }; nilai: string; ket: string; viz?: ReactNode };
+type Props = { judul: string; href?: string; tren?: { naik: boolean; teks: string }; nilai: ReactNode; ket: string; viz?: ReactNode; judulH3?: boolean };
 
 /** KPI card (Viz Bar / Donut / None): judul, tautan, pil tren, angka kpi, keterangan. */
-export function KpiCard({ judul, href, tren, nilai, ket, viz }: Props) {
+export function KpiCard({ judul, href, tren, nilai, ket, viz, judulH3 }: Props) {
+  const Judul = judulH3 ? "h3" : "h2";
   const Ikon = tren?.naik ? TrendingUp : TrendingDown;
   return (
     <section className="flex flex-col gap-3 rounded-xl bg-surface p-5">
       <div className="flex items-center gap-2">
-        <h2 className="flex-1 text-h3">{judul}</h2>
-        <Link href={href} className="flex size-11 items-center justify-center rounded-md border border-border hover:bg-surface-muted" aria-label={`Buka ${judul.toLowerCase()}`}>
-          <ArrowUpRight className="size-4" strokeWidth={1.75} aria-hidden />
-        </Link>
+        <Judul className="flex-1 text-h3">{judul}</Judul>
+        {href && (
+          <Link href={href} className="flex size-11 items-center justify-center rounded-md border border-border hover:bg-surface-muted" aria-label={`Buka ${judul.toLowerCase()}`}>
+            <ArrowUpRight className="size-4" strokeWidth={1.75} aria-hidden />
+          </Link>
+        )}
       </div>
       <div className="flex items-end gap-4">
         <div className="flex min-w-0 flex-1 flex-col items-start gap-2">

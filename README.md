@@ -17,6 +17,19 @@ Web transparansi Dana Desa (APBDes): warga bisa melihat anggaran dan proyek desa
 - Dasbor pengawas baca-saja per kecamatan
 - Ringkasan AI laporan (direncanakan, dikerjakan setelah fitur utama)
 
+## Akun demo
+
+Semua akun memakai satu kata sandi demo yang dicantumkan di formulir pengumpulan lomba (tidak ditulis di repo).
+
+| Peran | Email | Lihat |
+|---|---|---|
+| Admin Desa Sukamaju | `admin.sukamaju@terangdesa.test` | Dasbor, anggaran, proyek, laporan warga |
+| Admin Desa Mekarjaya | `admin.mekarjaya@terangdesa.test` | Sama, untuk desa lain |
+| Admin Desa Sidoluhur | `admin.sidoluhur@terangdesa.test` | Sama, untuk desa lain |
+| Pengawas Kecamatan Mekarsari | `pengawas.mekarsari@terangdesa.test` | Dasbor pengawas baca-saja |
+
+Tiket contoh untuk Lacak: `TD-2611-0389` (sudah dibalas) dan `TD-2612-0417` (sedang ditinjau).
+
 ## Tech Stack
 
 - TypeScript, Next.js App Router, Tailwind CSS

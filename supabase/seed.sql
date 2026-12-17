@@ -188,7 +188,29 @@ begin
     (d_sm, pg_temp.waktu(-10, '14:12'), 'Sudarto', 'Sekretaris Desa', 'mengubah realisasi', 'anggaran', 'proyek', p_rabat, 'Rabat beton jalan RT 03', '120000000', '157250000', 'rupiah'),
     (d_sm, pg_temp.waktu(-13, '10:03'), 'Sudarto', 'Sekretaris Desa', 'mengubah progres fisik', 'proyek', 'proyek', p_posyandu, 'Renovasi Posyandu Melati', '40', '55', 'persen'),
     (d_sm, pg_temp.waktu(-18, '16:45'), 'Sudarto', 'Sekretaris Desa', 'mengubah realisasi', 'anggaran', 'bidang', null, 'Pelaksanaan Pembangunan Desa', '318400000', '372900000', 'rupiah'),
-    (d_sm, pg_temp.waktu(-43, '09:20'), 'Sudarto', 'Sekretaris Desa', 'mengubah progres fisik', 'proyek', 'proyek', p_lampu, 'Lampu jalan tenaga surya', '25', '40', 'persen');
+    (d_sm, pg_temp.waktu(-43, '09:20'), 'Sudarto', 'Sekretaris Desa', 'mengubah progres fisik', 'proyek', 'proyek', p_lampu, 'Lampu jalan tenaga surya', '25', '40', 'persen'),
+    (d_sm, pg_temp.waktu(-10, '13:55'), 'Sudarto', 'Sekretaris Desa', 'mengubah progres fisik', 'proyek', 'proyek', p_rabat, 'Rabat beton jalan RT 03', '20', '25', 'persen'),
+    (d_sm, pg_temp.waktu(-6, '11:30'), 'Sudarto', 'Sekretaris Desa', 'mengubah progres fisik', 'proyek', 'proyek', p_umkm, 'Pelatihan UMKM olahan singkong', '15', '30', 'persen'),
+    (d_sm, pg_temp.waktu(-18, '15:05'), 'Sudarto', 'Sekretaris Desa', 'mengubah status laporan', 'laporan', 'laporan', null, 'TD-2611-0352', 'ditanggapi', 'selesai', 'status'),
+    (d_sm, pg_temp.waktu(-19, '08:30'), 'Sudarto', 'Sekretaris Desa', 'mengubah status laporan', 'laporan', 'laporan', null, 'TD-2611-0389', 'diterima', 'ditinjau', 'status'),
+    (d_sm, pg_temp.waktu(-43, '09:15'), 'Sudarto', 'Sekretaris Desa', 'mengubah realisasi', 'anggaran', 'proyek', p_lampu, 'Lampu jalan tenaga surya', '28800000', '43200000', 'rupiah'),
+    (d_sm, pg_temp.waktu(-84, '10:20'), 'Sudarto', 'Sekretaris Desa', 'mengubah progres fisik', 'proyek', 'proyek', p_talud, 'Talud saluran irigasi', '80', '100', 'persen');
+
+  -- ===== jejak perubahan Mekarjaya dan Sidoluhur (nilai akhir = data proyek di atas) =====
+  insert into jejak (desa_id, waktu, pelaku_nama, pelaku_jabatan, aksi, jenis, objek_tipe, objek_id, objek_nama, nilai_lama, nilai_baru, satuan) values
+    (d_mj, pg_temp.waktu(-2, '10:10'), 'Wahyuni', 'Sekretaris Desa', 'mengubah progres fisik', 'proyek', 'proyek', p_kopi, 'Pelatihan pengolahan kopi', '40', '55', 'persen'),
+    (d_mj, pg_temp.waktu(-4, '14:40'), 'Wahyuni', 'Sekretaris Desa', 'mengubah progres fisik', 'proyek', 'proyek', p_jalan, 'Pengaspalan jalan Dusun Cikadu', '65', '80', 'persen'),
+    (d_mj, pg_temp.waktu(-4, '14:32'), 'Wahyuni', 'Sekretaris Desa', 'mengubah realisasi', 'anggaran', 'proyek', p_jalan, 'Pengaspalan jalan Dusun Cikadu', '170000000', '208000000', 'rupiah'),
+    (d_mj, pg_temp.waktu(-9, '09:05'), 'Wahyuni', 'Sekretaris Desa', 'mengubah progres fisik', 'proyek', 'proyek', p_sumur, 'Sumur bor air bersih RW 02', '50', '70', 'persen'),
+    (d_mj, pg_temp.waktu(-22, '13:20'), 'Wahyuni', 'Sekretaris Desa', 'mengubah status laporan', 'laporan', 'laporan', null, 'TD-2611-0322', 'ditinjau', 'ditanggapi', 'status'),
+    (d_mj, pg_temp.waktu(-30, '16:00'), 'Wahyuni', 'Sekretaris Desa', 'mengubah status laporan', 'laporan', 'laporan', null, 'TD-2611-0301', 'ditanggapi', 'selesai', 'status'),
+    (d_sl, pg_temp.waktu(-5, '10:45'), 'Bambang Riyanto', 'Kaur Perencanaan', 'mengubah progres fisik', 'proyek', 'proyek', p_organik, 'Pelatihan pertanian organik', '30', '50', 'persen'),
+    (d_sl, pg_temp.waktu(-12, '15:30'), 'Bambang Riyanto', 'Kaur Perencanaan', 'mengubah progres fisik', 'proyek', 'proyek', p_jembatan, 'Jembatan penghubung Dusun Kalisari', '20', '30', 'persen'),
+    (d_sl, pg_temp.waktu(-12, '15:22'), 'Bambang Riyanto', 'Kaur Perencanaan', 'mengubah realisasi', 'anggaran', 'proyek', p_jembatan, 'Jembatan penghubung Dusun Kalisari', '132000000', '176000000', 'rupiah'),
+    (d_sl, pg_temp.waktu(-14, '09:50'), 'Bambang Riyanto', 'Kaur Perencanaan', 'mengubah status laporan', 'laporan', 'laporan', null, 'TD-2611-0360', 'diterima', 'ditinjau', 'status'),
+    (d_sl, pg_temp.waktu(-20, '11:15'), 'Bambang Riyanto', 'Kaur Perencanaan', 'mengubah status laporan', 'laporan', 'laporan', null, 'TD-2611-0315', 'ditinjau', 'ditanggapi', 'status'),
+    (d_sl, pg_temp.waktu(-38, '14:00'), 'Bambang Riyanto', 'Kaur Perencanaan', 'mengubah progres fisik', 'proyek', 'proyek', p_paud, 'Rehab gedung PAUD', '15', '25', 'persen'),
+    (d_sl, pg_temp.waktu(-45, '10:30'), 'Bambang Riyanto', 'Kaur Perencanaan', 'mengubah progres fisik', 'proyek', 'proyek', p_drainase, 'Drainase jalan desa', '10', '20', 'persen');
 
   -- ===== serapan bulanan (grafik dasbor admin, TDD §8) =====
   insert into serapan_bulanan (desa_id, bulan, realisasi)

@@ -79,7 +79,7 @@ export function CaraKerja({ papan }: { papan: (BarisProyek & { desaNama: string 
         <h2 className="text-display">Cara kerja Terang Desa</h2>
         <p className="text-body-lg text-text-secondary">Dari papan proyek di lokasi sampai laporanmu ditanggapi.</p>
       </div>
-      <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col items-center gap-10 *:muncul-gulir lg:flex-row lg:items-start lg:justify-between">
         {papan && <PapanProyek proyek={papan} />}
         <ol className="flex w-full max-w-[560px] flex-col">
           {LANGKAH.map((l, i) => (

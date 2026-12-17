@@ -183,6 +183,22 @@
   }
 }
 
+/* kartu muncul naik 16 px saat masuk layar (UI-UX §3 Motion). CSS scroll-driven: tanpa JS,
+   isi tetap terlihat di browser tanpa dukungan dan saat prefers-reduced-motion. Animasi `transform`,
+   bukan `translate`, supaya tidak bentrok dengan hover kartu (-translate-y-0.5). */
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@utility muncul-gulir {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: muncul linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
 /* angka rupiah dan persen selalu tabular (Rules to Never Break) */
 @utility tnum {
   font-variant-numeric: tabular-nums;

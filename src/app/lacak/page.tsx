@@ -82,6 +82,14 @@ function Kerangka({ masukan = "", hasil, desa }: { masukan?: string; hasil?: Has
           ) : (
             <p id="tiket-pesan" className="text-label-sm font-normal text-text-secondary">
               Contoh: TD-2612-0417
+              {!hasil && (
+                <>
+                  {" · "}
+                  <Link href="/lacak?tiket=TD-2611-0389" className="font-semibold text-text-primary underline underline-offset-2">
+                    Coba tiket contoh
+                  </Link>
+                </>
+              )}
             </p>
           )}
         </form>

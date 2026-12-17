@@ -50,9 +50,9 @@ function Isi({ melayang }: { melayang: boolean }) {
               Lainnya
               <ChevronDown className="size-4 transition-transform group-open:rotate-180" strokeWidth={1.75} aria-hidden />
             </summary>
-            <div className="absolute left-0 top-full mt-2 flex w-56 flex-col rounded-lg bg-surface-raised p-2 shadow-sm">
+            <div className="absolute left-0 top-full mt-2 flex w-56 flex-col rounded-lg border border-on-primary/10 bg-primary-hover/88 p-2 shadow-sm backdrop-blur-xl">
               {LAINNYA.map((l) => (
-                <Link key={l.href} href={l.href} className="rounded-md px-3 py-2.5 text-body-md text-text-primary hover:bg-accent-strong">
+                <Link key={l.href} href={l.href} className="rounded-md px-3 py-2.5 text-body-md text-on-primary/85 hover:bg-on-primary/10 hover:text-on-primary">
                   {l.label}
                 </Link>
               ))}

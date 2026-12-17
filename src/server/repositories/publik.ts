@@ -117,6 +117,15 @@ function keProyek(r: Mentah): BarisProyek {
   };
 }
 
+/** Status semua proyek lintas desa, untuk angka kecamatan di beranda. */
+export async function ambilStatusProyek(): Promise<BarisProyek["status"][]> {
+  const { data, error } = await supabasePublik().from("v_proyek_status").select("status");
+  if (error) {
+    throw error;
+  }
+  return (data ?? []).map((r) => r.status as BarisProyek["status"]);
+}
+
 /** Semua proyek beralarm lintas desa (RULE-01). */
 export async function ambilProyekAlarm(): Promise<BarisProyek[]> {
   const { data, error } = await supabasePublik().from("v_proyek_status").select(KOLOM_PROYEK).eq("alarm", true);
