@@ -85,7 +85,7 @@ Frame per ukuran: `<Chosen frame>/<size>` di page 02 Screens. Layer yang disembu
 
 | S-xx | Chosen frame | Canvas page | Sizes | Doc ref | Route | States | Components |
 |---|---|---|---|---|---|---|---|
-| S-01 | S-01-beranda | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-01 | / | S-01s | Button, Footer publik, Hero beranda, Kartu desa, Kartu proyek, Kartu proyek lebar, Langkah alur, Papan proyek |
+| S-01 | S-01-beranda | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-01 | / | S-01s | Button, Footer publik, Hero beranda, KPI card, Kartu desa, Kartu proyek, Kartu proyek lebar, Langkah alur, Papan proyek |
 | S-01s | S-01-beranda/scroll | 02 Screens | 360, 1440 | SCR-01 | / | — | Navbar melayang, Kartu desa, Langkah alur, Papan proyek |
 | S-02 | S-02-desa | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-02 | /desa/[slug] | — | Chip status, Footer publik, Header publik, Isi desa, Judul desa, Progress ganda, Skor ring, Sumber data |
 | S-03 | S-03-proyek | 02 Screens | 360, 768, 1024, 1440, 1920 | SCR-03 | /desa/[slug]/proyek | S-03b | Filter status, Footer publik, Header publik, Input, Judul halaman, Kartu proyek, Legenda peta, Pin peta, Segmented |

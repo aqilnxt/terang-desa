@@ -8,8 +8,8 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.0 |
-| Updated | 2026-12-10 |
+| Version | 1.1 |
+| Updated | 2026-12-17 |
 | Derived from | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) |
 
 ### Change Log
@@ -18,6 +18,7 @@
 |---|---|---|
 | 0.1 | 2026-12-10 | Initial draft dari desain yang sudah fix |
 | 1.0 | 2026-12-10 | Approved by user |
+| 1.1 | 2026-12-17 | Demo Script: langkah 6 pakai TD-2611-0389 (sudah dibalas), TD-2612-0417 dibalas di langkah 10 (permintaan user) |
 
 ---
 
@@ -119,11 +120,11 @@
 | 3 | Buka Proyek, filter Alarm, lihat peta | Daftar + peta dengan pin alarm | F-03, F-04, F-13 |
 | 4 | Buka Rabat beton jalan RT 03 | Dana 85% vs fisik 25%, panel alarm, jadwal lewat target, slider sebelum-sesudah | F-03, F-13, F-16 |
 | 5 | Tekan Lapor kejanggalan, isi, kirim | Form 3 bagian, nomor tiket baru | F-05 |
-| 6 | Lacak tiket TD-2612-0417 | Status Ditanggapi, balasan perangkat desa, isi laporan | F-06 |
+| 6 | Lacak tiket TD-2611-0389 (tautan "Coba tiket contoh") | Status Ditanggapi, balasan perangkat desa, isi laporan | F-06 |
 | 7 | Masuk sebagai admin Sukamaju | Dasbor admin: banner 2 alarm, laporan baru, target terdekat | F-07, F-08 |
 | 8 | Kelola anggaran: ubah realisasi Rabat beton | Tabel bidang → pos; angka publik berubah | F-09 |
 | 9 | Kelola proyek: update progres + foto, buka QR | Progres tersimpan, QR papan proyek | F-10, F-14 |
-| 10 | Kelola laporan: ubah status + balas | Laporan berpindah tab status | F-11 |
+| 10 | Kelola laporan: ubah status + balas TD-2612-0417 | Laporan berpindah tab status | F-11 |
 | 11 | Buka Jejak perubahan publik | Perubahan realisasi dan progres yang baru dibuat ada di paling atas | F-15 |
 | 12 | Masuk sebagai pengawas | Dasbor pengawas: peringkat, peta skor desa, alarm semua desa, tanpa tombol ubah | F-07, F-12, F-17 |
 

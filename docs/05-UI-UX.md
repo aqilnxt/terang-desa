@@ -11,9 +11,9 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.4 |
+| Version | 1.8 |
 | Updated | 2026-12-15 |
-| Derived from | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.8 |
+| Derived from | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.9 |
 
 ### Change Log
 
@@ -25,6 +25,10 @@
 | 1.2 | 2026-12-11 | Derived from SRS 1.4; Q-UIUX-1 Closed (SCR-14: teks ditulis saat kode, kredit foto = sumber Unsplash) |
 | 1.3 | 2026-12-15 | Derived from DESIGN 3.5; §3 Sticky: Navbar melayang muncul begitu halaman di-scroll (permintaan user) |
 | 1.4 | 2026-12-15 | Derived from DESIGN 3.8; §3 Tinggi halaman; SCR-06 design ref S-06b (permintaan user) |
+| 1.5 | 2026-12-15 | Derived from DESIGN 3.9; SCR-01 Angka kecamatan (permintaan user) |
+| 1.6 | 2026-12-15 | §3 Motion: count-up 600 → 1500 ms (permintaan user) |
+| 1.7 | 2026-12-17 | §3 Motion: kartu muncul saat di-scroll (permintaan user) |
+| 1.8 | 2026-12-17 | SCR-06 tautan "Coba tiket contoh" (audit UI/UX, permintaan user) |
 
 ---
 
@@ -49,7 +53,7 @@
 | Baris jejak, Segmented | Angka/Status × Desktop/Mobile | SCR-07 |
 | Input (Password), Logo, Button | default, error, loading | SCR-08 |
 | Sidebar internal, Top bar internal, Bottom bar internal, Nav item sidebar | Expanded/Rail × Admin/Pengawas; Aktif per menu | SCR-09 s.d. SCR-13 |
-| KPI card, Grafik serapan bulanan, Alarm banner, Kartu daftar | Bar/Donut/None/Loading; Kritis/Peringatan | SCR-09, SCR-13 |
+| KPI card, Grafik serapan bulanan, Alarm banner, Kartu daftar | Bar/Donut/None/Loading; Kritis/Peringatan | SCR-01 (KPI card None), SCR-09, SCR-13 |
 | Tabel, Header kolom, Sel header | Jenis Proyek/Anggaran/Laporan; Row Default/Hover/Terbuka/Pos | SCR-09 s.d. SCR-12 |
 | Overlay, Toast, Kartu QR | Modal, Drawer, Konfirmasi | SCR-10, SCR-11, SCR-12 |
 | Kartu ringkasan AI | — | SCR-12 |
@@ -70,7 +74,7 @@
 | Tanggal | "8 Des 2026"; waktu "14.12"; relatif hanya untuk umur update ("43 hari") |
 | Sticky | Navbar melayang begitu halaman di-scroll, menggantikan navbar hero (SCR-01), peta di samping daftar (SCR-03), kolom samping SCR-04 dan SCR-05, bar Lapor di SCR-04 360 |
 | Tinggi halaman | Isi halaman publik minimal setinggi layar; navbar dan footer tidak tampil bersamaan di layar pertama (S-06b) |
-| Motion | Count-up angka 600 ms, grafik muncul bertahap, kartu naik 2 px saat hover; semua mati saat `prefers-reduced-motion` |
+| Motion | Count-up angka 1500 ms, grafik muncul bertahap, kartu beranda muncul naik 16 px saat masuk layar (CSS scroll-driven; browser tanpa dukungan langsung menampilkan kartu), kartu naik 2 px saat hover; semua mati saat `prefers-reduced-motion` |
 
 ## 4. Accessibility
 
@@ -152,11 +156,11 @@
 ### SCR-01 — `BERANDA`
 
 - **Status:** Active
-- **Purpose:** Pintu masuk portal: cara kerja, proyek yang perlu diperhatikan, peringkat skor desa.
+- **Purpose:** Pintu masuk portal: angka kecamatan, cara kerja, proyek yang perlu diperhatikan, peringkat skor desa.
 - **Ref:** US-01, US-14, US-18, FR-01, FR-20, FR-23
 - **Roles:** `warga`, `admin_desa`, `pengawas`
-- **Layout:** Hero foto + navbar transparan; Cara kerja (Langkah alur + Papan proyek); Perlu diperhatikan (2 kartu alarm); Peringkat skor; Footer. Responsive: 360 kartu bertumpuk dan tombol penuh lebar; 768 satu kolom kartu lebar; 1024+ dua kolom kartu lebar.
-- **Components:** Hero beranda, Navbar melayang, Langkah alur, Papan proyek, Kartu proyek lebar / Kartu proyek, Kartu desa, Footer publik
+- **Layout:** Hero foto + navbar transparan; Angka kecamatan (4 KPI card: belanja, rata-rata serapan, proyek dipantau, proyek beralarm); Cara kerja (Langkah alur + Papan proyek); Perlu diperhatikan (2 kartu alarm); Peringkat skor; Footer. Responsive: 360 kartu bertumpuk dan tombol penuh lebar; 768 satu kolom kartu lebar; 1024+ dua kolom kartu lebar.
+- **Components:** Hero beranda, Navbar melayang, KPI card, Langkah alur, Papan proyek, Kartu proyek lebar / Kartu proyek, Kartu desa, Footer publik
 - **Data:** `API-01`
 - **States:** loading skeleton kartu; empty (tanpa alarm) bagian Perlu diperhatikan disembunyikan; error pesan + Coba lagi; scroll → Navbar melayang (S-01s)
 - **Interactions:** "Lihat daftar desa" gulir ke peringkat; "Lacak tiket laporan" → SCR-06; kartu → SCR-02 / SCR-04
@@ -225,7 +229,7 @@
 - **Purpose:** Status dan balasan satu laporan.
 - **Ref:** US-06, FR-08
 - **Roles:** semua
-- **Layout:** Judul + isian nomor tiket (petunjuk "Contoh: TD-2612-0417") + "Lacak"; hasil: kepala tiket, Proyek yang dilaporkan, Stepper tiket, catatan "Berikutnya", Balasan perangkat desa, Laporanmu (Isi laporan + foto).
+- **Layout:** Judul + isian nomor tiket (petunjuk "Contoh: TD-2612-0417 · Coba tiket contoh", tautan ke TD-2611-0389, hanya sebelum mencari) + "Lacak"; hasil: kepala tiket, Proyek yang dilaporkan, Stepper tiket, catatan "Berikutnya", Balasan perangkat desa, Laporanmu (Isi laporan + foto).
 - **Components:** Header publik, Input, Button, Chip status, Proyek terpilih, Stepper tiket, Avatar, Isi laporan, Footer publik
 - **Data:** `API-06`
 - **States:** belum dicari (hanya isian); loading; tidak ditemukan (S-06a) + "Lapor kejanggalan baru"; belum dibalas → bagian balasan "Belum ada balasan dari perangkat desa."
