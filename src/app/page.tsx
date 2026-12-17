@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { SkeletonKartu } from "@/components/ui/Feedback";
 import { FooterPublik } from "@/components/publik/FooterPublik";
@@ -7,7 +7,6 @@ import { NavMelayang } from "@/components/beranda/NavBeranda";
 import { CaraKerja } from "@/components/beranda/CaraKerja";
 import { KartuDesa } from "@/components/beranda/KartuDesa";
 import { KartuProyek } from "@/components/proyek/KartuProyek";
-import { KpiCard } from "@/components/admin/KpiCard";
 import { AngkaNaik } from "@/components/ui/AngkaNaik";
 import { dataBeranda } from "@/server/services/portal";
 
@@ -40,12 +39,12 @@ async function IsiBeranda() {
               Ringkasan APBDes {b.tahun} dari {b.desa.length} desa, dihitung dari data yang diisi perangkat desa.
             </p>
           </div>
-          <div className="grid gap-4 *:muncul-gulir md:grid-cols-2 lg:grid-cols-4">
-            <KpiCard judulH3 judul={`Belanja ${b.tahun}`} nilai={<AngkaNaik nilai={a.belanja} format="rupiah" />} ket={`Gabungan APBDes ${b.desa.length} desa`} />
-            <KpiCard judulH3 judul="Rata-rata serapan" nilai={<AngkaNaik nilai={a.serapan} format="persen" />} ket="Dana terpakai dari anggaran" />
-            <KpiCard judulH3 judul="Proyek dipantau" nilai={<AngkaNaik nilai={a.berjalan + a.selesai} format="angka" />} ket={`${a.berjalan} berjalan · ${a.selesai} selesai`} />
-            <KpiCard judulH3 judul="Proyek beralarm" nilai={<AngkaNaik nilai={a.alarm} format="angka" />} ket={`Di ${a.desaAlarm} dari ${b.desa.length} desa`} />
-          </div>
+          <dl className="muncul-gulir grid gap-px overflow-hidden rounded-xl bg-border md:grid-cols-2 lg:grid-cols-4">
+            <Angka label={`Belanja ${b.tahun}`} nilai={<AngkaNaik nilai={a.belanja} format="rupiah" />} ket={`Gabungan APBDes ${b.desa.length} desa`} />
+            <Angka label="Rata-rata serapan" nilai={<AngkaNaik nilai={a.serapan} format="persen" />} ket="Dana terpakai dari anggaran" />
+            <Angka label="Proyek dipantau" nilai={<AngkaNaik nilai={a.berjalan + a.selesai} format="angka" />} ket={`${a.berjalan} berjalan · ${a.selesai} selesai`} />
+            <Angka label="Proyek beralarm" nilai={<AngkaNaik nilai={a.alarm} format="angka" />} ket={`Di ${a.desaAlarm} dari ${b.desa.length} desa`} />
+          </dl>
         </section>
 
         <div className="bg-surface">
@@ -95,6 +94,19 @@ async function IsiBeranda() {
         </section>
       </main>
     </>
+  );
+}
+
+/** Satu sel panel Angka kecamatan (isi KPI card Viz=None tanpa kartu sendiri). */
+function Angka({ label, nilai, ket }: { label: string; nilai: ReactNode; ket: string }) {
+  return (
+    <div className="flex flex-col gap-3 bg-surface p-5">
+      <dt className="text-h3">{label}</dt>
+      <dd className="flex flex-col gap-2">
+        <span className="tnum text-kpi">{nilai}</span>
+        <span className="text-body-md text-text-secondary">{ket}</span>
+      </dd>
+    </div>
   );
 }
 

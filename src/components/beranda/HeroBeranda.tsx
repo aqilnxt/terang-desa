@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
-import { Eye, FileText, Landmark, Megaphone, ShieldCheck } from "lucide-react";
+import { Eye, FileText, Landmark, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { tanggal } from "@/lib/format";
 import { NavHero } from "./NavBeranda";
@@ -29,28 +29,20 @@ export function HeroBeranda({ wilayah, tahun, jumlahDesa, namaDesa, updateTerakh
         {/* scrim foto: satu-satunya gradien yang diizinkan (DESIGN.md Elevation) */}
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-primary-hover/35 to-primary-hover/85" aria-hidden />
         <NavHero />
-        <div className="mx-auto flex max-w-[820px] flex-1 flex-col items-center justify-center gap-5 px-4 pb-10 text-center md:px-8">
-          <span className="flex items-center gap-2 rounded-full border border-on-primary/20 bg-on-primary/12 px-3 py-1.5 text-label-sm text-on-primary backdrop-blur">
-            <Landmark className="size-4" strokeWidth={1.75} aria-hidden />
-            {wilayah} · APBDes {tahun}
-          </span>
+        <div className="mx-auto flex w-full max-w-content flex-1 flex-col items-start justify-end gap-5 px-4 pb-12 md:px-6 lg:px-8 lg:pb-16">
           <h1 className="text-hero text-on-primary">
             Uang desa,
             <br />
             <span className="opacity-62">terang untuk warga.</span>
           </h1>
-          <p className="max-w-[640px] text-body-lg text-on-primary/90">
-            Lihat ke mana dana desa dipakai, pantau proyek di sekitarmu, dan laporkan kalau ada yang janggal. Tanpa perlu membuat akun.
+          <p className="max-w-[560px] text-body-lg text-on-primary/90">
+            APBDes {tahun} {wilayah}: lihat ke mana dana desa dipakai, pantau proyek di sekitarmu, dan laporkan kalau ada yang janggal. Tanpa perlu membuat akun.
           </p>
           <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row">
-            <ButtonLink href="#peringkat" varian="accent" ikon={<Megaphone className="size-5" strokeWidth={1.75} aria-hidden />}>
+            <ButtonLink href="#peringkat" varian="accent">
               Lihat daftar desa
             </ButtonLink>
-            <ButtonLink
-              href="/lacak"
-              varian="kaca"
-              ikon={<Eye className="size-5" strokeWidth={1.75} aria-hidden />}
-            >
+            <ButtonLink href="/lacak" varian="kaca">
               Lacak tiket laporan
             </ButtonLink>
           </div>
