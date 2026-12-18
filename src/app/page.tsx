@@ -62,7 +62,7 @@ async function IsiBeranda() {
               </div>
               <div className="hidden md:block">
                 <ButtonLink href="#peringkat" varian="ghost">
-                  Lihat semua proyek
+                  Lihat semua desa
                 </ButtonLink>
               </div>
             </div>
@@ -73,7 +73,7 @@ async function IsiBeranda() {
             </div>
             <div className="md:hidden">
               <ButtonLink href="#peringkat" varian="ghost" penuh>
-                Lihat semua proyek
+                Lihat semua desa
               </ButtonLink>
             </div>
           </section>

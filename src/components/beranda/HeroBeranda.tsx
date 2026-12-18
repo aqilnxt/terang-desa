@@ -33,7 +33,7 @@ export function HeroBeranda({ wilayah, tahun, jumlahDesa, namaDesa, updateTerakh
           <h1 className="text-hero text-on-primary">
             Uang desa,
             <br />
-            <span className="opacity-62">terang untuk warga.</span>
+            <span className="opacity-85">terang untuk warga.</span>
           </h1>
           <p className="max-w-[560px] text-body-lg text-on-primary/90">
             APBDes {tahun} {wilayah}: lihat ke mana dana desa dipakai, pantau proyek di sekitarmu, dan laporkan kalau ada yang janggal. Tanpa perlu membuat akun.
