@@ -1271,3 +1271,13 @@
 - Canvas: komponen Hero beranda 5 ukuran + tombol di 5 frame S-01
 - **Commit**: `docs: brighten the hero headline and fix a button label`, `fix: brighten the hero headline and fix a button label`
 - **Verification**: typecheck, lint lulus; HTML lokal memuat label dan opasitas baru; canvas 1440 dicek lewat screenshot
+
+### 2026-12-18 — Perbaikan dari cek tampilan HP (ref: SCR-01, SCR-02, SCR-06, SCR-08, RULE-02)
+- Permintaan user: "gas perbaiki semua" (temuan cek 390 px di situs publik)
+- Kartu desa: angka belanja tidak patah baris (`KartuDesa.tsx`, kolom pertama selebar isi)
+- Masuk: panah "Kembali ke portal publik" ke kiri
+- Halaman desa: "2 proyek diam, terlama 85 hari" → "2 proyek tanpa update lebih dari 30 hari, 1 di antaranya sudah selesai"; skor dan RULE-02 tidak berubah
+- Canvas: panah Masuk dan keterangan kebaruan di 5 ukuran
+- Diketahui, tidak diubah: data contoh menua (alarm > 30 hari tanpa update), jumlah alarm bisa naik mulai sekitar 4 Jan 2027
+- **Commit**: `docs: sync the canvas with the mobile fixes`, `fix: keep village figures on one line and clarify idle projects`
+- **Verification**: typecheck, lint lulus; kartu desa tanpa overflow di 320, 360, 390, 768, 1024, 1440 (Firefox); teks baru tampil di Sukamaju dan Sidoluhur
