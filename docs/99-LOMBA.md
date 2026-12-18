@@ -9,8 +9,8 @@
 | Field | Value |
 |---|---|
 | Status | Approved |
-| Version | 1.0 |
-| Updated | 2026-12-10 |
+| Version | 1.1 |
+| Updated | 2026-12-18 |
 | Derived from | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0, guidebook lomba (Rulebook Web App Techcomfest 2027, General Rulebook Techcomfest 2027) |
 
 ### Change Log
@@ -23,6 +23,7 @@
 | 0.4 | 2026-12-10 | Q-LOMBA-6 Closed atas keputusan user: aset berlisensi bebas boleh, kredit foto dicantumkan |
 | 0.5 | 2026-12-10 | Pass 2: kolom Proof §2, §5–§8 dari PRD 0.1 dan TDD 0.1; Q-LOMBA-4 Closed (tanpa UI kit, ADR-05) |
 | 1.0 | 2026-12-10 | Approved by user |
+| 1.1 | 2026-12-18 | §4: tautan repo, demo, dan video dicatat, status ☑ (Submission belum); Q-LOMBA-2 Closed |
 
 ---
 
@@ -80,9 +81,9 @@ Final: juara 1–3 dari akumulasi nilai juri plus penilaian Best Presentation, B
 
 | Deliverable | Spec (format, duration, size) | Deadline | Owner | Status |
 |---|---|---|---|---|
-| Source code repo | Tautan repository GitHub; frontend + backend dijadikan monorepo; dapat diakses panitia dan juri | 2026-12-18 23:59 | — | ☐ |
-| Demo link | Aplikasi ter-hosting, dapat diakses publik | 2026-12-18 23:59 | — | ☐ |
-| Demo video | Google Drive, akses viewer; menjelaskan alur dan fitur utama aplikasi; durasi tidak diatur (Q-LOMBA-2) | 2026-12-18 23:59 | — | ☐ |
+| Source code repo | Tautan repository GitHub; frontend + backend dijadikan monorepo; dapat diakses panitia dan juri. Tautan: https://github.com/aqilnxt/terang-desa (publik, diperiksa tanpa login 2026-12-18) | 2026-12-18 23:59 | — | ☑ |
+| Demo link | Aplikasi ter-hosting, dapat diakses publik. Tautan: https://terang-desa.vercel.app (diperiksa tanpa login 2026-12-18) | 2026-12-18 23:59 | — | ☑ |
+| Demo video | Google Drive, akses viewer; menjelaskan alur dan fitur utama aplikasi; durasi tidak diatur (Q-LOMBA-2). Tautan: https://drive.google.com/file/d/1bgYHVQQJPeOrbycNzBziUbGrmlHfN_HD/view?usp=sharing (3 mnt 7 dtk, akses "siapa saja yang memiliki link", Viewer) | 2026-12-18 23:59 | — | ☑ |
 | Submission | Ketiga tautan diinput di website Techcomfest (menu Submission, "Kumpulkan Karya") | 2026-12-18 23:59 | Ketua tim | ☐ |
 | Konfirmasi finalis | WhatsApp narahubung Web App (jika lolos) | 2027-01-09 | Ketua tim | ☐ |
 
@@ -122,7 +123,7 @@ Rujuk PRD §6 (Demo Script) dan TDD §8–§9 (Mocked, Demo Readiness).
 | ID | Question | Blocking | Status | Answer |
 |---|---|---|---|---|
 | Q-LOMBA-1 | Apakah data dummy/fiktif (desa, anggaran, proyek) diperbolehkan? Guidebook tidak mengatur. | No | Open | — |
-| Q-LOMBA-2 | Berapa durasi dan format maksimal video demo? Guidebook tidak menyebut. | No | Open | — |
+| Q-LOMBA-2 | Berapa durasi dan format maksimal video demo? Guidebook tidak menyebut. | No | Closed | Dicek ulang 2026-12-18 pada Rulebook Web App dan General Rulebook: tidak ada batas durasi atau format. Video final 3 mnt 7 dtk. |
 | Q-LOMBA-3 | Durasi dan format presentasi final? Menunggu Rulebook Tahap Final / technical meeting. | No | Open | — |
 | Q-LOMBA-4 | Apakah library UI/komponen open-source (bukan template halaman) dihitung "template"? Guidebook tidak mendefinisikan. | No | Closed | Keputusan user 2026-12-10: tidak memakai UI kit atau template dasbor; komponen dibuat sendiri dengan Tailwind, library hanya yang fungsional (Leaflet, Recharts, QR, zod). TDD ADR-05 |
 | Q-LOMBA-5 | Jadwal finalis tidak konsisten: konfirmasi 2–9 Jan (Rulebook Web App) vs registrasi ulang 9–16 Jan (General Rulebook). | No | Open | — |

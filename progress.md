@@ -25,7 +25,7 @@
 | 04-TDD | Approved | 1.8 | SRS 1.4, PROMPT-AWAL 1.0 | 0 |
 | 06-API-SPEC | Approved | 1.1 | SRS 1.3, TDD 1.7 | 0 |
 | 05-UI-UX | Approved | 1.8 | PRD 1.0, SRS 1.4, API-SPEC 1.1, DESIGN 3.9 | 0 |
-| 99-LOMBA | Approved | 1.0 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
+| 99-LOMBA | Approved | 1.1 | PROMPT-AWAL 1.0, PRD 1.0, TDD 1.0 | 0 |
 
 ### Unfinished
 
