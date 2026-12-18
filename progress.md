@@ -18,7 +18,7 @@
 | Document | Status | Version | Derived from | Blocking Q |
 |---|---|---|---|---|
 | 00-PROMPT-AWAL | Approved | 1.0 | — | 0 |
-| DESIGN | Approved | 4.3 | versions/V1-hangat.md 1.0 | 0 |
+| DESIGN | Approved | 4.4 | versions/V1-hangat.md 1.0 | 0 |
 | 01-BRD | Approved | 1.1 | PROMPT-AWAL 1.0, DESIGN 3.3, 99-LOMBA 1.0 | 0 |
 | 02-PRD | Approved | 1.1 | BRD 1.0, PROMPT-AWAL 1.0, DESIGN 3.3, MAP (Design FIXED V1 Hangat) | 0 |
 | 03-SRS | Approved | 1.4 | PRD 1.0, DESIGN 3.3 | 0 |
@@ -1264,3 +1264,10 @@
 - Riwayat git dicek sebelum public: tidak ada file `.env` selain `.env.example`, tidak ada pola key/token, kata sandi seed/DB dan service role key tidak muncul di riwayat
 - README: ringkasan AI ditandai belum dikerjakan (rencana lanjutan), Claude API keluar dari stack, setup memakai perintah nyata (`npm install`, `supabase start`, `npm run db:reset`), bagian Penggunaan AI (§G.6)
 - **Commit**: `docs: tidy the README for judges`
+
+### 2026-12-18 — Headline hero lebih terbaca, label tombol sesuai tujuan (ref: SCR-01, DESIGN 4.4)
+- Persetujuan user: "ya" (dua kelemahan beranda dari penilaian UI)
+- Baris kedua headline opasitas 62% → 85% (`HeroBeranda.tsx`); "Lihat semua proyek" → "Lihat semua desa" karena membuka `#peringkat` (`page.tsx`)
+- Canvas: komponen Hero beranda 5 ukuran + tombol di 5 frame S-01
+- **Commit**: `docs: brighten the hero headline and fix a button label`, `fix: brighten the hero headline and fix a button label`
+- **Verification**: typecheck, lint lulus; HTML lokal memuat label dan opasitas baru; canvas 1440 dicek lewat screenshot
