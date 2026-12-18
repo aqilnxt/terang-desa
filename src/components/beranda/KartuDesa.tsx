@@ -21,9 +21,9 @@ export function KartuDesa({ desa, tahun, href = `/desa/${desa.slug}` }: { desa: 
         </div>
         <SkorRing skor={desa.skor} tingkat={desa.tingkat} />
       </div>
-      <dl className="grid grid-cols-3 gap-3">
+      <dl className="grid grid-cols-[auto_1fr_1fr] gap-2 whitespace-nowrap">
         {stat.map((s) => (
-          <div key={s.label} className="flex flex-col gap-1 rounded-lg bg-surface-muted p-3">
+          <div key={s.label} className="flex flex-col gap-1 rounded-lg bg-surface-muted px-2.5 py-3">
             <dt className="text-label-sm text-text-secondary">{s.label}</dt>
             <dd className="tnum text-h3">{s.nilai}</dd>
           </div>

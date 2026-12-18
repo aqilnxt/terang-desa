@@ -82,7 +82,7 @@ export type HalamanDesa = {
   jumlahBerjalan: number;
   updateTerakhir: string | null;
   /** Proyek tanpa update > 30 hari (RULE-02 kebaruan), untuk keterangan skor. */
-  proyekDiam: { jumlah: number; hariTerlama: number };
+  proyekDiam: { jumlah: number; selesai: number };
 };
 
 const BATAS_DIAM_HARI = 30;
@@ -109,7 +109,7 @@ export async function dataDesa(slug: string): Promise<HalamanDesa | null> {
     jumlahProyek: proyek.length,
     jumlahBerjalan: proyek.filter((p) => p.status === "berjalan").length,
     updateTerakhir: proyek.reduce<string | null>((t, p) => (!t || p.updateTerakhir > t ? p.updateTerakhir : t), null),
-    proyekDiam: { jumlah: diam.length, hariTerlama: Math.max(0, ...diam.map((p) => p.hariTanpaUpdate)) },
+    proyekDiam: { jumlah: diam.length, selesai: diam.filter((p) => p.status === "selesai").length },
   };
 }
 

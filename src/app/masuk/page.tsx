@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { FormMasuk } from "@/components/masuk/FormMasuk";
 import { penggunaSesi, tujuanPeran } from "@/server/services/auth";
@@ -43,7 +43,7 @@ export default function HalamanMasuk() {
             </Suspense>
           </div>
           <Link href="/" className="flex items-center gap-1.5 pt-2 text-body-md font-semibold text-text-secondary hover:text-text-primary">
-            <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
+            <ArrowLeft className="size-4" strokeWidth={1.75} aria-hidden />
             Kembali ke portal publik
           </Link>
         </div>

@@ -27,6 +27,15 @@ function alasanAlarm(p: ProyekKartu) {
   return `Target ${tanggal(p.targetSelesai)}`;
 }
 
+/** Keterangan komponen Kebaruan update; proyek selesai ikut dihitung RULE-02, jadi disebut terpisah. */
+function ketDiam({ jumlah, selesai }: HalamanDesa["proyekDiam"]) {
+  const ket = `${jumlah} proyek tanpa update lebih dari 30 hari`;
+  if (selesai === 0) {
+    return ket;
+  }
+  return `${ket}, ${selesai === jumlah ? "sudah selesai" : `${selesai} di antaranya sudah selesai`}`;
+}
+
 function TautanPanah({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href} className="group inline-flex items-center gap-1 text-body-md font-semibold">
@@ -67,7 +76,7 @@ export function IsiDesa({ h }: { h: HalamanDesa }) {
     {
       nama: "Kebaruan update",
       nilai: d.skor.kebaruan,
-      ket: h.proyekDiam.jumlah > 0 ? `${h.proyekDiam.jumlah} proyek diam${h.proyekDiam.jumlah > 1 ? ", terlama" : ""} ${h.proyekDiam.hariTerlama} hari` : null,
+      ket: h.proyekDiam.jumlah > 0 ? ketDiam(h.proyekDiam) : null,
     },
     // jumlah laporan tidak terbaca publik (RLS), jadi tanpa keterangan (DEC-16)
     { nama: "Tindak lanjut laporan", nilai: d.skor.tindakLanjut, ket: null },
